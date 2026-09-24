@@ -30,7 +30,7 @@ PY
 cd $ROOT/hub/code
 log "STAGE 1: 200k train recall study (full pool)"
 python -m src.blocking --norm-dir $ROOT/hub/norm --split train --gt $ROOT/raw/dataset/train/train_ground_truth.tsv \
-  --out $ROOT/blocking/train_200k.parquet --max-s1 $STUDY_N --seed 13 --backend sdt --workers $W --reverse-scope sample > $ROOT/blocking/train_200k.log 2>&1
+  --out $ROOT/blocking/train_200k.parquet --max-s1 $STUDY_N --seed 13 --backend sdt --workers $W --reverse-scope full > $ROOT/blocking/train_200k.log 2>&1
 tail -60 $ROOT/blocking/train_200k.log; ls -la $ROOT/blocking
 up $ROOT/blocking/train_200k.log blocking; for f in $ROOT/blocking/train_200k*.json; do up "$f" blocking; done
 log "STAGE 2: fusion model on the 200k study candidates (first model; vendor-side competition features dropped)"
