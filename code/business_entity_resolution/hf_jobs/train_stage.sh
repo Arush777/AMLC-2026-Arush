@@ -16,9 +16,20 @@ print('uploaded', p, '->', d)" "$1" "$2"; }
 log "deps"; pip install -q duckdb polars pyarrow scikit-learn scipy rapidfuzz lightgbm sparse-dot-topn huggingface_hub 2>&1 | tail -1
 nproc; free -g | head -2
 log "download code + norm parquet"
-hf download Arushhh/amlc-work --repo-type dataset --local-dir $ROOT/hub --include "code/*" "norm/*" 2>&1 | tail -1
-hf download Anupam-Rawat-IITB/data_ --repo-type dataset --local-dir $ROOT/raw --include "dataset/train/train_ground_truth.tsv" 2>&1 | tail -1
+python - <<'PY'
+import os, time
+from huggingface_hub import snapshot_download
+t=time.time()
+p=snapshot_download('Arushhh/amlc-work', repo_type='dataset', local_dir='/workspace/amlc/hub', allow_patterns=['code/*','code/**','norm/*'], token=os.environ.get('HF_TOKEN'))
+print('work repo ->', p, f'{time.time()-t:.0f}s', flush=True)
+p=snapshot_download('Anupam-Rawat-IITB/data_', repo_type='dataset', local_dir='/workspace/amlc/raw', allow_patterns=['dataset/train/train_ground_truth.tsv'])
+print('gt ->', p, flush=True)
+PY
 ls $ROOT/hub/norm; ls $ROOT/hub/code/src
+for f in $ROOT/hub/code/src/blocking.py $ROOT/hub/code/src/train_matcher.py $ROOT/hub/norm/s1.parquet $ROOT/hub/norm/s3.parquet $ROOT/raw/dataset/train/train_ground_truth.tsv; do
+  [ -s "$f" ] || { log "FATAL: missing $f"; exit 1; }
+done
+du -sh $ROOT/hub/norm
 python - <<'PY'
 import duckdb
 con=duckdb.connect(); con.execute("SET threads=32")
