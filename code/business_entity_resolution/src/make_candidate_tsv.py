@@ -19,7 +19,7 @@ import polars as pl
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--candidates", required=True, help="parquet with columns s1_id, cand_id")
-    ap.add_argument("--s1", required=True, help="Source-1 TSV defining the rows")
+    ap.add_argument("--s1", required=True, help="Source-1 TSV (or parquet with entity_id) defining the rows")
     ap.add_argument("--out", required=True)
     ap.add_argument("--order-by", default=None, help="optional score column; lists sorted by it descending")
     a = ap.parse_args(argv)
@@ -39,7 +39,10 @@ def main(argv=None) -> None:
     grouped = c.group_by("s1_id", maintain_order=True).agg(pl.col("cand_id")).collect()
     grouped = grouped.with_columns(pl.col("cand_id").list.unique(maintain_order=True).list.join(",").alias("candidate_entity_ids"))
 
-    s1 = pl.read_csv(a.s1, separator="\t", quote_char=None, infer_schema_length=0, columns=["entity_id"])
+    if a.s1.endswith(".parquet"):
+        s1 = pl.read_parquet(a.s1, columns=["entity_id"]).with_columns(pl.col("entity_id").cast(pl.Utf8))
+    else:
+        s1 = pl.read_csv(a.s1, separator="\t", quote_char=None, infer_schema_length=0, columns=["entity_id"])
     s1 = s1.with_columns(pl.col("entity_id").str.strip_chars()).with_row_index("_r")
     n_dup = s1.height - s1.get_column("entity_id").n_unique()
     if n_dup:

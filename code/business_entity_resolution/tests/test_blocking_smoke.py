@@ -133,6 +133,48 @@ def make_dataset(d: Path, seed: int = 7, n_per_country: int = 90):
     return special
 
 
+def _simple_norm(x):
+    import re
+    import unicodedata
+
+    x = "".join(c for c in unicodedata.normalize("NFKD", x) if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^\w]+", " ", x).strip()
+
+
+def write_norm_parquets(d: Path, special) -> Path:
+    """Mimic scripts/preprocess_normalize.py output (lowercased country, list-typed address
+    tokens, Indic name transliterated with legal words dropped, one null name_translit)."""
+    import polars as pl
+
+    nd = d / "norm"
+    nd.mkdir(exist_ok=True)
+    indic_vid = special["indic"][1][0]
+    domain_vid = special["domain"][1][0]
+    for tbl, fn in (("s1", "s1.tsv"), ("s2", "s2.tsv"), ("s3", "s3.tsv")):
+        rows = [ln.split("\t") for ln in (d / fn).read_text(encoding="utf-8").split("\n")[1:] if ln]
+        recs = []
+        for eid, name, addr, country in rows:
+            core = _simple_norm(name)
+            translit = core
+            if eid == indic_vid:
+                translit = "ram marketing"  # what the lexicon would give
+            if eid == domain_vid:
+                translit = None  # exercise the name_core fallback
+            recs.append({
+                "entity_id": eid, "country": country.lower(), "name_core": core, "name_translit": translit,
+                "name_spaceless": core.replace(" ", ""),
+                "addr_tokens_translit": [t for t in _simple_norm(addr).split() if t != "null"],
+                "raw_name": name, "raw_address": addr,
+            })
+        df = pl.DataFrame(recs, schema={"entity_id": pl.Utf8, "country": pl.Utf8, "name_core": pl.Utf8,
+                                        "name_translit": pl.Utf8, "name_spaceless": pl.Utf8,
+                                        "addr_tokens_translit": pl.List(pl.Utf8), "raw_name": pl.Utf8,
+                                        "raw_address": pl.Utf8})
+        df.write_parquet(nd / f"{tbl}.parquet")
+        df.write_parquet(nd / f"t{tbl[1]}.parquet")  # same content as a stand-in test split
+    return nd
+
+
 def _run(args, cwd=ROOT):
     env = dict(os.environ, PYTHONPATH=str(ROOT))
     if sys.platform == "darwin":  # fork-based worker pools need this on macOS only
@@ -146,18 +188,19 @@ def _run(args, cwd=ROOT):
 
 def _has_sdt():
     try:
-        import sparse_dot_topn  # noqa: F401
+        import sparse_dot_topn  # noqa: F401  (availability check)
         return True
     except ImportError:
         return False
 
 
-def run_case(d: Path, special, backend, extra=(), tag=None):
+def run_case(d: Path, special, backend, extra=(), tag=None, inputs=None):
     import polars as pl
 
     tag = tag or backend
     out = d / f"cands_{tag}.parquet"
-    stdout = _run(["-m", "src.blocking", "--s1", str(d / "s1.tsv"), "--s2", str(d / "s2.tsv"), "--s3", str(d / "s3.tsv"),
+    inputs = inputs or ["--s1", str(d / "s1.tsv"), "--s2", str(d / "s2.tsv"), "--s3", str(d / "s3.tsv")]
+    stdout = _run(["-m", "src.blocking", *inputs,
                    "--gt", str(d / "gt.tsv"), "--out", str(out), "--backend", backend, "--workers", "2",
                    "--max-df", "0.1", *extra])
     m = json.loads((d / f"cands_{tag}.metrics.json").read_text())
@@ -166,7 +209,7 @@ def run_case(d: Path, special, backend, extra=(), tag=None):
     assert isinstance(union, float) and 0.0 <= union <= 1.0
     for f in ("f_name", "f_nameaddr", "f_addr", "f_word", "from_reverse"):
         assert isinstance(ev["pair_recall"]["overall"][f], float)
-    assert set(ev["pair_recall"]["by_country"]) <= {"US", "India", "France"}
+    assert {c.lower() for c in ev["pair_recall"]["by_country"]} <= {"us", "india", "france"}
     assert set(ev["pair_recall"]["by_source"]) == {"S2", "S3"}
     assert m["cands_per_s1"]["max"] >= 1 and 0 < m["reduction_ratio"] < 1
     assert "k_x1.0" in ev["sweeps"] and "revcap_0" in ev["sweeps"] and "nameaddr" in ev["recall_at_k"]
@@ -217,6 +260,21 @@ def test_smoke():
     cs = pl.read_parquet(d / "cands_sample.parquet")
     fwd = pl.any_horizontal("f_name", "f_nameaddr", "f_addr", "f_word")
     assert cs.filter(~fwd).group_by("s1_id").len().get_column("len").max() <= 5  # reverse cap honoured
+    # pre-normalised parquet input (scripts/preprocess_normalize.py layout)
+    nd = write_norm_parquets(d, special)
+    backend = "sdt" if _has_sdt() else "scipy"
+    m_n, out_n, _ = run_case(d, special, backend, tag="normdir", inputs=["--norm-dir", str(nd), "--split", "train"])
+    assert m_n["eval"]["pair_recall"]["overall"]["union"] >= 0.9
+    assert set(m_n["countries"]) == {"us", "india", "france"}
+    cn = pl.read_parquet(out_n)
+    assert set(cn.get_column("country").unique().to_list()) == {"us", "india", "france"}
+    ind_sid, ind_vids = special["indic"]  # transliterated Indic name now also matches by name
+    assert cn.filter((pl.col("s1_id") == ind_sid) & (pl.col("cand_id") == ind_vids[0])).get_column("sim_name")[0] > 0.3
+    out_t = d / "cands_normdir_test.parquet"
+    _run(["-m", "src.blocking", "--norm-dir", str(nd), "--split", "test", "--out", str(out_t), "--backend", backend,
+          "--workers", "2", "--max-df", "0.1"])
+    assert pl.read_parquet(out_t).height == cn.height and "is_match" not in pl.read_parquet(out_t).columns
+    print(f"[normdir] train union={m_n['eval']['pair_recall']['overall']['union']:.4f}; test split rows={cn.height}")
     # challenge TSV
     tsv = d / "candidate_pairs.tsv"
     _run(["-m", "src.make_candidate_tsv", "--candidates", str(out_scipy), "--s1", str(d / "s1.tsv"), "--out", str(tsv)])

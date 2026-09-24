@@ -33,7 +33,12 @@ sim_* column holds the exact cosine for every pair under that representation (so
 usable as features); with --no-fill-sims sim_* is the retrieval cosine and null when that
 strategy did not retrieve the pair.
 
-Normaliser hook: --normalizer pkg.module:function. The function receives a polars DataFrame
+Pre-normalised input: --norm-dir DIR [--split train|test] reads DIR/{s1,s2,s3}.parquet
+(or t1,t2,t3) written by scripts/preprocess_normalize.py; name = name_translit (fallback
+name_core), address = ' '.join(addr_tokens_translit), spaceless name = name without spaces.
+Note that table's country values are lowercased ('us', 'india'); they are used as-is.
+
+Normaliser hook (TSV input only): --normalizer pkg.module:function. The function receives a polars DataFrame
 with columns entity_id, business_name, business_address, country and must return it with
 string columns name_n and addr_n added (name_ns, the spaceless name, is derived if absent).
 
@@ -204,6 +209,40 @@ def apply_normalizer(fn, df: pl.DataFrame, src: str) -> pl.DataFrame:
         pl.col("name_n").fill_null(""),
         pl.col("name_ns").fill_null(""),
         pl.col("addr_n").fill_null(""),
+        pl.lit(src).alias("src"),
+    )
+
+
+NORM_TABLES = {"train": ("s1", "s2", "s3"), "test": ("t1", "t2", "t3")}
+
+
+def read_norm_parquet(path: str, src: str) -> pl.DataFrame:
+    """Read a table written by scripts/preprocess_normalize.py and build the retrieval strings:
+    name = name_translit (falls back to name_core when null/blank), address = ' '.join(
+    addr_tokens_translit), spaceless name = name with whitespace removed."""
+    import pyarrow.parquet as pq
+
+    have = set(pq.read_schema(path).names)
+    need = {"entity_id", "country", "addr_tokens_translit"}
+    if not need <= have or not ({"name_translit", "name_core"} & have):
+        raise ValueError(f"{path}: needs {sorted(need)} and name_translit/name_core; has {sorted(have)}")
+    cols = [c for c in ("entity_id", "country", "name_translit", "name_core", "addr_tokens_translit") if c in have]
+    df = pl.read_parquet(path, columns=cols)
+    blank = pl.lit(None, dtype=pl.Utf8)
+    tr = pl.col("name_translit") if "name_translit" in have else blank
+    core = pl.col("name_core") if "name_core" in have else blank
+    ws = r"\s+"
+    name = (
+        pl.when(tr.is_not_null() & (tr.str.strip_chars() != "")).then(tr).otherwise(core)
+        .fill_null("").str.replace_all(ws, " ").str.strip_chars()
+    )
+    addr = pl.col("addr_tokens_translit").list.join(" ").fill_null("").str.replace_all(ws, " ").str.strip_chars()
+    return df.select(
+        pl.col("entity_id").cast(pl.Utf8).str.strip_chars(),
+        pl.col("country").cast(pl.Utf8).fill_null("").str.strip_chars(),
+        name.alias("name_n"),
+        name.str.replace_all(ws, "").alias("name_ns"),
+        addr.alias("addr_n"),
         pl.lit(src).alias("src"),
     )
 
@@ -804,9 +843,16 @@ def print_report(metrics: dict) -> None:
 # --------------------------------------------------------------------------------------------
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    p.add_argument("--s1", required=True)
-    p.add_argument("--s2", required=True)
-    p.add_argument("--s3", required=True)
+    p.add_argument("--s1", default=None, help="Source-1 TSV (not needed with --norm-dir)")
+    p.add_argument("--s2", default=None)
+    p.add_argument("--s3", default=None)
+    p.add_argument(
+        "--norm-dir",
+        default=None,
+        help="read pre-normalised DIR/{s1,s2,s3}.parquet (or t1,t2,t3 with --split test) from "
+        "scripts/preprocess_normalize.py instead of the TSVs + light normaliser",
+    )
+    p.add_argument("--split", choices=["train", "test"], default="train", help="which tables to read from --norm-dir")
     p.add_argument("--gt", default=None, help="train_ground_truth.tsv; enables recall metrics and is_match column")
     p.add_argument("--out", required=True, help="output parquet; metrics go to <out stem>.metrics.json")
     p.add_argument("--max-s1", type=int, default=None, help="random S1 subsample (pool stays FULL)")
@@ -844,7 +890,10 @@ def parse_args(argv=None):
     p.add_argument("--chunk-max-rows", type=int, default=20000, help="scipy backend: max query rows per chunk")
     p.add_argument("--fill-sims", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--fill-chunk", type=int, default=200000)
-    return p.parse_args(argv)
+    a = p.parse_args(argv)
+    if not a.norm_dir and not (a.s1 and a.s2 and a.s3):
+        p.error("give --s1 --s2 --s3, or --norm-dir")
+    return a
 
 
 def main(argv=None) -> dict:
@@ -866,14 +915,22 @@ def main(argv=None) -> dict:
     metrics_path = os.path.splitext(args.out)[0] + ".metrics.json"
 
     norm = load_normalizer(args.normalizer)
+    if args.norm_dir:
+        if args.normalizer or args.s1:
+            log("   --norm-dir given: --s1/--s2/--s3 and --normalizer are ignored")
+        paths = [os.path.join(args.norm_dir, f"{t}.parquet") for t in NORM_TABLES[args.split]]
+    else:
+        paths = [args.s1, args.s2, args.s3]
     with stage("load+normalise"):
         S = {}
-        for tag, path in (("S1", args.s1), ("S2", args.s2), ("S3", args.s3)):
-            df = read_source(path)
+        for tag, path in zip(("S1", "S2", "S3"), paths):
+            if args.norm_dir:
+                S[tag] = read_norm_parquet(path, tag)
+            else:
+                S[tag] = apply_normalizer(norm, read_source(path), tag)
             if args.country_filter:
                 keep = [c.strip() for c in args.country_filter.split(",")]
-                df = df.filter(pl.col("country").is_in(keep))
-            S[tag] = apply_normalizer(norm, df, tag)
+                S[tag] = S[tag].filter(pl.col("country").is_in(keep))
             log(f"   {tag}: {S[tag].height:,} rows from {path}")
         s1 = S.pop("S1")
         pool = pl.concat([S.pop("S2"), S.pop("S3")])
