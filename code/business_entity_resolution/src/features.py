@@ -61,7 +61,6 @@ __all__ = [
 ]
 
 KEY_COLUMNS = ["s1_id", "cand_id", "s1_row", "pool_row"]
-CAT_COLUMNS = ["country"]
 
 # Columns read from ROOT/norm/*.parquet (missing ones are tolerated, see _FALLBACK).
 NORM_COLUMNS = [
@@ -169,7 +168,10 @@ def load_norm(paths, columns=None) -> pa.Table:
         tabs.append(pq.read_table(p, columns=[c for c in columns if c in names]))
     if len(tabs) == 1:
         return tabs[0]
-    return pa.concat_tables(tabs, promote_options="default")
+    try:
+        return pa.concat_tables(tabs, promote_options="permissive")  # e.g. list<null> vs list<string>
+    except TypeError:  # pyarrow < 14
+        return pa.concat_tables(tabs, promote=True)
 
 
 def _col(t: pa.Table, name: str):

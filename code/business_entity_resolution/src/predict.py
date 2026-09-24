@@ -102,7 +102,11 @@ def run(a) -> dict:
     s1_rows = feats["s1_row"].to_numpy()
     pool_rows = feats["pool_row"].to_numpy()
     s1_ids, cand_ids = _as_arrow(feats["s1_id"]), _as_arrow(feats["cand_id"])
-    ctry = feats["country"].astype(str).to_numpy() if "country" in feats.columns else None
+    if "country" in feats.columns:
+        ccodes = feats["country"].cat.codes.to_numpy()
+        ccats = list(feats["country"].cat.categories)
+    else:
+        ccodes = None
     del feats
     t = time.time()
     if len(cal):
@@ -126,9 +130,9 @@ def run(a) -> dict:
     n_pairs = sum(len(pred.get(k, ())) for k in s1_order)
     log(f"wrote {out_match}: {len(s1_order):,} rows, {n_nonempty:,} non-empty ({n_nonempty / max(len(s1_order), 1):.1%}), "
         f"{n_pairs:,} matched ids, {n_pairs / max(len(s1_order), 1):.2f} per S1")
-    if ctry is not None and len(sel):
-        cs, cnt = np.unique(ctry[sel], return_counts=True)
-        log("   selected pairs by country: " + ", ".join(f"{c}={n:,}" for c, n in zip(cs, cnt)))
+    if ccodes is not None and len(sel):
+        cnt = np.bincount(ccodes[sel][ccodes[sel] >= 0], minlength=len(ccats))
+        log("   selected pairs by country: " + ", ".join(f"{c}={n:,}" for c, n in zip(ccats, cnt)))
 
     if a.save_probs:
         import pyarrow as pa
