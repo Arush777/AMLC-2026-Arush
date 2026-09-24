@@ -1,0 +1,56 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[23:00:01] cached models: ['bge-m3', 'e5-large', 'qwen3-0.6b', 'qwen3-4b']
+[23:00:01] singletons: {'US': 400, 'India': 400}
+[23:00:01] US: 6000 matched queries + 400 singletons, pool 141943, true pairs 21943
+[23:00:02]   bge-m3: sanity recall@20 (pair-weighted) ~ 0.9829
+[23:00:03]   e5-large: sanity recall@20 (pair-weighted) ~ 0.9886
+[23:00:03]   qwen3-0.6b: sanity recall@20 (pair-weighted) ~ 0.9721
+[23:00:05]   qwen3-4b: sanity recall@20 (pair-weighted) ~ 0.9832
+[23:00:33]   tfidf done
+[23:00:48]   US    bge-m3             macroF0.5(decoder)=0.9640 (threshold=0.9628 @0.74) non-singleton=0.9615 singleton_empty=1.000 P=0.989 R=0.911
+[23:00:53]   US    e5-large           macroF0.5(decoder)=0.9649 (threshold=0.9650 @0.91) non-singleton=0.9625 singleton_empty=1.000 P=0.990 R=0.910
+[23:00:57]   US    qwen3-0.6b         macroF0.5(decoder)=0.9433 (threshold=0.9421 @0.70) non-singleton=0.9395 singleton_empty=1.000 P=0.982 R=0.867
+[23:01:01]   US    qwen3-4b           macroF0.5(decoder)=0.9656 (threshold=0.9635 @0.67) non-singleton=0.9633 singleton_empty=1.000 P=0.990 R=0.914
+[23:01:06]   US    tfidf-char3        macroF0.5(decoder)=0.9644 (threshold=0.9639 @0.55) non-singleton=0.9695 singleton_empty=0.887 P=0.980 R=0.934
+[23:01:10]   US    ens:e5+bge         macroF0.5(decoder)=0.9694 (threshold=0.9447 @0.99) non-singleton=0.9673 singleton_empty=1.000 P=0.991 R=0.922
+[23:01:14]   US    ens:e5+tfidf       macroF0.5(decoder)=0.9770 (threshold=0.9648 @0.99) non-singleton=0.9756 singleton_empty=0.997 P=0.991 R=0.946
+[23:01:19]   US    ens:e5+qwen4b      macroF0.5(decoder)=0.9695 (threshold=0.9471 @0.99) non-singleton=0.9674 singleton_empty=1.000 P=0.991 R=0.922
+[23:01:23]   US    ens:e5+bge+tfidf   macroF0.5(decoder)=0.9752 (threshold=0.9669 @0.99) non-singleton=0.9735 singleton_empty=1.000 P=0.991 R=0.939
+[23:01:23] India: 6000 matched queries + 400 singletons, pool 141945, true pairs 21945
+[23:01:24]   bge-m3: sanity recall@20 (pair-weighted) ~ 0.9501
+[23:01:25]   e5-large: sanity recall@20 (pair-weighted) ~ 0.9738
+[23:01:26]   qwen3-0.6b: sanity recall@20 (pair-weighted) ~ 0.9120
+[23:01:27]   qwen3-4b: sanity recall@20 (pair-weighted) ~ 0.9512
+[23:02:10]   tfidf done
+[23:02:25]   India bge-m3             macroF0.5(decoder)=0.9146 (threshold=0.9135 @0.79) non-singleton=0.9089 singleton_empty=1.000 P=0.979 R=0.805
+[23:02:30]   India e5-large           macroF0.5(decoder)=0.9450 (threshold=0.9427 @0.92) non-singleton=0.9413 singleton_empty=1.000 P=0.982 R=0.872
+[23:02:34]   India qwen3-0.6b         macroF0.5(decoder)=0.8653 (threshold=0.8624 @0.73) non-singleton=0.8563 singleton_empty=1.000 P=0.965 R=0.732
+[23:02:38]   India qwen3-4b           macroF0.5(decoder)=0.9181 (threshold=0.9156 @0.72) non-singleton=0.9126 singleton_empty=1.000 P=0.977 R=0.823
+[23:02:43]   India tfidf-char3        macroF0.5(decoder)=0.8957 (threshold=0.8951 @0.64) non-singleton=0.8972 singleton_empty=0.870 P=0.971 R=0.785
+[23:02:47]   India ens:e5+bge         macroF0.5(decoder)=0.9416 (threshold=0.9221 @0.99) non-singleton=0.9377 singleton_empty=1.000 P=0.982 R=0.863
+[23:02:51]   India ens:e5+tfidf       macroF0.5(decoder)=0.9431 (threshold=0.9372 @0.99) non-singleton=0.9393 singleton_empty=1.000 P=0.984 R=0.868
+[23:02:56]   India ens:e5+qwen4b      macroF0.5(decoder)=0.9492 (threshold=0.9310 @0.99) non-singleton=0.9458 singleton_empty=1.000 P=0.983 R=0.882
+[23:03:00]   India ens:e5+bge+tfidf   macroF0.5(decoder)=0.9445 (threshold=0.9388 @0.99) non-singleton=0.9408 singleton_empty=1.000 P=0.984 R=0.870
+
+=== MACRO F0.5 (judging metric) on the 142k-record pool, 2-fold calibrated, real singletons included (5.9% of queries) ===
+country            model  macro_f05_decoder  macro_f05_threshold   thr  f05_nonsingleton  singleton_empty_rate  mean_precision  mean_recall    n
+     US           bge-m3             0.9640               0.9628 0.740            0.9615                1.0000          0.9891       0.9106 6400
+     US         e5-large             0.9649               0.9650 0.910            0.9625                1.0000          0.9902       0.9100 6400
+     US       qwen3-0.6b             0.9433               0.9421 0.705            0.9395                1.0000          0.9824       0.8671 6400
+     US         qwen3-4b             0.9656               0.9635 0.665            0.9633                1.0000          0.9897       0.9140 6400
+     US      tfidf-char3             0.9644               0.9639 0.550            0.9695                0.8873          0.9805       0.9344 6400
+     US       ens:e5+bge             0.9694               0.9447 0.990            0.9673                1.0000          0.9906       0.9224 6400
+     US     ens:e5+tfidf             0.9770               0.9648 0.990            0.9756                0.9973          0.9909       0.9464 6400
+     US    ens:e5+qwen4b             0.9695               0.9471 0.990            0.9674                1.0000          0.9914       0.9220 6400
+     US ens:e5+bge+tfidf             0.9752               0.9669 0.990            0.9735                1.0000          0.9913       0.9392 6400
+  India           bge-m3             0.9146               0.9135 0.790            0.9089                1.0000          0.9785       0.8048 6400
+  India         e5-large             0.9450               0.9427 0.920            0.9413                1.0000          0.9820       0.8721 6400
+  India       qwen3-0.6b             0.8653               0.8624 0.735            0.8563                1.0000          0.9648       0.7322 6400
+  India         qwen3-4b             0.9181               0.9156 0.720            0.9126                1.0000          0.9766       0.8231 6400
+  India      tfidf-char3             0.8957               0.8951 0.635            0.8972                0.8699          0.9712       0.7851 6400
+  India       ens:e5+bge             0.9416               0.9221 0.990            0.9377                1.0000          0.9818       0.8635 6400
+  India     ens:e5+tfidf             0.9431               0.9372 0.990            0.9393                1.0000          0.9838       0.8677 6400
+  India    ens:e5+qwen4b             0.9492               0.9310 0.990            0.9458                1.0000          0.9831       0.8824 6400
+  India ens:e5+bge+tfidf             0.9445               0.9388 0.990            0.9408                1.0000          0.9841       0.8700 6400
+[23:03:01] DONE

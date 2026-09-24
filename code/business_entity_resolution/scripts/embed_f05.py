@@ -50,8 +50,12 @@ def decide_and_score(qids, truth, cand_ids, cand_sim, cand_lab, tag):
         iso=IsotonicRegression(out_of_bounds='clip', y_min=0.0, y_max=1.0).fit(cand_sim[tr].ravel(), cand_lab[tr].ravel())
         # global threshold chosen on the training fold by macro F0.5
         best_t,best_s=None,-1
+        lab_tr=cand_lab[tr]; sim_tr=cand_sim[tr]; ntrue=np.array([len(truth[qids[i]]) for i in tr],dtype=np.float32)
         for t in np.linspace(0.5,0.99,50):
-            s=np.mean([f05_entity({cand_ids[i][j] for j in range(K) if cand_sim[i][j]>=t}, truth[qids[i]]) for i in tr])
+            sel=sim_tr>=t; npred=sel.sum(1); tp=(sel*lab_tr).sum(1)
+            P=np.where(npred>0,tp/np.maximum(npred,1),0.0); Rc=np.where(ntrue>0,tp/np.maximum(ntrue,1),0.0)
+            fv=np.where(tp>0,1.25*P*Rc/np.maximum(0.25*P+Rc,1e-9),0.0); fv=np.where((ntrue==0)&(npred==0),1.0,fv)
+            s=float(fv.mean())
             if s>best_s: best_s,best_t=s,t
         prob=iso.predict(cand_sim[te].ravel()).reshape(len(te),K)
         chosen={}; claims={}
@@ -96,16 +100,17 @@ for c in ['US','India']:
     sims['tfidf-char3']=(np.vstack(vals),np.vstack(idx)); log("  tfidf done")
     # ensembles: union of top-50 lists with z-scored cosine average (missing entries get the model's min z)
     def zs(v): mu,sd=v.mean(),v.std()+1e-9; return (v-mu)/sd
+    Z={kk:zs(sims[kk][0]) for kk in sims}   # z-scored once per model
     def ensemble(keys):
         out_v=[];out_i=[]
         for r in range(len(all_q)):
             d={}
             for kk in keys:
-                v,i=sims[kk]; z=zs(v)[r]; zmin=z.min()
-                for j in range(K): d.setdefault(i[r][j],[]).append((kk,z[j]))
-            rows=[(np.mean([dict(l).get(kk, zs(sims[kk][0])[r].min()) for kk in keys]), pid) for pid,l in d.items()]
+                z=Z[kk][r]; ids=sims[kk][1][r]
+                for j in range(K): d.setdefault(ids[j],{})[kk]=z[j]
+            rows=[(sum(dd.get(kk, Z[kk][r].min()) for kk in keys)/len(keys), pid) for pid,dd in d.items()]
             rows.sort(reverse=True); rows=rows[:K]
-            out_v.append([x for x,_ in rows]+[-9]*(K-len(rows))); out_i.append([p for _,p in rows]+[rows[-1][1]]*(K-len(rows)))
+            out_v.append([x for x,_ in rows]+[-9.0]*(K-len(rows))); out_i.append([p for _,p in rows]+[rows[-1][1]]*(K-len(rows)))
         return np.array(out_v,dtype=np.float32), np.array(out_i)
     ens={}
     if 'e5-large' in sims and 'bge-m3' in sims: ens['ens:e5+bge']=ensemble(['e5-large','bge-m3'])
