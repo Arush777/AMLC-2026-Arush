@@ -53,6 +53,32 @@ def work(args):
         r.pop('addr_postal',None)
         rows.append(r)
     return rows, errs
+
+SCHEMA=pa.schema([
+    ('entity_id',pa.string()),('country',pa.string()),('raw_name',pa.string()),('raw_address',pa.string()),
+    ('name_core',pa.string()),('name_legal',pa.string()),('name_tokens',pa.list_(pa.string())),('name_spaceless',pa.string()),
+    ('name_alt_names',pa.list_(pa.string())),('name_is_domain_form',pa.bool_()),('name_has_indic_script',pa.bool_()),('name_full',pa.string()),
+    ('name_translit',pa.string()),('name_translit_tokens',pa.list_(pa.string())),('name_translit_unknown',pa.int32()),
+    ('addr_tokens',pa.list_(pa.string())),('addr_tokens_translit',pa.list_(pa.string())),('addr_numbers',pa.list_(pa.string())),
+    ('addr_street_number',pa.string()),('addr_city',pa.string()),('addr_state',pa.string()),('addr_parts',pa.list_(pa.string())),
+    ('addr_district',pa.string()),('addr_localities',pa.list_(pa.string())),('addr_street',pa.string()),('blocking_keys',pa.list_(pa.string())),
+])
+def _to_table(rows):
+    cols={f.name:[r.get(f.name) for r in rows] for f in SCHEMA}
+    arrays=[]
+    for f in SCHEMA:
+        v=cols[f.name]
+        if pa.types.is_list(f.type): v=[[str(x) for x in (vv or [])] for vv in v]
+        elif pa.types.is_string(f.type): v=['' if vv is None else str(vv) for vv in v]
+        elif pa.types.is_boolean(f.type): v=[bool(vv) for vv in v]
+        else: v=[int(vv or 0) for vv in v]
+        # Build the array with an explicit type so an all-empty list column (e.g. name_alt_names with
+        # no rows matched in this chunk) is still typed list<string>, not the list<null> pyarrow infers
+        # from an untyped Python list of empty lists — that mismatch broke ParquetWriter.write_table
+        # across chunks with a fixed schema.
+        arrays.append(pa.array(v, type=f.type))
+    return pa.Table.from_arrays(arrays, schema=SCHEMA)
+
 def run_table(tbl):
     t0=time.time(); src=f'{R}/parquet/{tbl}.parquet'; os.makedirs(f'{R}/norm',exist_ok=True); out=f'{R}/norm/{tbl}.parquet'
     T=pq.read_table(src, columns=['entity_id','business_name','business_address','country'])
@@ -63,8 +89,8 @@ def run_table(tbl):
     with Pool(W) as pool:
         for rows,e in pool.imap(work, chunks, chunksize=1):
             errs+=e; done+=len(rows)
-            tab=pa.Table.from_pylist(rows)
-            if writer is None: writer=pq.ParquetWriter(out, tab.schema, compression='zstd')
+            tab=_to_table(rows)
+            if writer is None: writer=pq.ParquetWriter(out, SCHEMA, compression='zstd')
             writer.write_table(tab)
             if done % (CH*25) == 0: print(f"  {tbl}: {done}/{n} {time.time()-t0:.0f}s", flush=True)
     writer.close()
