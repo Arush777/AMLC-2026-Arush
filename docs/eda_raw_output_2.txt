@@ -1,0 +1,77 @@
+=== ORPHAN HARDNESS: exact normalized name / address collision with some S1 entity (same country) ===
+src  matched     n  name_hits_s1  addr_hits_s1
+ S2    False 25822        0.0505        0.0039
+ S2     True 71391        0.2891        0.1277
+ S3    False 26016        0.0608        0.0000
+ S3     True 76771        0.2959        0.0441 [53s]
+
+=== ORPHANS: do they duplicate each other? share of orphan records whose exact norm name appears >=2x among orphans of same src+country (vs matched) ===
+src  matched  name_dup_share  addr_dup_share
+ S2    False          0.1633          0.0132
+ S2     True          0.3707          0.2721
+ S3    False          0.1308          0.0134
+ S3     True          0.3524          0.2148 [72s]
+
+=== STREET NUMBER PERTURBATION among matched pairs (both sides start with a number) ===
+src country     n  leading_number_equal
+ S2   India 16898                0.7216
+ S2      US 25363                0.8313
+ S3   India 17713                0.7401
+ S3      US 27402                0.8280 [74s]
+
+=== S1 street-number presence and vendor drop rate ===
+0.6828 S1 addresses begin with a number
+
+=== FRANCE test samples ===
+## t1
+  'UN Maison SA'                                   | '18 Rue Allard-Dugauquier, Lille, Hauts-de-France'
+  'Associatif Loisirs SARL'                        | '15 Allée Madeleine, Pays de la Loire, La Baule-Escoublac'
+  'Freedom Residence SARL'                         | '8 Bis Rue du Fresche Blanc, Nantes, Pays de la Loire'
+  'Maison Mx'                                      | '49 Rue Fougnet, Pessac, Nouvelle-Aquitaine'
+  'Nantes Gestion SARL'                            | '10 Impasse Haute de la Marrière, Nantes, Pays de la Loire'
+  'Pharmacie Handi'                                | '2 Allée des Magnolias, Saint-Nazaire, Pays de la Loire'
+  'Sympa & Fils SARL'                              | 'Lille, Hauts-de-France, 6 PL Saint Andre'
+  'IS Sport SARL'                                  | 'Saint-Nazaire, 48 Rue Claude Perrault, Pays de la Loire'
+  'Union du Bulle'                                 | '8 b Avenue des Sports, Pornic, Pays de la Loire'
+  'Ets Entraide SARL'                              | '155 Rue Berruer, Bordeaux, Nouvelle-Aquitaine'
+## t2
+  'Pessac Parents  SARL'                           | '17 BIS ALLÉE CARLE VERNET, PESSAC'
+  'lille jeunes sa'                                | '10 CH. DE LA COTONNIÈRE, LILLE'
+  'QW SECTION S.A.S.'                              | '73 RUE ÉMILE FOURCAND, BORDEAUX, Nouvelle-Aquitaine'
+  'Leon Amicale France SARL'                       | '(127) RUE JEAN-RENAUD DANDICOLLE, BORDEAUX, Nouvelle-Aquitaine'
+  'DELEVES EURL DÉVELOPPEMENT'                     | 'BORDEAUX, Gironde, 97 R DES ORANGERS'
+  'Residents & Fïls EURL'                          | '47 RUE DU MARCHAL FOCH, PORNIC, Loire-Atlantique'
+  'CHAMOND SANTE INTERNATIONAL SÀRL'               | '26 RUE DE PHILIPPEVILLE, ROUBAIX'
+  'Petits  &'                                      | 'Nº 50 CITÉ LAFON, BORDEAUX, Gironde'
+  'Musee Maison'                                   | '56 BIS RUE DE BÉTHUNE, LILLE, Nord'
+  'Mozaic Societe (France) SAS'                    | '15 R. DE COURTRAI, ROUBAIX, Nord'
+## t3
+  'SA Tourisme Societe Participations'             | '46 Rue Des Fauvettes Cap Ferret, Lège-Cap-Ferret'
+  'Relais Amicale Développement SCI'               | 'N° 55 Rue Masséna, Calais, Hauts-de-France'
+  'Nantes Pharmacie'                               | '3 Rue César Franck, Nantes'
+  'Irish Theatre Sàrl'                             | '49, Pessac'
+  'AUBRAC CHASSE THEATRE SAS'                      | '47 R. Colbert, Calais, Hauts-de-France'
+  'Lycée Saint Fresh'                              | '1 Rue Du Moulin, Nantes, Loire-Atlantique'
+  'MDSB'                                           | '46 Rue du Halot, Tourcoing, Hauts-de-France'
+  'Petits Fgcoslr SCI'                             | 'Lille, 2 Imp. Becker'
+  'École primaire Pïerre'                          | '130 R De La Republique, Dunkerque, Nord'
+  'ZGY Sêction SARL'                               | '# 51 Rue Raspail, Lille, Nord'
+
+=== French name suffix tokens (test S1 France, top 20 last tokens) ===
+{'sarl': 73480, 'sas': 52276, 'eurl': 16979, 'sa': 12753, 'sasu': 10721, 'sci': 8360, 'ei': 4182, 'club': 2619, 'jean': 1713, 'france': 1577, 'ecole': 1494, 'amicale': 1446, 'comite': 1399, 'sainte': 1304, 'sportive': 1155, 'amis': 961, 'pierre': 957, 'cie': 877, 'notre': 848, 'centre': 814}
+=== French address first tokens after number (street types) ===
+{'rue': 141064, '': 36676, 'avenue': 25765, 'allée': 9097, 'boulevard': 7565, 'impasse': 4303, 'bis': 3689, 'route': 3408, 'place': 2697, 'chemin': 2651, 'cour': 1868, 'cours': 1829, 'av': 1653, 'bd': 1517, 'quai': 1479}
+
+=== singletons sample ===
+  India  'Green Projects Private Limited'              | 'Mig 154, Flat No 301, Triveni Towers, Road No 1, Kphb, Tirumalagiri, Hyderabad, Telangana'
+  US     'Frontier Summit Partners'                    | 'KY, Murray, Unit 1728B, 1734 Campbell Street'
+  India  'Urvara Technology Private Limited'           | 'Madhya Pradesh, 213, Indore, B Block, 2 Floor 8-A, R.N.T. Marg'
+  US     'Charmain Luedtke Utility LLC'                | '605 Center Street, Fairfield, IL'
+  US     'Maxine Alcorn Cion LLC'                      | '124 Meredith Street, Hampton City, VA'
+  India  'PYY Metals Private Limited'                  | 'Howrah, 9 Biswanath Lodgebarrackpore Manirampur, Kolkata, West Bengal'
+  India  'Aditya International Limited'                | '15, Floor 1, 71/77, M J Market, Shaikh Memon Stree Champa Gully, M J Market, Kalbadevi, Mumbai, Mumbai City, Maharashtra'
+  US     'Segura, Taylor & Rivera Bio LLC'             | '7750 Snapdragon Drive, Chanhassen, MN'
+
+=== US: does S1 name+city uniquely identify? share of S1 US rows with duplicate (nn, last two addr tokens) ===
+0.0091
+done [76s]

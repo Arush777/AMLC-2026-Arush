@@ -1,0 +1,74 @@
+=== C1 control chars (\x80-\x9f, e.g. \x92 cp1252 apostrophe) per table/country ===
+s1 country       n  c1_addr  c1_name
+  India  883188    539.0      0.0
+     US 1323633      0.0      0.0
+s2 country       n  c1_addr  c1_name
+  India 2017799   1118.0      0.0
+     US 3016817      0.0      0.0
+s3 country       n  c1_addr  c1_name
+  India 2115547    949.0      0.0
+     US 3170056      0.0      0.0
+t1 country      n  c1_addr  c1_name
+ France 259452      0.0      2.0
+  India 809986    457.0      0.0
+     US 663106      0.0      0.0
+t2 country       n  c1_addr  c1_name
+ France  703378      0.0      2.0
+  India 2312565   1185.0      0.0
+     US 1871330      0.0      0.0
+t3 country       n  c1_addr  c1_name
+ France  731615      0.0      5.0
+  India 2405000   1017.0      0.0
+     US 1945701      0.0      0.0
+examples: ['NEAR JAGAT DARSHAN SOCIETY, KADI KALOL ROAD, VILLAGE-KADI, TALUKA-KADI, DISTRICT Â\x80\x93 MA, HESANA, MAHESANA, Gujarat', 'C-#45, KAILASH APPARTMENTS, LALA LAJPAT RAI MARG, KAILASH COLONY, GREATER KAILASH Â\x80\x93I, NEW DELHI, GURGAON, Delhi', '243, SECOND FLOOR, BLOCK Â\x80\x93 EF, JOYOS HUB TOWN, ADAJAN, SURAT, null, ગુજરાત', 'C/0095-99, SECOND FLOOR, LAJPAT NAGAR Â\x80\x93 II, NEW DELHI, दिल्ली', 'PLOT NO. C 36 Â\x80\x93 42, FOCAL POINT, MANDI GOBINDGARH, Punjab']
+examples t1: ['#302 Challaâ\x80\x99S Janakiram Residency, 1-65/14/6/14, Guttala Begumpet, Serilingamaplly, Madha, Pur, Hyderabad, Rangareddy, Telangana', 'B Â\x80\x93 59, Midc, Ph 1, Dombivali, Thane, Maharashtra', 'Shop-F22, Xth Central Mall, Mahavir Nagar, Sector 10, Next To Dâ\x80\x99Mart, Kandivali Wes, T, Mumbai, Mumbai City, Maharashtra', 'Gn-26, Sector Â\x80\x93 V, Salt Lake., Kolkata, Parganas North, West Bengal', 'Anmol Apartment Flat No. 301, Jalaram Â\x80\x93 1, University Road, Rajkot, Gujarat']
+other non-ascii, non-accent chars in France names (top):
+  t1 {'é': 913, 'É': 424, 'è': 356, 'ç': 5, 'ô': 1, 'ê': 1}
+  t2 {'é': 916, 'É': 540, 'è': 263, 'Ç': 164, 'À': 112, 'à': 109, 'È': 97, 'ô': 77, 'â': 56, 'ë': 26, 'Ô': 26, 'ê': 24, 'î': 23, 'ï': 22, 'Â': 15, 'ç': 13, 'û': 11, 'ù': 9, 'Ë': 8, 'Î': 7, 'Û': 6, 'Ï': 4, 'Ù': 3, 'Ê': 3}
+  t3 {'é': 1070, 'É': 343, 'è': 328, 'à': 165, 'Ç': 120, 'ô': 92, 'â': 74, 'À': 61, 'ç': 45, 'ï': 34, 'ë': 32, 'î': 31, 'È': 31, 'ê': 24, 'ù': 17, 'û': 10}
+US S2 injected-accent chars (top):
+  {'á': 401, 'ó': 383, 'é': 369, 'Í': 308, 'Á': 290, 'í': 224, 'É': 184, 'Ó': 151, 'ú': 95, 'Ú': 40} [5s]
+
+=== France address parts (comma-separated) — top 45 per table ===
+-- t1
+{'Hauts-de-France': 101521, 'Nouvelle-Aquitaine': 85197, 'Pays de la Loire': 72734, 'Bordeaux': 42931, 'Nantes': 37331, 'Lille': 34176, 'Tourcoing': 18153, 'Dunkerque': 17067, 'Roubaix': 16300, 'Calais': 15826, 'Saint-Nazaire': 13679, 'Pessac': 12611, 'La Teste-de-Buch': 11294, 'Mérignac': 10287, 'Lège-Cap-Ferret': 8072, 'Pornic': 7831, 'La Baule-Escoublac': 6957, 'Saint-Herblain': 6935, 'Maison des Associations': 239, 'La Teste de Buch': 76, 'Maison de la Vie Associative': 68, 'Maison des associations': 55, 'Le Clion': 48, 'RPT de lEurope': 47, 'Lomme': 45, 'Hellemmes Lille': 38, 'maison des associations': 36, 'CHEM1 de la Censive du Tertre': 34, 'RUE du 11 Novembre 1918': 32, 'Terre-Plein du Jeu de Mail': 31, 'Maison des Sports': 31, '': 25, 'rue monge': 24, 'IUT C': 21, 'Sainte-Marie': 21, 'RUE du 11 novembre 1918': 21, 'AV Willy Brandt': 19, 'Appartement 4': 19, 'Rez de Chaussee': 19, 'Maison des Associations de Lille': 18, 'Appartement 3': 17, 'Etage 2': 17, 'rue mackellerie': 17, 'AV Leon Duguit': 17, 'Appartement 1': 17}
+-- t2
+{'BORDEAUX': 100369, 'Hauts-de-France': 88036, 'NANTES': 86919, 'LILLE': 79885, 'Gironde': 74953, 'Nord': 74891, 'Nouvelle-Aquitaine': 74122, 'Loire-Atlantique': 63087, 'Pays de la Loire': 62900, 'TOURCOING': 42283, 'DUNKERQUE': 39749, 'ROUBAIX': 38210, 'CALAIS': 36533, 'PESSAC': 29398, 'SAINT-NAZAIRE': 23813, 'LA TESTE-DE-BUCH': 22959, '': 21589, 'PORNIC': 18332, 'MÉRIGNAC': 16424, 'LA BAULE-ESCOUBLAC': 14070, 'Pas-de-Calais': 13840, 'Bordeaux': 12723, 'SAINT-HERBLAIN': 12271, 'LÈGE-CAP-FERRET': 11508, 'Nantes': 10970, 'Lille': 10134, 'MERIGNAC': 7095, 'Tourcoing': 5356, 'Dunkerque': 5058, 'LEGE-CAP-FERRET': 4929, 'Roubaix': 4916, 'Calais': 4602, 'Saint-Nazaire': 4112, 'ST-NAZAIRE': 3967, 'ST.-NAZAIRE': 3957, 'Pessac': 3821, 'La Teste-de-Buch': 3493, 'LA TESTE DE BUCH': 3390, 'Mérignac': 3243, 'Lège-Cap-Ferret': 2522, 'Pornic': 2318, 'La Baule-Escoublac': 2147, 'Saint-Herblain': 2077, 'ST.-HERBLAIN': 2062, 'LA BAULE ESCOUBLAC': 2009}
+-- t3
+{'Bordeaux': 117641, 'Nantes': 102067, 'Hauts-de-France': 98929, 'Lille': 93347, 'Nouvelle-Aquitaine': 82825, 'Nord': 75969, 'Gironde': 75467, 'Pays de la Loire': 71312, 'Loire-Atlantique': 63797, 'Tourcoing': 49441, 'Dunkerque': 46760, 'Roubaix': 44700, 'Calais': 43238, 'Pessac': 34739, 'Saint-nazaire': 23832, 'La Teste-de-buch': 22710, '': 21586, 'Pornic': 21548, 'Mérignac': 21011, 'La Baule-escoublac': 14020, 'Pas-de-Calais': 13998, 'Saint-herblain': 12226, 'Lège-cap-ferret': 11365, 'Merignac': 7185, 'Saint-Nazaire': 5710, 'Lege-cap-ferret': 4887, 'La Teste-de-Buch': 4863, 'St-nazaire': 3998, 'St.-nazaire': 3910, 'Lège-Cap-Ferret': 3451, 'La Teste De Buch': 3417, 'La Baule-Escoublac': 3013, 'Saint-Herblain': 2847, 'St-herblain': 2021, 'St.-herblain': 1995, 'La Baule Escoublac': 1985, 'Lège Cap Ferret': 1598, 'Lege Cap Ferret': 688, 'Maison Des Associations': 597, 'Maison De La Vie Associative': 139, 'Lomme': 103, 'Le Clion': 96, 'Rpt De Leurope': 67, 'Hellemmes Lille': 65, 'Terre-plein Du Jeu De Mail': 63}
+
+=== France: number of comma parts per address ===
+t1 {2: 68, 3: 249389, 4: 9754, 5: 189, 6: 52}
+t2 {1: 21717, 2: 223689, 3: 445408, 4: 12251, 5: 258, 6: 55}
+t3 {1: 21694, 2: 221722, 3: 474361, 4: 13478, 5: 287, 6: 73}
+
+=== France S1: share of addresses whose FIRST part starts with a number (canonical order) ===
+0.8601 | US: 0.8601 | India: 0.2572
+
+=== France names: first tokens (top 30) and name length/token count vs US/India ===
+{'maison': 7386, 'ets': 5258, 'etablissements': 5174, 'bordeaux': 5169, 'centre': 4711, 'ecole': 4594, 'nantes': 4465, 'lille': 4204, 'association': 4005, 'amicale': 3909, 'federation': 3880, 'comite': 3876, 'club': 3814, 'union': 3810, 'saint': 2518, 'clinique': 2416, 'lycee': 2412, 'pharmacie': 2382, 'ehpad': 2378, 'institut': 2377, 'college': 2370, 'la': 2258, 'tourcoing': 2174, 'dunkerque': 2106, 'roubaix': 2053, 'calais': 1955, 'pessac': 1468, 'deleves': 1390, 'merignac': 1294, 'team': 1099}
+country  tokens  chars  distinct_names      n  uniq_ratio
+  India    3.70   26.4          518593 809986       0.640
+     US    3.49   22.5          517095 663106       0.780
+ France    3.08   19.4          192254 259452       0.741
+France S1 name-collision share (freq>=2 / >=5 / >=20): (0.3441, 0.1778, 0.0595)
+top 15 France S1 names: {'bordeaux club sarl': 205, 'nantes club sarl': 157, 'lille club sarl': 147, 'lille club sas': 122, 'bordeaux club sas': 118, 'nantes club sas': 117, 'bordeaux amicale sarl': 116, 'lille ecole sarl': 100, 'bordeaux ecole sarl': 98, 'bordeaux comite sarl': 97, 'bordeaux amicale sas': 96, 'nantes ecole sarl': 95, 'nantes amicale sarl': 92, 'nantes comite sarl': 89, 'lille amicale sarl': 85}
+France S1 address-collision share (freq>=2): 0.1111
+France: distinct (name, city-ish) uniqueness — share of S1 France with duplicate (nn, last token of address): 0.2184
+
+=== France vendor style: case, empty, region/department presence ===
+t1      n  has_region  has_dept  has_neither  bis_ter  abbrev  has_legal
+259452         1.0    0.0033          0.0   0.0489  0.0323      0.689
+t2      n  has_region  has_dept  has_neither  bis_ter  abbrev  has_legal
+703378        0.32    0.3244       0.3567   0.0328  0.2021     0.5524
+t3      n  has_region  has_dept  has_neither  bis_ter  abbrev  has_legal
+731615      0.3459    0.3152         0.34    0.033  0.1954     0.5435
+
+=== France test S2/S3: share with name in ALL CAPS vs S1 ===
+ t   caps
+S2 0.2081
+S3 0.0561
+
+=== cities: extract likely city = part that is not numeric, not region, not dept (S1 France) top 25 ===
+{'Bordeaux': 42931, 'Nantes': 37331, 'Lille': 34176, 'Tourcoing': 18153, 'Dunkerque': 17067, 'Roubaix': 16300, 'Calais': 15826, 'Saint-Nazaire': 13679, 'Pessac': 12611, 'La Teste-de-Buch': 11294, 'Mérignac': 10287, 'Lège-Cap-Ferret': 8072, 'Pornic': 7831, 'La Baule-Escoublac': 6957, 'Saint-Herblain': 6935, 'Maison des Associations': 239, 'La Teste de Buch': 76, 'Maison de la Vie Associative': 68, 'Maison des associations': 55, 'Le Clion': 48, 'RPT de lEurope': 47, 'Lomme': 45, 'Hellemmes Lille': 38, 'maison des associations': 36, 'Maison des Sports': 31}
+done [11s]

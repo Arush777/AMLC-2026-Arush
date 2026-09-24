@@ -1,0 +1,368 @@
+loaded s1 2206821 [9s]
+loaded s2 5034616 [25s]
+loaded s3 5285603 [52s]
+loaded gt 2206821 [56s]
+loaded t1 1732544 [61s]
+loaded t2 4887273 [78s]
+loaded t3 5082316 [98s]
+
+=== GROUND TRUTH STRUCTURE ===
+gt rows / unique s1 / s1 rows: (2206821, 2206821) (2206821,)
+gt ids not in s1: 0 | s1 not in gt: 0
+singleton rate: 0.0558
+match-count hist:
+ n    cnt  share
+ 0 123247 0.0558
+ 1 119157 0.0540
+ 2 375212 0.1700
+ 3 530841 0.2405
+ 4 484115 0.2194
+ 5 321957 0.1459
+ 6 164868 0.0747
+ 7  63968 0.0290
+ 8  18680 0.0085
+ 9   4205 0.0019
+10    534 0.0002
+11     37 0.0000
+n2 (S2 matches) hist: {0: 0.1304, 1: 0.3576, 2: 0.2958, 3: 0.1513, 4: 0.054, 5: 0.0109}
+n3 (S3 matches) hist: {0: 0.1207, 1: 0.3246, 2: 0.3029, 3: 0.1688, 4: 0.0658, 5: 0.016, 6: 0.0013}
+S2-only / S3-only / both / none: (0.0648, 0.0745, 0.8048, 0.0558)
+pairs total / distinct b / max parents per b: (7638365, 7638365, 1)
+ids with >1 parent: 0
+S2 coverage 3693619/5034616 = 0.7336  orphans 1340997 | S3 coverage 3944746/5285603 = 0.7463  orphans 1340857
+matched ids missing from s2/s3 files: 0
+per-country:
+country  s1_cnt  singleton_rate  mean_n_nonsingleton  has_s2  has_s3
+     US 1323633          0.0558                3.664  0.8695  0.8793
+  India  883188          0.0559                3.670  0.8698  0.8794
+per-country match hist (share):
+country   India      US
+n                      
+0        0.0559  0.0558
+1        0.0537  0.0542
+2        0.1698  0.1702
+3        0.2400  0.2409
+4        0.2193  0.2194
+5        0.1464  0.1455
+6        0.0753  0.0743
+7        0.0291  0.0289
+8        0.0085  0.0085
+9        0.0019  0.0019
+10       0.0002  0.0003
+11       0.0000  0.0000
+gt done [113s]
+
+=== COUNTRY AGREEMENT / ORPHANS ===
+gt pairs country agree rate: (1.0, 7638365)
+s1 {'US': 1323633, 'India': 883188}
+s2 {'US': 3016817, 'India': 2017799}
+s3 {'US': 3170056, 'India': 2115547}
+t1 {'India': 809986, 'US': 663106, 'France': 259452}
+t2 {'India': 2312565, 'US': 1871330, 'France': 703378}
+t3 {'India': 2405000, 'US': 1945701, 'France': 731615}
+orphans by src/country:
+src country  orphans  share_of_src_orphans
+ S2   India   537254                0.4006
+ S2      US   803743                0.5994
+ S3   India   536249                0.3999
+ S3      US   804608                0.6001
+orphan rate by src/country (orphans / all records of that src+country):
+src country  orphan_rate
+ S2   India       0.2663
+ S2      US       0.2664
+ S3   India       0.2535
+ S3      US       0.2538
+country done [116s]
+
+=== FIELD QUALITY PER SOURCE (train + test) ===
+--- s1 ---
+country       n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+  India  883188         0.0         0.0            0.0         0.0         0.0          0.0       0.0006        0.0        0.0     0.0513   0.0027   0.0000         0.9128      26.4      77.7         4.66
+     US 1323633         0.0         0.0            0.0         0.0         0.0          0.0       0.0000        0.0        0.0     0.0000   0.1082   0.0013         1.0000      22.5      35.0         2.16
+  exact dup (name,addr) rows: 0 | dup name rows: 667592
+--- s2 ---
+country       n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+  India 2017799         0.0      0.0287          0.022      0.2314      0.2336       0.0437       0.0006     0.1494     0.2387     0.1266   0.0107   0.0000         0.9132      27.4      68.2         3.87
+     US 3016817         0.0      0.0368          0.029      0.0000      0.0000       0.0670       0.0000     0.2155     0.8981     0.1056   0.1013   0.0139         0.9020      23.6      31.5         2.00
+  exact dup (name,addr) rows: 25891 | dup name rows: 632607
+--- s3 ---
+country       n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+  India 2115547         0.0      0.0307         0.0205      0.1296       0.222       0.0532       0.0005     0.0258     0.0004     0.1343   0.0100   0.0000         0.9006      27.0      59.1         3.73
+     US 3170056         0.0      0.0350         0.0276      0.0000       0.000       0.0680       0.0000     0.0320     0.0000     0.1051   0.1017   0.0133         0.9130      24.0      38.4         2.12
+  exact dup (name,addr) rows: 18881 | dup name rows: 633994
+--- t1 ---
+country      n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+ France 259452         0.0         0.0         0.0000         0.0         0.0       0.1572       0.2784        0.0        0.0     0.0803   0.0039   0.0001         0.9958      19.4      50.1         2.04
+  India 809986         0.0         0.0         0.0001         0.0         0.0       0.0000       0.0006        0.0        0.0     0.0514   0.0026   0.0000         0.9127      26.4      77.7         4.66
+     US 663106         0.0         0.0         0.0000         0.0         0.0       0.0000       0.0000        0.0        0.0     0.0000   0.1082   0.0012         1.0000      22.5      35.0         2.16
+  exact dup (name,addr) rows: 0 | dup name rows: 493677
+--- t2 ---
+country       n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+ France  703378         0.0      0.0306         0.0000      0.0000       0.000       0.2454       0.1815     0.2080     0.2898     0.1296   0.0050   0.0002         0.9315      21.1      39.5         1.64
+  India 2312565         0.0      0.0228         0.0220      0.2326       0.235       0.0398       0.0005     0.1412     0.2400     0.1201   0.0104   0.0000         0.9303      28.3      68.7         3.89
+     US 1871330         0.0      0.0294         0.0291      0.0000       0.000       0.0625       0.0000     0.2042     0.9048     0.0969   0.1034   0.0142         0.9205      24.3      31.8         2.01
+  exact dup (name,addr) rows: 22642 | dup name rows: 576232
+--- t3 ---
+country       n  empty_name  empty_addr  null_tok_addr  indic_name  indic_addr  accent_name  accent_addr  caps_name  caps_addr  junk_name  d5_addr  d6_addr  anydigit_addr  name_len  addr_len  addr_commas
+ France  731615         0.0      0.0294         0.0000      0.0000      0.0000       0.2394       0.1860     0.0561     0.0000     0.1268   0.0051   0.0002         0.9338      21.1      40.0         1.66
+  India 2405000         0.0      0.0246         0.0213      0.1312      0.2259       0.0488       0.0004     0.0247     0.0004     0.1283   0.0096   0.0000         0.9188      27.9      59.4         3.75
+     US 1945701         0.0      0.0284         0.0280      0.0000      0.0000       0.0639       0.0000     0.0320     0.0000     0.0977   0.1041   0.0137         0.9292      24.6      38.8         2.13
+  exact dup (name,addr) rows: 16305 | dup name rows: 560387
+fields done [163s]
+
+=== S1 COLLISIONS (chains / shared buildings), train S1 ===
+distinct norm names: 1520684 of 2206821
+share of S1 with norm-name freq>=2 / >=5 / >=20: (0.3928, 0.2322, 0.1489)
+same within country: (0.3925, 0.2317)
+top 15 names:
+                       nn   c
+       primary care group 253
+    ear nose throat group 251
+          pediatric group 222
+      womens health group 220
+   physical therapy group 218
+   pediatric dental group 216
+  behavioral health group 215
+       chiropractic group 209
+         orthopedic group 208
+                eye group 207
+             dental group 205
+             family group 204
+        dermatology group 202
+             vision group 199
+pediatric dentistry group 198
+share of S1 with norm-address freq>=2: 0.0531
+top 8 addresses:
+                                                                                 na  c
+                                                    108 norle street college twp pa 14
+                                                  218 phillips street storm lake ia 13
+                                                     43 franklin street delaware oh 13
+55 lavkush vihar singhpur kachhar bithoor road kalyanpur kanpur nagar uttar pradesh 13
+                                            104 roadrunner circle elephant butte nm 13
+                                               1921 willow park drive fort worth tx 13
+                                                         333 court avenue selmer tn 12
+                                                   4024 high creek road bismarck nd 12
+S1 exact dup (nn,na): 0
+name-token stats: distinct tokens, and share of S1 names whose rarest token has df<=3:
+(108857,) (0.038, 0.18, 0.4113)
+top 25 name tokens by df: {'limited': 522340, 'private': 432394, 'llc': 355736, 'inc': 238309, 'ltd': 148598, 'pvt': 121462, 'india': 59420, 'and': 57296, 's': 55538, 'care': 52891, 'c': 52432, 'of': 43755, 'associates': 42804, 'group': 40358, 'llp': 39726, 'center': 35261, 'partners': 34952, 'corp': 34738, 'services': 31129, 'health': 28264, 'p': 28180, 'co': 27544, 'clinic': 27489, 'l': 27418, 'pc': 27084}
+collisions done [177s]
+
+=== ID LEAKAGE ===
+corr(numeric S1 id, numeric matched id): 0.0001
+corr(S1 row pos, S2 row pos): (0.001, 3693619)
+corr(S1 row pos, S3 row pos): (-0.0007, 3944746)
+corr(gt row pos, s1 row pos): 0.0003
+gt sorted by n? corr(gt.rn, n): 0.0003
+id numeric length dist s1/s2: {3: 4, 4: 20, 5: 203, 6: 2072, 7: 19912, 8: 198190, 9: 1986420} {3: 3, 4: 40, 5: 469, 6: 4404, 7: 45433, 8: 453700, 9: 4530567}
+leak done [180s]
+
+=== MATCHED-PAIR SAMPLE STATS (10k random pairs) ===
+                n  name_exact  addr_exact  addr_empty  indic_name  indic_addr  name_j  addr_j
+src country                                                                                  
+S2  India    1929       0.170       0.105       0.034       0.233       0.240   0.517   0.759
+    US       2896       0.313       0.140       0.048       0.000       0.000   0.711   0.644
+S3  India    2098       0.173       0.049       0.031       0.134       0.219   0.563   0.611
+    US       3077       0.297       0.043       0.042       0.000       0.000   0.697   0.483
+name jaccard quantiles by src:
+     0.02  0.05  0.10  0.25   0.50
+src                               
+S2    0.0   0.0   0.0   0.5  0.667
+S3    0.0   0.0   0.0   0.5  0.667
+addr jaccard quantiles by src:
+     0.02   0.05   0.10   0.25   0.50
+src                                  
+S2    0.0  0.222  0.364  0.500  0.714
+S3    0.0  0.133  0.231  0.375  0.500
+share of pairs with name_j==0 AND addr_j==0 (hopeless for token methods): 0.0 | name_j==0: 0.1428 | addr_j==0: 0.0398
+
+--- side-by-side samples ---
+
+##### S2 / US
+  S1: 'United Greenland Inc.'                            | 'IN, 3728 600, Alexandria'
+  S2: 'United Greenland'                                 | '3728 600, PO BOX 4156, ALEXANDRIA, IN'
+
+  S1: 'Veltech Harbor Oak'                               | '3157 2350 Street, Beecher City, IL'
+  S2: 'veltech harbor oak'                               | '3157 2350 STREET, BEECHER CITYC DP, IL'
+
+  S1: 'Royal Genomic Works Center'                       | '1410 Lakeview Road, Clarksville, TN'
+  S2: 'Royal Gcomc Works [Center]'                       | 'CLARKSVILLE, TN, 1410 LAKEVIEW ROAD'
+
+  S1: 'Colonial Learning Center'                         | '20707 Chapman Road, Sherwood, OR'
+  S2: 'Colonial Learning Center Co'                      | '20707 Chapman Rd, SHEWROOD, OR'
+
+  S1: 'Vision Empire Specialists'                        | '3222 Locust Avenue, Maineville, OH'
+  S2: 'Vision Empire'                                    | '3222 LOCUST AVENUE, MAINEVILLE, OH'
+
+  S1: 'XM Resorts LLC'                                   | 'Anacortes, 4805 Cypress Drive, WA'
+  S2: 'XM Résorts LLC'                                   | '4805 CYPRESS DR, ANACORTES, WA'
+
+  S1: 'Faia Atlantic Kodiak Inc'                         | '38 Lerma Lane, Stockdale, TX'
+  S2: 'Faia Atlantic Kodiak Incorporated'                | ''
+
+  S1: 'Patriot Ministries'                               | '8318 Johnswood Drive, Portland, OR'
+  S2: 'PATRIOT-MINISTRIES'                               | 'JOHNSWOOD DR, PORTLAND CITTY, OR'
+
+  S1: 'Human Rights Trust'                               | '11307 Moraine Drive, Palos Hills, IL'
+  S2: 'Human-Rights  Trust'                              | '11307 MORAINE DRIVE, PALOS HILLS, IL'
+
+  S1: 'Orthopedic Crystal Care Associates Co'            | '1045 Newcastle Road, Gastonia, NC'
+  S2: 'Orthopedic Crystal Associates Co Services'        | ''
+
+  S1: 'Piatek, Loera and Kegley Global LLC'              | '702 Franklin Drive, Allen, TX'
+  S2: 'PIATEK LORA AND KEGLEY GLOBAL LLC'                | 'TX, ##702 FRANKLIN DR, ALLEN'
+
+  S1: 'Valley Legacy Ashford LLC'                        | '400 D Street, Unit 320, Galt, CA'
+  S2: 'LLC Valley Lfgoy Ashford'                         | '0400 D STREET, GALT, CA'
+
+
+##### S2 / India
+  S1: 'Technology Peregrine Trades Private Limited'      | '40 D, Jcm, Dlf -2, Gurugram, Gurgaon, Haryana'
+  S2: 'Technology Peregrine Trades Private Límited'      | '40 D, JCM, DLF -2, GURUGRAM, Haryana'
+
+  S1: 'Indo Consultancy Pvt Ltd'                         | '10075 (8/39), First Floor, Wea, Karol Bagh, New Delhi, Central Delhi, Delhi'
+  S2: 'Indo Consultancy Ltd-Pvt'                         | 'A-10075 (8/39), FIRST FLOOR, WEA, KAROL BAGH, NEW DELHI, Delhi'
+
+  S1: 'Sai Medical Centre'                               | 'Hyderabad, Flora Apratments, Road No:2, Banjara Hills, Hyderabad, Flat No:406, Telangana'
+  S2: 'SAI MEDICAL CINAE'                                | 'FLAT NO:406, FLORA APRATMENTS, ROAD NO:2, BANJARA HILLS, HYDERABAD, Andhra Pradesh'
+
+  S1: 'Roopya Travel Private Limited'                    | 'C-6/24/1, Safdar Jung Devlp Area, New Delhi, Delhi'
+  S2: 'ROOPYA TRAVEL PRIVATE LTD'                        | 'H.NO 677 C-6/24/1, SAFAR JUNG DEVLP AREA, NEW DELHI, दिल्ली'
+
+  S1: 'Macneill (India) Bazzar Private Limited'          | '516 Rewa Chambers31 New Marine Lines, Mumbai, Maharashtra'
+  S2: 'MACNEILL (INDIA) BAZZAR PRIVATE LIMITED'          | 'NO 516 REWA CHAMBERS31 NEW MARINE LINES, MUMBAI, Maharashtra'
+
+  S1: 'Alliance Enterprises Ltd'                         | 'Village Tugalpur Greater Noida, Gautam Budh Nagar, Gautam Buddha Nagar, Uttar Pradesh'
+  S2: 'Alliance Enterprises  Ltd'                        | 'VILLAGE TUGALPUR GREATER NOIDA, GAUTAM BUDH NAGAR, Uttar Pradesh'
+
+  S1: 'Tlc Shipping LLP'                                 | 'H No 8 2 293/82/B/30A, Gayatri Hills Road No10, Yousuf Guda, Hyderabad, Telangana'
+  S2: 'Tlc LLP Shipping'                                 | 'H NO 8 2 293/82/B/30A, GAYATRI HILLS ROAD NO10, YOUSUF GUDA, HYDERABAD, Telangana'
+
+  S1: 'Sree All Care Private Limited'                    | 'Block No 19 3Rd Floorraghuvanshi Mill Compound 11-12 S B Marg Lower Parel, Mumbai, Maharashtra'
+  S2: 'श्री ऑल केयर प्राइवेट लिमिटेड'                    | 'BLOCK NO 1-9 3RD FLOORRAGHUVANSHI MILL COMPOUND 11-12 S B MARG LOWER PAREL, MUMBAI, Maharashtra'
+
+  S1: 'Surya United Enterprises Limited'                 | '2-21, Dasthanda, Yelladu, Khammam, Telangana'
+  S2: 'సూర్య యునైటెడ్ ఎంటర్\u200cప్రైజెస్ లిమిటెడ్'      | 'B3/2-21, DASTHANDA, YELLADU, KHAMMAM, తెలంగాణ'
+
+  S1: 'Gyan Solutions'                                   | 'Fl C - 405, Sn 284/4 Aeropolis, Chs Porwal Rd, Pune City, Pune, Maharashtra'
+  S2: '6yan Solutions Company'                           | 'FL C - 405, SN 284/4 AEROPOLIS, CHS PORWAL RD, PUNE, PUNE CITY, Maharashtra'
+
+  S1: 'Bharat Shiva Estate Private Limited'              | '3013/9 Ranjit Nagar Gali No. 18, New Delhi, Central Delhi, Delhi'
+  S2: 'भारत शिवा एस्टेट प्राइवेट लिमिटेड'                | '#3013/9 RANJIT NAGAR GALI NO. 18, DIVREPORTINGCIRCLE, CENTRAL DELHI, दिल्ली'
+
+  S1: 'Shyla Brothers Private Limited'                   | '148, Katra Mashroo Dariba Kalan, Delhi, North Delhi, Delhi'
+  S2: 'shylabrothersprivate.com'                         | 'D/148, KATRA MASHROO DARIBA KALAN, DELHI, Delhi'
+
+
+##### S3 / US
+  S1: 'Thomas, Cochran and Fannin Globa'                 | '2103 Creekshire Drive, Sugar Land, TX'
+  S3: 'Thomas, Ceorhna And Fannin Globa'                 | '2103 1/2 Creekshire Dr, Sugar Land, Texas'
+
+  S1: "Rochette's Peak Pub"                              | '18410 Pine Cone Drive, Unit UNIT 4, Tinley Park, IL'
+  S3: "Rochette's  Peak Pub"                             | 'Illinois, Tinley Park, 18410 Pine Cone Drive, # UNIT 4'
+
+  S1: 'Silver Packaging Studios Associates'              | '19 Ticket Way, Amelia, OH'
+  S3: 'Silver Packaging Studios Assboifcgaes'            | 'Ticket Way, Amelia, Ohio'
+
+  S1: 'Precision Legacy Old'                             | '10 Lincoln Drive, Rittman, OH'
+  S3: 'Nylavera+ formerly: Precision Legacy Old'         | '10 Lincoln Drive, Rittman, OH'
+
+  S1: 'Marquita Gould Deutsche LLC'                      | '321 Greasy Creek Road, Hoskinston, KY'
+  S3: 'Marquita Godu Deutsche LLC'                       | '00321 Greasy Creek Road, Hoskinston, Kentucky'
+
+  S1: 'SW Wave'                                          | '320 Second Street, Unit 412, Boston, MA'
+  S3: 'SW Partners'                                      | 'Massachusetts, Boston, 320 Second Street'
+
+  S1: 'Big Seafood'                                      | '2486 Expedition Lane, Washington City, UT'
+  S3: 'Belovera Sys f/k/a Big Seafood'                   | '2486 Expedition Lane, Washington City, UT'
+
+  S1: 'MLK Stifel'                                       | '128 Mill Race Drive, Frederick County, VA'
+  S3: 'MLK Stífel'                                       | '128 1/2 Mill Race Drive, Winchester, Virginia'
+
+  S1: '383 Jefferson Street Owners Corp'                 | '26739 Saddle Rock Lane, New Caney, TX'
+  S3: '383 Jefferson Stiet Owners Corp'                  | '26739 Saddle Rock Lane, null, New Caney, Texas'
+
+  S1: 'Quantyx Stanley PLLC'                             | '3615 Lewis Loop Road, Bolivia, NC'
+  S3: 'Quantyx Stanley'                                  | '3615 Lewis Loop Road, Bolivia, North Carolina'
+
+  S1: 'Eastern Supreme Ares LLC'                         | '15 Entin Terrace, Warwick, NY'
+  S3: 'Eastern  Supreme Als LLC'                         | '15 Entin Ter, Warwick, New York'
+
+  S1: '20/20 Eye Care'                                   | '1002 Kenforest Drive, Missouri City, TX'
+  S3: '20/20 Eye Ce'                                     | 'Texas, Missouri City, Kenforest Drive'
+
+
+##### S3 / India
+  S1: 'XT Mill Limited'                                  | '8-3-224/8/B/27, E-31, Madhuranagar Yousufguda, Ameerpet, Hyderabad, Telangana'
+  S3: 'XT Limited Services'                              | 'Hyderabad, Ameerpet, 8-3-224/8/B/27, TG'
+
+  S1: 'Vinay Technologiesprivate Private Limited'        | '253, Barwan Purwa, Madhaipur Khande Ray, Gonda, Uttar Pradesh'
+  S3: 'vinaytechnologiesprivateprivate.com'              | '251, Barwan Purwa, Madhaipur Khande Ray, Gonda, UP'
+
+  S1: 'Ujjaksh Club Pvt Ltd'                             | '68A, K R Puram, Beeranahalli Badavane, Hassan, Karnataka'
+  S3: 'Ujjaksh Clun Pvt  Ltd'                            | '68A, K R Puram, Beeranahalli Badavane, Bangalore Urban, Hassan, KA'
+
+  S1: 'Life Infotech Private Limited'                    | '101, 1St Floor, Giri Appartment, Near Datta Mandir, Murbad Road, Kalyan West, Thane, Maharashtra'
+  S3: 'Life Infotech Private'                            | '101, Kalyan West, Thane, MH'
+
+  S1: 'Tech Software'                                    | 'P-38, Haldia Industrial Estate Durgachak, Haldia, Midnapore, West Bengal'
+  S3: 'Tech 50ftware'                                    | 'Haldia Industrial Estate Durgachak, Midnapore, P-#38, Kolkata, WB'
+
+  S1: 'Athang Fishery (India) Private Limited'           | 'Shop No 327, C Wing, Shanti Shopping Center, Station Road, Miraroad East, Vasai, Thane, Maharashtra'
+  S3: 'M/s athang fishery (india) private limited'       | ''
+
+  S1: 'United Logistics Limited'                         | 'No 171, 2Nd Floor, 3Rd Mn, 4Th Phase, Dollars Layout, Bangalore South, Bangalore, Karnataka'
+  S3: 'United Logistics'                                 | '#D/171, 2Nd Floor, 3Rd Mn, 4Th Phase, Dollars Layout, Bangalore, Bangalore South, KA'
+
+  S1: 'Rightway City Pvt. Ltd.'                          | 'Duplex No 57 Konark Town, Near Chagger Farm, Jabalpur, Madhya Pradesh'
+  S3: 'RIGHTWAY CITY PVT. LTD.'                          | 'Duplex No 57 Konark Town, Near Chagger Farm, Jabalpur, MP'
+
+  S1: 'Dutta International School'                       | '16-1-4/1, Chinnadarpally, Mahabubnagar H.O, Mahabub Nagar, Telangana'
+  S3: 'duttainternationalschool.com'                     | '#16-1-4/1, Mahabubnagar H.o, Mahabub Nagar, TG'
+
+  S1: 'Universal Finance Private Limited'                | 'Flat No 203 Wing F Vishwajeet Residency Sr No 55/2 Tuljabhavani Nagar Vadgaon Sh, Eri, Pune, Maharashtra'
+  S3: 'Avitavowex'                                       | 'Pune, 203- Wing F Vishwajeet Residency Sr No 55/2 Tuljabhavani Nagar Vadgaon Sh, MH, Pune'
+
+  S1: 'Viswa Traders Limited'                            | 'Dl-126 Basanti Colony, Rourkela, Sundargarh, Orissa'
+  S3: 'Dr VISWA TRADERS LIMITED'                         | 'Rourkela, Dl-126 Basanti Colony, OD, Sundargarh'
+
+  S1: 'Alchemist Infratech Pvt Ltd'                      | 'Nr Jalaram Complexnavinagri Ankleshwar 1, Bharuch, Gujarat'
+  S3: 'Alchemist Pvt Ltd Center'                         | 'No 366 Nr Jalaram Complexnavinagri Ankeshwar 1, Bharuch, ગુજરાત'
+
+
+--- name_j==0 pairs (what breaks token overlap) ---
+  [S3/India] 'Vinay Technologiesprivate Private Limited' || 'vinaytechnologiesprivateprivate.com'
+  [S2/India] 'Sree All Care Private Limited' || 'श्री ऑल केयर प्राइवेट लिमिटेड'
+  [S3/India] 'Dutta International School' || 'duttainternationalschool.com'
+  [S3/India] 'Universal Finance Private Limited' || 'Avitavowex'
+  [S2/India] 'Surya United Enterprises Limited' || 'సూర్య యునైటెడ్ ఎంటర్\u200cప్రైజెస్ లిమిటెడ్'
+  [S2/India] 'Bharat Shiva Estate Private Limited' || 'भारत शिवा एस्टेट प्राइवेट लिमिटेड'
+  [S2/India] 'Shyla Brothers Private Limited' || 'shylabrothersprivate.com'
+  [S2/India] 'Mangalshree Enclave Private Limited' || 'Dr mangalshreeenclave.com'
+  [S3/India] 'Royal Projects Limited' || 'Avikelo'
+  [S2/India] 'Big Consultants Private Limited' || 'bigconsultants.com'
+  [S2/India] 'Vision International Private Limited' || 'viprivate.c0m'
+  [S3/US] 'Prairie Best Fortune' || 'prairiebestfortune.com'
+  [S2/US] 'Carmel Sluss, MD, PC' || 'CARMELSLUSSMD.COM'
+  [S3/India] 'Yellareddy Guda Technologies Private Limited' || 'yellareddygudatechnologies.com'
+  [S2/US] 'Bush and Santoro Loan, Inc' || '#BUSHSANTORO'
+
+--- singletons ---
+
+--- one S1 with >=3 S2 matches, all its records ---
+  S1: 'Payne Enterprises' | '3315 Fremont Street, Peoria, IL'
+  S2: 'PAYNE-ENRTPRMISES' | '3315 FREMONT SAINT, PEORIA, IL'
+  S2: 'Payne Enterpires' | '3315 FREMONT ST, PEORIA, IL'
+  S2: 'Payne Énterprises' | '3315 FREMONT ST, PEORIA, IL'
+  S3: 'Payne Enterprises  LLC' | 'Fremont St, Peoria, Illinois'
+  S3: 'Payne Énterprises' | '3315 Fremont Street, Peoria, Illinois'
+  S3: 'Payne Etrepndiels' | '3315 Fremont St, Peoria, Illinois'
+
+--- France test samples ---
+## t1
+## t2
+## t3
+
+--- test S2/S3 vs S1 collision proxy: share of test S1 norm names with freq>=2 ---
+0.3676
+ALL DONE [299s]

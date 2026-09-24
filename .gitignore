@@ -1,0 +1,12 @@
+.env
+.DS_Store
+*.zip
+student_resource/dataset/
+student_resource/.DS_Store
+**/__pycache__/
+*.pyc
+*.parquet
+*.duckdb
+*.log
+output/*.tsv
+code/business_entity_resolution/output/
