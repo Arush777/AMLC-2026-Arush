@@ -1,0 +1,9646 @@
+{
+"लिमिटेड": {
+"latin": "limited",
+"alts": [
+"limited"
+],
+"purity": 1.0,
+"n": 219188
+},
+"प्राइवेट": {
+"latin": "private",
+"alts": [
+"private"
+],
+"purity": 1.0,
+"n": 185293
+},
+"लि.": {
+"latin": "ltd",
+"alts": [
+"ltd"
+],
+"purity": 1.0,
+"n": 40977
+},
+"प्रा.": {
+"latin": "pvt",
+"alts": [
+"pvt"
+],
+"purity": 1.0,
+"n": 40977
+},
+"లిమిటెడ్": {
+"latin": "limited",
+"alts": [
+"limited",
+"ltd"
+],
+"purity": 0.844,
+"n": 37977
+},
+"ಲಿಮಿಟೆಡ್": {
+"latin": "limited",
+"alts": [
+"limited",
+"ltd"
+],
+"purity": 0.844,
+"n": 36296
+},
+"ప్రైవేట్": {
+"latin": "private",
+"alts": [
+"private",
+"pvt"
+],
+"purity": 0.821,
+"n": 33201
+},
+"லிமிடெட்": {
+"latin": "limited",
+"alts": [
+"limited",
+"ltd"
+],
+"purity": 0.843,
+"n": 32701
+},
+"ಪ್ರೈವೇಟ್": {
+"latin": "private",
+"alts": [
+"private",
+"pvt"
+],
+"purity": 0.821,
+"n": 31552
+},
+"লিমিটেড": {
+"latin": "limited",
+"alts": [
+"limited",
+"ltd"
+],
+"purity": 0.84,
+"n": 29943
+},
+"பிரைவேட்": {
+"latin": "private",
+"alts": [
+"private",
+"pvt"
+],
+"purity": 0.82,
+"n": 28558
+},
+"প্রাইভেট": {
+"latin": "private",
+"alts": [
+"private",
+"pvt"
+],
+"purity": 0.815,
+"n": 26006
+},
+"લિમિટેડ": {
+"latin": "limited",
+"alts": [
+"limited"
+],
+"purity": 1.0,
+"n": 25050
+},
+"પ્રાઇવેટ": {
+"latin": "private",
+"alts": [
+"private"
+],
+"purity": 1.0,
+"n": 21196
+},
+"ലിമിറ്റഡ്": {
+"latin": "limited",
+"alts": [
+"limited",
+"ltd"
+],
+"purity": 0.844,
+"n": 18389
+},
+"പ്രൈവറ്റ്": {
+"latin": "private",
+"alts": [
+"private",
+"pvt"
+],
+"purity": 0.823,
+"n": 16181
+},
+"एलएलपी": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 13884
+},
+"टेक": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 9656
+},
+"इंटरनेशनल": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 9615
+},
+"ग्लोबल": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 9494
+},
+"लक्ष्मी": {
+"latin": "laxmi",
+"alts": [
+"laxmi",
+"lakshmi"
+],
+"purity": 0.503,
+"n": 7001
+},
+"जय": {
+"latin": "jay",
+"alts": [
+"jay",
+"jai"
+],
+"purity": 0.506,
+"n": 6896
+},
+"श्री": {
+"latin": "shree",
+"alts": [
+"shree",
+"sree"
+],
+"purity": 0.517,
+"n": 6871
+},
+"इंफ्रास्ट्रक्चर": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 6406
+},
+"आईटी": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 6357
+},
+"बिल्डर्स": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 6330
+},
+"ट्रेडिंग": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 6283
+},
+"इंडस्ट्रीज": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 6268
+},
+"प्रोड्यूसर": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 6266
+},
+"एनर्जी": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 6265
+},
+"कंसल्टिंग": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 6259
+},
+"मैनेजमेंट": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 6253
+},
+"इंजीनियरिंग": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 6248
+},
+"पावर": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 6247
+},
+"इंफोटेक": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 6215
+},
+"सॉफ्टवेयर": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 6209
+},
+"बिजनेस": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 6207
+},
+"कंसल्टेंट्स": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 6194
+},
+"इंफ्रा": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 6179
+},
+"फाउंडेशन": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 6175
+},
+"फाइनेंस": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 6168
+},
+"इम्पेक्स": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 6166
+},
+"मार्केटिंग": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 6165
+},
+"सॉल्यूशंस": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 6164
+},
+"प्रोडक्ट्स": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 6163
+},
+"हॉस्पिटैलिटी": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 6149
+},
+"डेवलपर्स": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 6143
+},
+"सर्विसेज": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 6140
+},
+"कंस्ट्रक्शन": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 6136
+},
+"वेंचर्स": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 6128
+},
+"एग्रो": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 6124
+},
+"एक्सपोर्ट्स": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 6115
+},
+"प्रोजेक्ट्स": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 6115
+},
+"कंस्ट्रक्शंस": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 6114
+},
+"एंटरप्राइजेज": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 6107
+},
+"मीडिया": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 6104
+},
+"सिस्टम्स": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 6098
+},
+"इन्वेस्टमेंट": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 6083
+},
+"हेल्थकेयर": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 6081
+},
+"फूड्स": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 6074
+},
+"कंसल्टेंसी": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 6074
+},
+"प्रॉपर्टीज": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 6074
+},
+"टेक्नोलॉजीज": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 6071
+},
+"केयर": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 6053
+},
+"लॉजिस्टिक्स": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 6022
+},
+"टेक्नोलॉजी": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 6011
+},
+"एस्टेट": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 5943
+},
+"इन्वेस्टमेंट्स": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 5908
+},
+"फूड": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 5871
+},
+"ਲਿਮਟਿਡ": {
+"latin": "limited",
+"alts": [
+"limited"
+],
+"purity": 1.0,
+"n": 5453
+},
+"પ્રા.": {
+"latin": "pvt",
+"alts": [
+"pvt"
+],
+"purity": 1.0,
+"n": 4653
+},
+"લિ.": {
+"latin": "ltd",
+"alts": [
+"ltd"
+],
+"purity": 1.0,
+"n": 4653
+},
+"ਪ੍ਰਾਈਵੇਟ": {
+"latin": "private",
+"alts": [
+"private"
+],
+"purity": 1.0,
+"n": 4597
+},
+"क्लासिक": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 3642
+},
+"होटल": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 3616
+},
+"रॉयल": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 3613
+},
+"ब्लू": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 3606
+},
+"इनोवेटिव": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 3600
+},
+"विजन": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 3599
+},
+"एस": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 3592
+},
+"सुपर": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 3590
+},
+"ईस्ट": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 3588
+},
+"डिजिटल": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 3580
+},
+"इंडो": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 3570
+},
+"साउथ": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 3569
+},
+"हाई": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 3569
+},
+"लाइफ": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 3567
+},
+"सदर्न": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 3565
+},
+"फ्यूचर": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 3563
+},
+"अरिहंत": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 3556
+},
+"डायनामिक": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 3554
+},
+"सिटी": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 3552
+},
+"ईस्टर्न": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 3550
+},
+"स्मार्ट": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 3541
+},
+"स्टार": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 3534
+},
+"गोल्ड": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 3531
+},
+"पायोनियर": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 3527
+},
+"आदित्य": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 3524
+},
+"इंडियन": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 3516
+},
+"सिल्वर": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 3516
+},
+"आनंद": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 3510
+},
+"तिरुपति": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 3510
+},
+"बेस्ट": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 3507
+},
+"लोटस": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 3504
+},
+"फॉर्च्यून": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 3503
+},
+"अल": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 3502
+},
+"यूनिवर्सल": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 3501
+},
+"बॉम्बे": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 3500
+},
+"शक्ति": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 3496
+},
+"बालाजी": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 3480
+},
+"गैलेक्सी": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 3477
+},
+"प्रीमियर": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 3471
+},
+"ड्रीम": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 3462
+},
+"भारत": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 3459
+},
+"शिवा": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 3458
+},
+"सेवन": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 3455
+},
+"यूनिक": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 3454
+},
+"जैन": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 3448
+},
+"अर्बन": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 3445
+},
+"एपेक्स": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 3445
+},
+"स्वस्तिक": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 3441
+},
+"गुजरात": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 3435
+},
+"हरि": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 3433
+},
+"श्याम": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 3432
+},
+"सन": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 3431
+},
+"गुरु": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 3426
+},
+"बिग": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 3426
+},
+"बाबा": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 3421
+},
+"ग्रीन": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 3419
+},
+"राम": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 3418
+},
+"रियल": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 3417
+},
+"सनराइज": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 3417
+},
+"राज": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 3414
+},
+"वन": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 3411
+},
+"नॉर्थ": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 3411
+},
+"मॉडर्न": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 3405
+},
+"गोल्डन": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 3405
+},
+"शिव": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 3396
+},
+"न्यू": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 3392
+},
+"शिवम": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 3388
+},
+"परफेक्ट": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 3388
+},
+"प्राइम": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 3380
+},
+"ब्राइट": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 3379
+},
+"ब्लैक": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 3376
+},
+"सुप्रीम": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 3372
+},
+"अल्फा": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 3369
+},
+"गुड": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 3365
+},
+"व्हाइट": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 3362
+},
+"स्काई": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 3361
+},
+"रेड": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 3355
+},
+"ऑल": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 3335
+},
+"हाईटेक": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 3326
+},
+"विजय": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 3311
+},
+"माय": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 3297
+},
+"ग्रेट": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 3287
+},
+"क्रिएटिव": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 3270
+},
+"यूनाइटेड": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 3269
+},
+"एसएस": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 3227
+},
+"फर्स्ट": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 3217
+},
+"ఎల్‌ఎల్‌పీ": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 2014
+},
+"ಎಲ್ಎಲ್‌ಪಿ": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 1887
+},
+"सूर्य": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 1800
+},
+"कृष्ण": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 1791
+},
+"माँ": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 1778
+},
+"कृष्णा": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 1768
+},
+"साई": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 1762
+},
+"साईं": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 1756
+},
+"ओम": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 1744
+},
+"ॐ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 1699
+},
+"मां": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 1691
+},
+"सूर्या": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 1675
+},
+"எல்எல்பி": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 1670
+},
+"এলএলপি": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 1547
+},
+"એલએલપી": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 1524
+},
+"గ్లోబల్": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 1431
+},
+"టెక్": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 1391
+},
+"ఇంటర్నేషనల్": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 1373
+},
+"ಟೆಕ್": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 1348
+},
+"ಇಂಟರ್‌ನ್ಯಾಷನಲ್": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 1293
+},
+"ಗ್ಲೋಬಲ್": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 1266
+},
+"குளோபல்": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 1176
+},
+"டெக்": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 1175
+},
+"ટેક": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 1170
+},
+"গ্লোবাল": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 1148
+},
+"இன்டர்நேஷனல்": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 1116
+},
+"টেক": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 1103
+},
+"ইন্টারন্যাশনাল": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 1102
+},
+"ગ્લોબલ": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 1093
+},
+"ਲਿ.": {
+"latin": "ltd",
+"alts": [
+"ltd"
+],
+"purity": 1.0,
+"n": 1058
+},
+"ਪ੍ਰਾ.": {
+"latin": "pvt",
+"alts": [
+"pvt"
+],
+"purity": 1.0,
+"n": 1058
+},
+"ઇન્ટરનેશનલ": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 1048
+},
+"జై": {
+"latin": "jay",
+"alts": [
+"jay",
+"jai"
+],
+"purity": 0.523,
+"n": 1029
+},
+"సాఫ్ట్‌వేర్": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 1016
+},
+"కన్సల్టింగ్": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 968
+},
+"ప్రొడ్యూసర్": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 962
+},
+"కన్‌స్ట్రక్షన్": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 962
+},
+"ಶ್ರೀ": {
+"latin": "sree",
+"alts": [
+"sree",
+"shree"
+],
+"purity": 0.536,
+"n": 956
+},
+"డెవలపర్స్": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 956
+},
+"ಲಕ್ಷ್ಮಿ": {
+"latin": "laxmi",
+"alts": [
+"laxmi",
+"lakshmi"
+],
+"purity": 0.531,
+"n": 946
+},
+"ఇన్వెస్ట్‌మెంట్": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 946
+},
+"కన్సల్టెన్సీ": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 945
+},
+"ఫౌండేషన్": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 945
+},
+"కన్సల్టెంట్స్": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 937
+},
+"శ్రీ": {
+"latin": "sree",
+"alts": [
+"sree",
+"shree"
+],
+"purity": 0.506,
+"n": 936
+},
+"ఎక్స్‌పోర్ట్స్": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 933
+},
+"హాస్పిటాలిటీ": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 931
+},
+"ఇండస్ట్రీస్": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 928
+},
+"ಇಂಜಿನಿಯರಿಂಗ್": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 925
+},
+"టెక్నాలజీస్": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 922
+},
+"కన్‌స్ట్రక్షన్స్": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 921
+},
+"ಪವರ್": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 920
+},
+"లాజిస్టిక్స్": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 918
+},
+"എൽഎൽപി": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 917
+},
+"ಕನ್ಸಲ್ಟೆನ್ಸಿ": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 915
+},
+"కేర్": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 913
+},
+"ಫುಡ್": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 910
+},
+"ಲಾಜಿಸ್ಟಿಕ್ಸ್": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 905
+},
+"టెక్నాలజీ": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 904
+},
+"ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 904
+},
+"ప్రొడక్ట్స్": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 902
+},
+"ಇನ್ವೆಸ್ಟ್‌ಮೆಂಟ್": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 901
+},
+"మేనేజ్‌మెంట్": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 899
+},
+"ఫుడ్": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 898
+},
+"ఇన్ఫోటెక్": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 898
+},
+"ಐಟಿ": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 898
+},
+"ಇಂಡಸ್ಟ್ರೀಸ್": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 897
+},
+"ಎನರ್ಜಿ": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 897
+},
+"ఎస్టేట్": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 897
+},
+"ಕನ್ಸಲ್ಟೆಂಟ್ಸ್": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 896
+},
+"ಇನ್‌ಫೋಟೆಕ್": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 896
+},
+"సర్వీసెస్": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 895
+},
+"ಎಸ್ಟೇಟ್": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 895
+},
+"పవర్": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 895
+},
+"ఇంపెక్స్": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 892
+},
+"మార్కెటింగ్": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 892
+},
+"బిల్డర్స్": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 892
+},
+"వెంచర్స్": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 892
+},
+"ఇన్వెస్ట్‌మెంట్స్": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 891
+},
+"ఫైనాన్స్": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 890
+},
+"ಸರ್ವಿಸಸ್": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 886
+},
+"ஜெய்": {
+"latin": "jai",
+"alts": [
+"jai",
+"jay"
+],
+"purity": 0.514,
+"n": 885
+},
+"ఫుడ్స్": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 882
+},
+"ಸಾಫ್ಟ್‌ವೇರ್": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 881
+},
+"ఇంజనీరింగ్": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 878
+},
+"ಇನ್ವೆಸ್ಟ್‌ಮೆಂಟ್ಸ್": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 876
+},
+"জয়": {
+"latin": "jai",
+"alts": [
+"jai",
+"jay"
+],
+"purity": 0.502,
+"n": 875
+},
+"લક્ષ્મી": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi",
+"laxmi"
+],
+"purity": 0.531,
+"n": 874
+},
+"எண்டர்பிரைசஸ்": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 872
+},
+"ಇಂಪೆಕ್ಸ್": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 872
+},
+"ಪ್ರಾಪರ್ಟೀಸ್": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 871
+},
+"ಫೈನಾನ್ಸ್": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 868
+},
+"హెల్త్‌కేర్": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 867
+},
+"ಕೇರ್": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 865
+},
+"మీడియా": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 863
+},
+"సిస్టమ్స్": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 861
+},
+"ప్రాపర్టీస్": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 861
+},
+"ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 858
+},
+"ஸ்ரீ": {
+"latin": "sree",
+"alts": [
+"sree",
+"shree"
+],
+"purity": 0.533,
+"n": 858
+},
+"ಅಗ್ರೋ": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 857
+},
+"ఇన్‌ఫ్రా": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 857
+},
+"ಫೌಂಡೇಶನ್": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 854
+},
+"ಪ್ರೊಡಕ್ಟ್ಸ್": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 853
+},
+"ಕನ್ಸಲ್ಟಿಂಗ್": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 853
+},
+"ఐటీ": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 852
+},
+"ఇన్‌ఫ్రాస్ట్రక్చర్": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 852
+},
+"సొల్యూషన్స్": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 851
+},
+"ಸಿಸ್ಟಮ್ಸ್": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 849
+},
+"ఎనర్జీ": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 847
+},
+"ஃபவுண்டேஷன்": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 847
+},
+"ಕನ್‌ಸ್ಟ್ರಕ್ಷನ್ಸ್": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 846
+},
+"ಫುಡ್ಸ್": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 846
+},
+"ಹೆಲ್ತ್‌ಕೇರ್": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 845
+},
+"লক্ষ্মী": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi",
+"laxmi"
+],
+"purity": 0.523,
+"n": 844
+},
+"ಎಂಟರ್‌ಪ್ರೈಸಸ್": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 843
+},
+"ఆగ్రో": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 839
+},
+"ಟೆಕ್ನಾಲಜಿ": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 838
+},
+"ಮೀಡಿಯಾ": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 838
+},
+"ప్రాజెక్ట్స్": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 836
+},
+"ஃபுட்ஸ்": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 832
+},
+"એસ્ટેટ": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 831
+},
+"ಪ್ರೊಡ್ಯೂಸರ್": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 830
+},
+"ಎಕ್ಸ್‌ಪೋರ್ಟ್ಸ್": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 830
+},
+"బిజినెస్": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 829
+},
+"ಬಿಲ್ಡರ್ಸ್": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 825
+},
+"ஃபைனான்ஸ்": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 825
+},
+"ಟ್ರೇಡಿಂಗ್": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 825
+},
+"ಡೆವಲಪರ್ಸ್": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 823
+},
+"ಬಿಸಿನೆಸ್": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 822
+},
+"கன்ஸ்ட்ரக்ஷன்ஸ்": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 821
+},
+"ಇನ್‌ಫ್ರಾ": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 820
+},
+"அக்ரோ": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 816
+},
+"ಟೆಕ್ನಾಲಜೀಸ್": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 813
+},
+"ஹாஸ்பிடாலிட்டி": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 810
+},
+"ವೆಂಚರ್ಸ್": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 810
+},
+"શ્રી": {
+"latin": "shree",
+"alts": [
+"shree",
+"sree"
+],
+"purity": 0.506,
+"n": 809
+},
+"கன்சல்டிங்": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 808
+},
+"எக்ஸ்போர்ட்ஸ்": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 808
+},
+"ఎంటర్‌ప్రైజెస్": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 806
+},
+"ಸೊಲ್ಯೂಷನ್ಸ್": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 805
+},
+"கன்சல்டன்சி": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 803
+},
+"இன்வெஸ்ட்மெண்ட்": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 800
+},
+"பிசினஸ்": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 798
+},
+"லாஜிஸ்டிக்ஸ்": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 798
+},
+"বিজনেস": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 797
+},
+"புராடக்ட்ஸ்": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 792
+},
+"இன்ஃப்ராஸ்ட்ரக்சர்": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 791
+},
+"இன்ஜினியரிங்": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 788
+},
+"ట్రేడింగ్": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 784
+},
+"இன்ஃபோடெக்": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 784
+},
+"சிஸ்டம்ஸ்": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 783
+},
+"હેલ્થકેર": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 783
+},
+"ஃபுட்": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 781
+},
+"கன்சல்டன்ட்ஸ்": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 781
+},
+"সিস্টেমস": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 781
+},
+"ஐடி": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 781
+},
+"இன்வெஸ்ட்மெண்ட்ஸ்": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 779
+},
+"வென்ச்சர்ஸ்": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 776
+},
+"பில்டர்ஸ்": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 774
+},
+"புராப்பர்ட்டீஸ்": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 774
+},
+"கேர்": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 773
+},
+"કન્સલ્ટન્ટ્સ": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 772
+},
+"ടെക്": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 770
+},
+"மேனேஜ்மெண்ட்": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 769
+},
+"சர்வீசஸ்": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 769
+},
+"ಇನ್‌ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 769
+},
+"ইম্পেক্স": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 769
+},
+"সফটওয়্যার": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 768
+},
+"কনস্ট্রাকশনস": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 768
+},
+"இம்பெக்ஸ்": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 767
+},
+"ಹಾಸ್ಪಿಟಾಲಿಟಿ": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 766
+},
+"જય": {
+"latin": "jay",
+"alts": [
+"jay",
+"jai"
+],
+"purity": 0.502,
+"n": 765
+},
+"டெவலப்பர்ஸ்": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 763
+},
+"এনার্জি": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 763
+},
+"પ્રોડ્યુસર": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 760
+},
+"ટેક્નોલોજી": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 759
+},
+"কনসালট্যান্টস": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 759
+},
+"மார்க்கெட்டிங்": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 757
+},
+"புரொட்யூசர்": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 755
+},
+"பவர்": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 754
+},
+"ટ્રેડિંગ": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 754
+},
+"শিব": {
+"latin": "shiva",
+"alts": [
+"shiva",
+"shiv"
+],
+"purity": 0.516,
+"n": 754
+},
+"சொல்யூஷன்ஸ்": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 753
+},
+"ಪ್ರಾಜೆಕ್ಟ್ಸ್": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 752
+},
+"এক্সপোর্টস": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 752
+},
+"માર્કેટિંગ": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 750
+},
+"আইটি": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 748
+},
+"டிரேடிங்": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 748
+},
+"কনসালটেন্সি": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 746
+},
+"இண்டஸ்ட்ரீஸ்": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 745
+},
+"ಮಾರ್ಕೆಟಿಂಗ್": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 743
+},
+"ઇન્ફ્રાસ્ટ્રક્ચર": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 742
+},
+"સિસ્ટમ્સ": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 742
+},
+"மீடியா": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 741
+},
+"எனர்ஜி": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 740
+},
+"લોજિસ્ટિક્સ": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 740
+},
+"শ্রী": {
+"latin": "shree",
+"alts": [
+"shree",
+"sree"
+],
+"purity": 0.523,
+"n": 738
+},
+"ડેવલપર્સ": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 736
+},
+"இன்ஃப்ரா": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 736
+},
+"புராஜெக்ட்ஸ்": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 736
+},
+"ডেভেলপারস": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 735
+},
+"হসপিটালিটি": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 735
+},
+"ট্রেডিং": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 734
+},
+"எஸ்டேட்": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 734
+},
+"કન્સ્ટ્રક્શન": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 732
+},
+"પ્રોપર્ટીઝ": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 731
+},
+"ஹெல்த்கேர்": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 731
+},
+"কনস্ট্রাকশন": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 731
+},
+"டெக்னாலஜீஸ்": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 730
+},
+"মার্কেটিং": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 730
+},
+"এন্টারপ্রাইজেস": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 727
+},
+"প্রজেক্টস": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 726
+},
+"મેનેજમેન્ટ": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 726
+},
+"ফুডস": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 725
+},
+"ফাউন্ডেশন": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 725
+},
+"ফুড": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 722
+},
+"કન્સલ્ટિંગ": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 721
+},
+"બિલ્ડર્સ": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 720
+},
+"ફૂડ્સ": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 719
+},
+"டெக்னாலஜி": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 719
+},
+"ઇન્વેસ્ટમેન્ટ": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 718
+},
+"সলিউশনস": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 717
+},
+"પ્રોજેક્ટ્સ": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 716
+},
+"ফাইন্যান্স": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 716
+},
+"கன்ஸ்ட்ரக்ஷன்": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 712
+},
+"சாஃப்ட்வேர்": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 712
+},
+"ઇન્ફ્રા": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 711
+},
+"টেকনোলজিস": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 708
+},
+"એન્ટરપ્રાઇઝિસ": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 708
+},
+"এস্টেট": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 707
+},
+"কনসাল্টিং": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 707
+},
+"સર્વિસીસ": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 707
+},
+"ફાઇનાન્સ": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 705
+},
+"એક્સપોર્ટ્સ": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 705
+},
+"সার্ভিসেস": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 705
+},
+"প্রডিউসার": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 697
+},
+"ઇમ્પેક્સ": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 696
+},
+"ইনভেস্টমেন্টস": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 692
+},
+"પ્રોડક્ટ્સ": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 692
+},
+"প্রপার্টিজ": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 692
+},
+"ઇન્ફોટેક": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 691
+},
+"હોસ્પિટાલિટી": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 689
+},
+"ഗ്ലോബൽ": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 688
+},
+"એનર્જી": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 686
+},
+"টেকনোলজি": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 686
+},
+"આઈટી": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 686
+},
+"অ্যাগ্রো": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 685
+},
+"ફાઉન્ડેશન": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 682
+},
+"ઇન્ડસ્ટ્રીઝ": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 681
+},
+"প্রোডাক্টস": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 677
+},
+"પાવર": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 676
+},
+"পাওয়ার": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 676
+},
+"બિઝનેસ": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 673
+},
+"হেলথকেয়ার": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 672
+},
+"কেয়ার": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 671
+},
+"ટેક્નોલોજીસ": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 669
+},
+"એગ્રો": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 669
+},
+"વેન્ચર્સ": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 668
+},
+"ইনফ্রাস্ট্রাকচার": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 668
+},
+"ইন্ডাস্ট্রিজ": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 667
+},
+"ম্যানেজমেন্ট": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 665
+},
+"સોફ્ટવેર": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 665
+},
+"ફૂડ": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 662
+},
+"કન્સલ્ટન્સી": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 662
+},
+"ઇન્વેસ્ટમેન્ટ્સ": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 662
+},
+"કેર": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 660
+},
+"ভেঞ্চারস": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 659
+},
+"કન્સ્ટ્રક્શન્સ": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 658
+},
+"ইনভেস্টমেন্ট": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 657
+},
+"ইনফ্রা": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 656
+},
+"ഇന്റർനാഷണൽ": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 651
+},
+"સોલ્યુશન્સ": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 651
+},
+"ইঞ্জিনিয়ারিং": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 650
+},
+"એન્જિનિયરિંગ": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 642
+},
+"বিল্ডার্স": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 639
+},
+"லக்ஷ்மி": {
+"latin": "laxmi",
+"alts": [
+"laxmi",
+"lakshmi"
+],
+"purity": 0.673,
+"n": 639
+},
+"ইনফোটেক": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 627
+},
+"లైఫ్": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 616
+},
+"লজিস্টিকস": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 611
+},
+"મીડિયા": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 586
+},
+"মিডিয়া": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 582
+},
+"શિવ": {
+"latin": "shiv",
+"alts": [
+"shiv",
+"shiva"
+],
+"purity": 0.616,
+"n": 581
+},
+"అరిహంత్": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 580
+},
+"ಹೋಟೆಲ್": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 577
+},
+"శక్తి": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 577
+},
+"వన్": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 574
+},
+"డ్రీమ్": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 563
+},
+"స్టార్": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 560
+},
+"ಗ್ಯಾಲಕ್ಸಿ": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 555
+},
+"ತಿರುಪತಿ": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 552
+},
+"హై": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 552
+},
+"యూనిక్": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 548
+},
+"ಸದರ್ನ್": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 548
+},
+"రెడ్": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 547
+},
+"సూర్య": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 546
+},
+"సన్": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 545
+},
+"ప్రీమియర్": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 545
+},
+"బ్రైట్": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 544
+},
+"ಕ್ಲಾಸಿಕ್": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 542
+},
+"ವಿಜಯ್": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 541
+},
+"బాలాజీ": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 539
+},
+"స్కై": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 538
+},
+"ಸನ್‌ರೈಸ್": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 538
+},
+"ఫార్చూన్": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 536
+},
+"అల్": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 534
+},
+"సెవెన్": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 534
+},
+"వైట్": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 534
+},
+"మై": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 533
+},
+"విజయ్": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 532
+},
+"గ్రేట్": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 532
+},
+"సదర్న్": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 531
+},
+"గోల్డ్": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 530
+},
+"ఆదిత్య": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 530
+},
+"ಶಕ್ತಿ": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 529
+},
+"రాయల్": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 529
+},
+"గెలాక్సీ": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 527
+},
+"రియల్": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 526
+},
+"டிரீம்": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 526
+},
+"సిటీ": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 525
+},
+"ಸನ್": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 524
+},
+"గుజరాత్": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 523
+},
+"ஈஸ்ட்": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 522
+},
+"పర్‌ఫెక్ట్": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 521
+},
+"హరి": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 521
+},
+"ಅಪೆಕ್ಸ್": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 520
+},
+"సాయి": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 519
+},
+"ஸ்மார்ட்": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 519
+},
+"గోల్డెన్": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 518
+},
+"ಗುಜರಾತ್": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 517
+},
+"హైటెక్": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 517
+},
+"మోడర్న్": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 516
+},
+"ಕ್ರಿಯೇಟಿವ್": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 514
+},
+"అర్బన్": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 514
+},
+"ಈಸ್ಟರ್ನ್": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 513
+},
+"నార్త్": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 513
+},
+"బెస్ట్": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 513
+},
+"డైనమిక్": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 513
+},
+"తిరుపతి": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 513
+},
+"ಮೈ": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 512
+},
+"సూపర్": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 511
+},
+"ಸೂರ್ಯ": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 511
+},
+"శివం": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 510
+},
+"ఫ్యూచర్": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 509
+},
+"న్యూ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 509
+},
+"ರಿಯಲ್": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 509
+},
+"ఇండో": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 509
+},
+"பிரீமியர்": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 509
+},
+"ಡ್ರೀಮ್": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 509
+},
+"ನಾರ್ತ್": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 508
+},
+"ಸೂಪರ್": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 508
+},
+"சிவா": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 507
+},
+"ಪರ್ಫೆಕ್ಟ್": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 507
+},
+"పయనీర్": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 506
+},
+"ఆల్": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 506
+},
+"ശ്രീ": {
+"latin": "shree",
+"alts": [
+"shree",
+"sree"
+],
+"purity": 0.53,
+"n": 506
+},
+"എന്റർപ്രൈസസ്": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 505
+},
+"சில்வர்": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 505
+},
+"பயனியர்": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 505
+},
+"ಯುನೀಕ್": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 505
+},
+"ಸೌತ್": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 504
+},
+"ಬೆಸ್ಟ್": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 504
+},
+"గ్రీన్": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 504
+},
+"ಮಾ": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 503
+},
+"యునైటెడ్": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 503
+},
+"ಜೈನ್": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 503
+},
+"ಡೈನಾಮಿಕ್": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 501
+},
+"ಓಂ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 501
+},
+"సుప్రీమ్": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 501
+},
+"ಪ್ರೈಮ್": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 500
+},
+"స్వస్తిక్": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 500
+},
+"జైన్": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 499
+},
+"ఏపెక్స్": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 498
+},
+"ಸಿಟಿ": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 498
+},
+"బాబా": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 496
+},
+"ఆనంద్": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 496
+},
+"ಜೈ": {
+"latin": "jai",
+"alts": [
+"jai"
+],
+"purity": 1.0,
+"n": 495
+},
+"శివ్": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 495
+},
+"ರೆಡ್": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 495
+},
+"గుడ్": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 495
+},
+"ಬಾಲಾಜಿ": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 494
+},
+"ಗೋಲ್ಡನ್": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 494
+},
+"రామ్": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 494
+},
+"ಸ್ಟಾರ್": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 493
+},
+"கிருஷ்ணா": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 493
+},
+"ಈಸ್ಟ್": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 493
+},
+"ಕೃಷ್ಣ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 492
+},
+"ಬಾಬಾ": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 491
+},
+"విజన్": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 491
+},
+"ಇನೋವೇಟಿವ್": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 491
+},
+"డిజిటల్": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 490
+},
+"లక్ష్మి": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi",
+"laxmi"
+],
+"purity": 0.529,
+"n": 490
+},
+"ಶಿವ್": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 489
+},
+"యూనివర్సల్": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 488
+},
+"ರಾಜ್": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 488
+},
+"ఏస్": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 487
+},
+"ஹை": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 485
+},
+"சக்தி": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 484
+},
+"ಒನ್": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 484
+},
+"ಡಿಜಿಟಲ್": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 484
+},
+"ಆನಂದ್": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 483
+},
+"ಗುರು": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 483
+},
+"വെഞ്ചേഴ്സ്": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 482
+},
+"ஷ்யாம்": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 482
+},
+"ರಾಮ್": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 482
+},
+"ಇಂಡೋ": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 482
+},
+"సిల్వర్": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 481
+},
+"யுனிக்": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 481
+},
+"ఇండియన్": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 481
+},
+"ఈస్ట్": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 481
+},
+"ലക്ഷ്മി": {
+"latin": "laxmi",
+"alts": [
+"laxmi",
+"lakshmi"
+],
+"purity": 0.51,
+"n": 480
+},
+"கோல்டு": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 480
+},
+"ನ್ಯೂ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 478
+},
+"ரியல்": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 478
+},
+"హోటల్": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 478
+},
+"ರಾಯಲ್": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 478
+},
+"ಮಾಡರ್ನ್": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 478
+},
+"ಹೈಟೆಕ್": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 478
+},
+"ಫ್ಯೂಚರ್": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 477
+},
+"క్లాసిక్": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 477
+},
+"ஏஸ்": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 477
+},
+"ഇൻഡസ്ട്രീസ്": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 476
+},
+"లోటస్": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 475
+},
+"ಸ್ಕೈ": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 473
+},
+"ఫస్ట్": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 473
+},
+"మా": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 472
+},
+"సౌత్": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 472
+},
+"సన్‌రైజ్": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 471
+},
+"ಅರಿಹಂತ್": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 471
+},
+"ஒன்": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 470
+},
+"லோட்டஸ்": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 470
+},
+"வொயிட்": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 470
+},
+"ಶಿವ": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 470
+},
+"બ્લૂ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 470
+},
+"ಇಂಡಿಯನ್": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 470
+},
+"స్మార్ట్": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 469
+},
+"ಪ್ರೀಮಿಯರ್": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 469
+},
+"ಫಾರ್ಚೂನ್": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 469
+},
+"ವೈಟ್": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 468
+},
+"ಗುಡ್": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 468
+},
+"బ్లూ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 468
+},
+"ಸೆವೆನ್": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 467
+},
+"భారత్": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 467
+},
+"బిగ్": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 467
+},
+"சன்ரைஸ்": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 466
+},
+"లక్ష్మీ": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi",
+"laxmi"
+],
+"purity": 0.523,
+"n": 465
+},
+"ടെക്നോളജി": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 465
+},
+"സർവീസസ്": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 465
+},
+"শিবম": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 464
+},
+"சூப்பர்": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 464
+},
+"ಆದಿತ್ಯ": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 464
+},
+"കൺസ്ട്രക്ഷൻ": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 464
+},
+"ಭಾರತ್": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 464
+},
+"ಗೋಲ್ಡ್": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 462
+},
+"ஃபர்ஸ்ட்": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 462
+},
+"ಸ್ಮಾರ್ಟ್": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 462
+},
+"ಸಾಯಿ": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 462
+},
+"হাই": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 462
+},
+"ಬ್ಲ್ಯಾಕ್": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 461
+},
+"ఆల్ఫా": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 461
+},
+"ஃபியூச்சர்": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 461
+},
+"గురు": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 460
+},
+"ഇൻഫ്ര": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 460
+},
+"പ്രൊഡക്ട്സ്": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 460
+},
+"ಬ್ಲೂ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 460
+},
+"ಅರ್ಬನ್": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 459
+},
+"കൺസൾട്ടന്റ്സ്": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 458
+},
+"কৃষ্ণ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 458
+},
+"ಬಾಂಬೆ": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 458
+},
+"டைனமிக்": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 457
+},
+"ક્લાસિક": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 457
+},
+"ಏಸ್": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 457
+},
+"ಪಯೊನೀರ್": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 457
+},
+"ಬಿಗ್": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 457
+},
+"ಹೈ": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 456
+},
+"ಸ್ವಸ್ತಿಕ್": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 456
+},
+"கேலக்ஸி": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 455
+},
+"சூர்யா": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 455
+},
+"ಲೋಟಸ್": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 455
+},
+"ప్రైమ్": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 455
+},
+"ಗ್ರೇಟ್": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 455
+},
+"రాజ్": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 454
+},
+"బాంబే": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 454
+},
+"ಬ್ರೈಟ್": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 454
+},
+"പവർ": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 454
+},
+"சாய்": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 453
+},
+"ഇൻഫ്രാസ്ട്രക്ചർ": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 453
+},
+"ഹെൽത്ത്‌കെയർ": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 453
+},
+"ఎస్‌ఎస్": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 452
+},
+"ಸಿಲ್ವರ್": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 452
+},
+"ಆಲ್ಫಾ": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 450
+},
+"ഫിനാൻസ്": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 450
+},
+"ક્રિએટિવ": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 450
+},
+"ಗ್ರೀನ್": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 450
+},
+"நியூ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 450
+},
+"விஷன்": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 449
+},
+"பிரைம்": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 448
+},
+"আল": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 448
+},
+"இண்டோ": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 448
+},
+"எஸ்எஸ்": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 448
+},
+"ബിൽഡേഴ്സ്": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 447
+},
+"யுனிவர்சல்": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 447
+},
+"బ్లాక్": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 447
+},
+"ஜைன்": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 447
+},
+"ഇംപെക്സ്": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 446
+},
+"லைஃப்": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 446
+},
+"క్రియేటివ్": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 446
+},
+"નોર્થ": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 445
+},
+"விஜய்": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 445
+},
+"செவன்": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 444
+},
+"മാർക്കറ്റിംഗ്": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 444
+},
+"ಸುಪ್ರೀಮ್": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 443
+},
+"பம்பாய்": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 443
+},
+"ಶ್ಯಾಮ್": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 443
+},
+"புளூ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 443
+},
+"శ్యామ్": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 443
+},
+"ফিউচার": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 442
+},
+"ஆல்": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 441
+},
+"ગેલેક્સી": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 441
+},
+"ಅಲ್": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 440
+},
+"વિજય": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 440
+},
+"সানরাইজ": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 439
+},
+"பாலாஜி": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 439
+},
+"ಹರಿ": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 439
+},
+"রাম": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 439
+},
+"ராம்": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 439
+},
+"ગુજરાત": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 439
+},
+"ഫൗണ്ടേഷൻ": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 438
+},
+"சன்": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 438
+},
+"মডার্ন": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 437
+},
+"ಆಲ್": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 437
+},
+"குஜராத்": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 437
+},
+"சிவம்": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 437
+},
+"বাবা": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 436
+},
+"ಫಸ್ಟ್": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 436
+},
+"കൺസൾട്ടിംഗ്": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 435
+},
+"ఇన్నోవేటివ్": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 435
+},
+"ಲೈಫ್": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 434
+},
+"ഹോസ്പിറ്റാലിറ്റി": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 434
+},
+"વ્હાઇટ": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 434
+},
+"ஆல்ஃபா": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 434
+},
+"ஆதித்யா": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 434
+},
+"સ્માર્ટ": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 433
+},
+"લાઇફ": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 433
+},
+"പ്രോപ്പർട്ടീസ്": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 432
+},
+"കൺസൾട്ടൻസി": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 432
+},
+"ವಿಷನ್": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 432
+},
+"சுப்ரீம்": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 432
+},
+"ஸ்டார்": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 432
+},
+"বিগ": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 432
+},
+"ক্লাসিক": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 431
+},
+"ગોલ્ડન": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 431
+},
+"ട്രേഡിംഗ്": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 431
+},
+"ഡെവലപ്പേഴ്സ്": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 431
+},
+"சதர்ன்": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 431
+},
+"સધર્ન": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 430
+},
+"বোম্বে": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 430
+},
+"എക്സ്പോർട്സ്": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 430
+},
+"સ્કાય": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 430
+},
+"பிரைட்": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 430
+},
+"ఈస్టర్న్": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 430
+},
+"રોયલ": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 429
+},
+"গোল্ডেন": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 429
+},
+"ஃபார்ச்சூன்": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 429
+},
+"বালাজি": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 429
+},
+"പ്രോജക്ട്സ്": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 429
+},
+"എൻജിനീയറിംഗ്": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 427
+},
+"ഇൻവെസ്റ്റ്മെന്റ്": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 427
+},
+"પ્રાઇમ": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 427
+},
+"இந்தியன்": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 427
+},
+"ગ્રેટ": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 427
+},
+"ഫുഡ്സ്": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 426
+},
+"மை": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 426
+},
+"গোল্ড": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 425
+},
+"ராஜ்": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 425
+},
+"ಯುನೈಟೆಡ್": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 425
+},
+"ബിസിനസ്": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 425
+},
+"திருப்பதி": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 424
+},
+"பர்ஃபெக்ட்": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 424
+},
+"ஸ்கை": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 423
+},
+"மாடர்ன்": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 423
+},
+"গুরু": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 423
+},
+"ઇન્ડિયન": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 423
+},
+"એસ": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 422
+},
+"പ്രൊഡ്യൂസർ": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 422
+},
+"சிட்டி": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 422
+},
+"ஓம்": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 421
+},
+"ઈસ્ટ": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 421
+},
+"વિઝન": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 420
+},
+"સ્વસ્તિક": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 420
+},
+"ডায়নামিক": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 419
+},
+"হরি": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 419
+},
+"প্রাইম": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 419
+},
+"সান": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 418
+},
+"கிளாசிக்": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 418
+},
+"হাইটেক": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 418
+},
+"ജയ്": {
+"latin": "jay",
+"alts": [
+"jay",
+"jai"
+],
+"purity": 0.51,
+"n": 418
+},
+"ইনোভেটিভ": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 417
+},
+"ഫുഡ്": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 417
+},
+"পারফেক্ট": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 417
+},
+"ഇൻവെസ്റ്റ്മെന്റ്സ്": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 416
+},
+"યુનિક": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 416
+},
+"கிரேட்": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 416
+},
+"ડાયનેમિક": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 416
+},
+"সেভেন": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 416
+},
+"બાલાજી": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 416
+},
+"બિગ": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 416
+},
+"ઇનોવેટિવ": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 415
+},
+"সিটি": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 414
+},
+"ஈஸ்டர்ன்": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 414
+},
+"சிவ்": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 414
+},
+"സോഫ്റ്റ്‌വെയർ": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 414
+},
+"লোটাস": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 414
+},
+"পায়োনিয়ার": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 414
+},
+"நார்த்": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 413
+},
+"മാനേജ്മെന്റ്": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 412
+},
+"સૂર્ય": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 412
+},
+"சவுத்": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 412
+},
+"বেস্ট": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 411
+},
+"স্টার": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 411
+},
+"அர்பன்": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 411
+},
+"অ্যাপেক্স": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 411
+},
+"பாபா": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 411
+},
+"গুজরাট": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 411
+},
+"প্রিমিয়ার": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 411
+},
+"ফরচুন": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 411
+},
+"જૈન": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 410
+},
+"കെയർ": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 410
+},
+"લોટસ": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 410
+},
+"ಎಸ್ಎಸ್": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 410
+},
+"સિટી": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 409
+},
+"সিলভার": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 409
+},
+"ડ્રીમ": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 409
+},
+"ಶಿವಂ": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 408
+},
+"ரெட்": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 408
+},
+"അഗ്രോ": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 408
+},
+"ലോജിസ്റ്റിക്സ്": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 407
+},
+"குட்": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 407
+},
+"অল": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 407
+},
+"ಯುನಿವರ್ಸಲ್": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 407
+},
+"மா": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 407
+},
+"ফার্স্ট": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 406
+},
+"সূর্য": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 406
+},
+"આલ્ફા": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 405
+},
+"பிக்": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 405
+},
+"ઓલ": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 405
+},
+"શક્તિ": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 405
+},
+"குரு": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 404
+},
+"அரிஹந்த்": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 404
+},
+"டிஜிட்டல்": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 404
+},
+"লাইফ": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 403
+},
+"স্কাই": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 403
+},
+"ઈસ્ટર્ન": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 402
+},
+"ব্লু": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 401
+},
+"હાઇ": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 401
+},
+"ഇൻഫോടെക്": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 400
+},
+"ગુરુ": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 400
+},
+"கிரீன்": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 399
+},
+"સેવન": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 399
+},
+"সুপার": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 398
+},
+"મોડર્ન": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 398
+},
+"ടെക്നോളജീസ്": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 398
+},
+"রাজ": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 398
+},
+"આદિત્ય": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 397
+},
+"கோல்டன்": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 396
+},
+"গুড": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 396
+},
+"കൺസ്ട്രക്ഷൻസ്": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 396
+},
+"રેડ": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 396
+},
+"ওম": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 395
+},
+"ஹரி": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 395
+},
+"হোটেল": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 395
+},
+"হোয়াইট": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 395
+},
+"ভারত": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 395
+},
+"আনন্দ": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 394
+},
+"ইস্ট": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 394
+},
+"સુપર": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 394
+},
+"ફ્યુચર": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 394
+},
+"সুপ্রিম": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 394
+},
+"યુનાઇટેડ": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 393
+},
+"সাই": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 393
+},
+"শক্তি": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 392
+},
+"તિરુપતિ": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 392
+},
+"ক্রিয়েটিভ": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 392
+},
+"ஹைடெக்": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 391
+},
+"அபெக்ஸ்": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 391
+},
+"സിസ്റ്റംസ്": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 391
+},
+"এসএস": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 391
+},
+"அல்": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 391
+},
+"ராயல்": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 391
+},
+"સિલ્વર": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 391
+},
+"গ্যালাক্সি": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 390
+},
+"ஆனந்த்": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 390
+},
+"ইস্টার্ন": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 390
+},
+"સાઉથ": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 390
+},
+"હરિ": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 389
+},
+"ஹோட்டல்": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 389
+},
+"ഐടി": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 389
+},
+"ইন্দো": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 387
+},
+"யுனைடெட்": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 387
+},
+"સન": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 387
+},
+"ইন্ডিয়ান": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 386
+},
+"યુનિવર્સલ": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 386
+},
+"હાઇટેક": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 386
+},
+"রিয়েল": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 386
+},
+"ગુડ": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 386
+},
+"બોમ્બે": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 386
+},
+"અરિહંત": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 385
+},
+"મા": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 384
+},
+"શિવમ": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 383
+},
+"பிளாக்": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 382
+},
+"স্বস্তিক": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 381
+},
+"എസ്റ്റേറ്റ്": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 381
+},
+"আদিত্য": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 381
+},
+"ગોલ્ડ": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 380
+},
+"ইউনিক": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 380
+},
+"অরিহন্ত": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 380
+},
+"ஸ்வஸ்திக்": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 380
+},
+"ওয়ান": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 380
+},
+"গ্রেট": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 379
+},
+"ડિજિટલ": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 379
+},
+"பாரத்": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 379
+},
+"আরবান": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 378
+},
+"മീഡിയ": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 377
+},
+"રામ": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 377
+},
+"ব্রাইট": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 376
+},
+"আলফা": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 376
+},
+"সাউথ": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 375
+},
+"પાયોનિયર": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 375
+},
+"ગ્રીન": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 375
+},
+"એસએસ": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 375
+},
+"પરફેક્ટ": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 374
+},
+"ન્યૂ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 374
+},
+"બ્રાઇટ": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 373
+},
+"બાબા": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 373
+},
+"બેસ્ટ": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 372
+},
+"ભારત": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 371
+},
+"নিউ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 371
+},
+"নর্থ": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 370
+},
+"মাই": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 370
+},
+"સનરાઇઝ": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 369
+},
+"তিরুপতি": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 369
+},
+"માય": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 369
+},
+"എനർജി": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 368
+},
+"બ્લેક": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 368
+},
+"রেড": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 367
+},
+"અર્બન": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 367
+},
+"ફોર્ચ્યુન": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 367
+},
+"கிரியேட்டிவ்": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 367
+},
+"ইউনাইটেড": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 367
+},
+"பெஸ்ட்": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 364
+},
+"রয়্যাল": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 363
+},
+"গ্রীন": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 362
+},
+"અલ": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 361
+},
+"ইউনিভার্সাল": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 359
+},
+"এইস": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 359
+},
+"ব্ল্যাক": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 359
+},
+"ઇન્ડો": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 358
+},
+"স্মার্ট": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 358
+},
+"રાજ": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 357
+},
+"પ્રીમિયર": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 357
+},
+"സൊല്യൂഷൻസ്": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 357
+},
+"বিজয়": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 355
+},
+"સુપ્રીમ": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 353
+},
+"ভিশন": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 353
+},
+"રિયલ": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 353
+},
+"ਐਲਐਲਪੀ": {
+"latin": "llp",
+"alts": [
+"llp"
+],
+"purity": 1.0,
+"n": 351
+},
+"সাউদার্ন": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 350
+},
+"વન": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 348
+},
+"মা": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 347
+},
+"એપેક્સ": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 347
+},
+"ড্রিম": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 344
+},
+"இன்னோவேட்டிவ்": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 344
+},
+"ডিজিটাল": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 341
+},
+"હોટેલ": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 341
+},
+"સ્ટાર": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 341
+},
+"શ્યામ": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 334
+},
+"জৈন": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 331
+},
+"ફર્સ્ટ": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 327
+},
+"শ্যাম": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 326
+},
+"സെവൻ": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 307
+},
+"സിറ്റി": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 307
+},
+"സ്മാർട്ട്": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 302
+},
+"ബാബ": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 287
+},
+"പയനിയർ": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 283
+},
+"ഗോൾഡ്": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 282
+},
+"ബ്ലാക്ക്": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 281
+},
+"വിഷൻ": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 280
+},
+"ജൈൻ": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 275
+},
+"എസ്എസ്": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 275
+},
+"ഈസ്റ്റേൺ": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 274
+},
+"ന്യൂ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 273
+},
+"ബാലാജി": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 272
+},
+"റിയൽ": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 271
+},
+"శివా": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 271
+},
+"ਗਲੋਬਲ": {
+"latin": "global",
+"alts": [
+"global"
+],
+"purity": 1.0,
+"n": 270
+},
+"ബിഗ്": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 270
+},
+"ഗുഡ്": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 267
+},
+"രാജ്": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 267
+},
+"ഇന്ത്യൻ": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 266
+},
+"కృష్ణా": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 266
+},
+"യൂണിവേഴ്സൽ": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 266
+},
+"శివ": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 264
+},
+"ഫസ്റ്റ്": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 262
+},
+"ഡ്രീം": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 261
+},
+"కృష్ణ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 260
+},
+"ഹോട്ടൽ": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 259
+},
+"സൺ": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 258
+},
+"മൈ": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 258
+},
+"ബോംബെ": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 257
+},
+"ഓൾ": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 253
+},
+"ഡൈനാമിക്": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 253
+},
+"ആൽഫ": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 252
+},
+"വൈറ്റ്": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 251
+},
+"നോർത്ത്": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 250
+},
+"ലോട്ടസ്": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 250
+},
+"ਟੈਕ": {
+"latin": "tech",
+"alts": [
+"tech"
+],
+"purity": 1.0,
+"n": 250
+},
+"ഹൈ": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 249
+},
+"ശ്യാം": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 249
+},
+"സതേൺ": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 249
+},
+"ಜೇ": {
+"latin": "jay",
+"alts": [
+"jay"
+],
+"purity": 1.0,
+"n": 249
+},
+"സ്കൈ": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 249
+},
+"ഗുരു": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 248
+},
+"ఓమ్": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 246
+},
+"ലൈഫ്": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 246
+},
+"ഗാലക്സി": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 246
+},
+"അപെക്സ്": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 245
+},
+"ഡിജിറ്റൽ": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 245
+},
+"റെഡ്": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 244
+},
+"ಜಯ್": {
+"latin": "jay",
+"alts": [
+"jay"
+],
+"purity": 1.0,
+"n": 244
+},
+"ਇੰਟਰਨੈਸ਼ਨਲ": {
+"latin": "international",
+"alts": [
+"international"
+],
+"purity": 1.0,
+"n": 244
+},
+"വൺ": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 242
+},
+"സൺറൈസ്": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 242
+},
+"ക്ലാസിക്": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 242
+},
+"ബ്രൈറ്റ്": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 240
+},
+"ഹരി": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 239
+},
+"വിജയ്": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 239
+},
+"മോഡേൺ": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 237
+},
+"આણંદ": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 237
+},
+"ബെസ്റ്റ്": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 237
+},
+"യുണൈറ്റഡ്": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 237
+},
+"ആനന്ദ്": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 237
+},
+"സ്റ്റാർ": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 236
+},
+"റോയൽ": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 236
+},
+"രാം": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 236
+},
+"മാ": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 235
+},
+"ഗുജറാത്ത്": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 232
+},
+"പെർഫെക്റ്റ്": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 232
+},
+"ഹൈടെക്": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 232
+},
+"ശക്തി": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 231
+},
+"ശിവം": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 231
+},
+"തിരുപ്പതി": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 231
+},
+"ഓം": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 230
+},
+"സ്വസ്തിക്": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 230
+},
+"സൗത്ത്": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 229
+},
+"ക്രിയേറ്റീവ്": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 229
+},
+"ഭാരത്": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 228
+},
+"ഇന്നൊവേറ്റീവ്": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 225
+},
+"ഈസ്റ്റ്": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 225
+},
+"സൂര്യ": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 225
+},
+"ഗ്രീൻ": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 224
+},
+"പ്രീമിയർ": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 224
+},
+"ബ്ലൂ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 223
+},
+"സുപ്രീം": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 223
+},
+"ഫ്യൂച്ചർ": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 220
+},
+"ਪ੍ਰੋਜੈਕਟਸ": {
+"latin": "projects",
+"alts": [
+"projects"
+],
+"purity": 1.0,
+"n": 219
+},
+"ૐ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 218
+},
+"શિવા": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 216
+},
+"லட்சுமி": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi"
+],
+"purity": 1.0,
+"n": 215
+},
+"പ്രൈം": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 214
+},
+"ഗോൾഡൻ": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 214
+},
+"എയ്സ്": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 214
+},
+"യുണീക്ക്": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 212
+},
+"ആദിത്യ": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 210
+},
+"ശിവ്": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 210
+},
+"ઓમ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 209
+},
+"അർബൻ": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 208
+},
+"કૃષ્ણ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 206
+},
+"ఓం": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 206
+},
+"ਕੇਅਰ": {
+"latin": "care",
+"alts": [
+"care"
+],
+"purity": 1.0,
+"n": 202
+},
+"ഇന്തോ": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 200
+},
+"സിൽവർ": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 200
+},
+"ਇਸਟੇਟ": {
+"latin": "estate",
+"alts": [
+"estate"
+],
+"purity": 1.0,
+"n": 200
+},
+"આનંદ": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 198
+},
+"ഫോർച്യൂൺ": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 197
+},
+"അൽ": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 191
+},
+"ഗ്രേറ്റ്": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 190
+},
+"ਐਗਰੋ": {
+"latin": "agro",
+"alts": [
+"agro"
+],
+"purity": 1.0,
+"n": 190
+},
+"ਐਂਟਰਪ੍ਰਾਈਜ਼ਿਜ਼": {
+"latin": "enterprises",
+"alts": [
+"enterprises"
+],
+"purity": 1.0,
+"n": 189
+},
+"સાઈ": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 189
+},
+"അരിഹന്ത്": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 187
+},
+"સાંઈ": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 184
+},
+"ਸਿਸਟਮਜ਼": {
+"latin": "systems",
+"alts": [
+"systems"
+],
+"purity": 1.0,
+"n": 183
+},
+"ਹੈਲਥਕੇਅਰ": {
+"latin": "healthcare",
+"alts": [
+"healthcare"
+],
+"purity": 1.0,
+"n": 176
+},
+"ਪ੍ਰੋਡਕਟਸ": {
+"latin": "products",
+"alts": [
+"products"
+],
+"purity": 1.0,
+"n": 176
+},
+"ਸਰਵਿਸਿਜ਼": {
+"latin": "services",
+"alts": [
+"services"
+],
+"purity": 1.0,
+"n": 174
+},
+"സൂപ്പർ": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 173
+},
+"ਸੋਲਿਊਸ਼ਨਜ਼": {
+"latin": "solutions",
+"alts": [
+"solutions"
+],
+"purity": 1.0,
+"n": 172
+},
+"ક્રિષ્ના": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 169
+},
+"ਇਨਵੈਸਟਮੈਂਟਸ": {
+"latin": "investments",
+"alts": [
+"investments"
+],
+"purity": 1.0,
+"n": 168
+},
+"ਕੰਸਲਟੈਂਟਸ": {
+"latin": "consultants",
+"alts": [
+"consultants"
+],
+"purity": 1.0,
+"n": 168
+},
+"ਕੰਸਲਟੈਂਸੀ": {
+"latin": "consultancy",
+"alts": [
+"consultancy"
+],
+"purity": 1.0,
+"n": 167
+},
+"ਪਾਵਰ": {
+"latin": "power",
+"alts": [
+"power"
+],
+"purity": 1.0,
+"n": 167
+},
+"ਜੈ": {
+"latin": "jai",
+"alts": [
+"jai",
+"jay"
+],
+"purity": 0.536,
+"n": 166
+},
+"ਫੂਡਜ਼": {
+"latin": "foods",
+"alts": [
+"foods"
+],
+"purity": 1.0,
+"n": 165
+},
+"ਹਾਸਪਿਟੈਲਿਟੀ": {
+"latin": "hospitality",
+"alts": [
+"hospitality"
+],
+"purity": 1.0,
+"n": 164
+},
+"ਫਾਊਂਡੇਸ਼ਨ": {
+"latin": "foundation",
+"alts": [
+"foundation"
+],
+"purity": 1.0,
+"n": 163
+},
+"ਲਕਸ਼ਮੀ": {
+"latin": "lakshmi",
+"alts": [
+"lakshmi",
+"laxmi"
+],
+"purity": 0.549,
+"n": 162
+},
+"ਪ੍ਰੋਡਿਊਸਰ": {
+"latin": "producer",
+"alts": [
+"producer"
+],
+"purity": 1.0,
+"n": 158
+},
+"ਸਾਫਟਵੇਅਰ": {
+"latin": "software",
+"alts": [
+"software"
+],
+"purity": 1.0,
+"n": 156
+},
+"സായി": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 155
+},
+"ਬਿਲਡਰਜ਼": {
+"latin": "builders",
+"alts": [
+"builders"
+],
+"purity": 1.0,
+"n": 154
+},
+"ਇੰਡਸਟ੍ਰੀਜ਼": {
+"latin": "industries",
+"alts": [
+"industries"
+],
+"purity": 1.0,
+"n": 154
+},
+"ਇੰਜੀਨੀਅਰਿੰਗ": {
+"latin": "engineering",
+"alts": [
+"engineering"
+],
+"purity": 1.0,
+"n": 151
+},
+"ਟੈਕਨਾਲੋਜੀਜ਼": {
+"latin": "technologies",
+"alts": [
+"technologies"
+],
+"purity": 1.0,
+"n": 151
+},
+"ਕੰਸਟ੍ਰਕਸ਼ਨ": {
+"latin": "construction",
+"alts": [
+"construction"
+],
+"purity": 1.0,
+"n": 151
+},
+"ਇਨਵੈਸਟਮੈਂਟ": {
+"latin": "investment",
+"alts": [
+"investment"
+],
+"purity": 1.0,
+"n": 149
+},
+"ਡਿਵੈਲਪਰਜ਼": {
+"latin": "developers",
+"alts": [
+"developers"
+],
+"purity": 1.0,
+"n": 149
+},
+"ਇੰਪੈਕਸ": {
+"latin": "impex",
+"alts": [
+"impex"
+],
+"purity": 1.0,
+"n": 149
+},
+"ਕੰਸਲਟਿੰਗ": {
+"latin": "consulting",
+"alts": [
+"consulting"
+],
+"purity": 1.0,
+"n": 148
+},
+"ਮਾਰਕੀਟਿੰਗ": {
+"latin": "marketing",
+"alts": [
+"marketing"
+],
+"purity": 1.0,
+"n": 148
+},
+"ਲੌਜਿਸਟਿਕਸ": {
+"latin": "logistics",
+"alts": [
+"logistics"
+],
+"purity": 1.0,
+"n": 147
+},
+"ਟ੍ਰੇਡਿੰਗ": {
+"latin": "trading",
+"alts": [
+"trading"
+],
+"purity": 1.0,
+"n": 147
+},
+"ਇਨਫੋਟੈਕ": {
+"latin": "infotech",
+"alts": [
+"infotech"
+],
+"purity": 1.0,
+"n": 146
+},
+"ਇਨਫ੍ਰਾ": {
+"latin": "infra",
+"alts": [
+"infra"
+],
+"purity": 1.0,
+"n": 144
+},
+"ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ": {
+"latin": "infrastructure",
+"alts": [
+"infrastructure"
+],
+"purity": 1.0,
+"n": 143
+},
+"ਵੈਂਚਰਜ਼": {
+"latin": "ventures",
+"alts": [
+"ventures"
+],
+"purity": 1.0,
+"n": 141
+},
+"ਐਕਸਪੋਰਟਸ": {
+"latin": "exports",
+"alts": [
+"exports"
+],
+"purity": 1.0,
+"n": 139
+},
+"സായ്": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 139
+},
+"ਐਨਰਜੀ": {
+"latin": "energy",
+"alts": [
+"energy"
+],
+"purity": 1.0,
+"n": 139
+},
+"ਟੈਕਨਾਲੋਜੀ": {
+"latin": "technology",
+"alts": [
+"technology"
+],
+"purity": 1.0,
+"n": 138
+},
+"ਮੈਨੇਜਮੈਂਟ": {
+"latin": "management",
+"alts": [
+"management"
+],
+"purity": 1.0,
+"n": 134
+},
+"ਮੀਡੀਆ": {
+"latin": "media",
+"alts": [
+"media"
+],
+"purity": 1.0,
+"n": 132
+},
+"ਫਾਈਨੈਂਸ": {
+"latin": "finance",
+"alts": [
+"finance"
+],
+"purity": 1.0,
+"n": 132
+},
+"ਫੂਡ": {
+"latin": "food",
+"alts": [
+"food"
+],
+"purity": 1.0,
+"n": 130
+},
+"ਆਈਟੀ": {
+"latin": "it",
+"alts": [
+"it"
+],
+"purity": 1.0,
+"n": 130
+},
+"ਪ੍ਰੋਪਰਟੀਜ਼": {
+"latin": "properties",
+"alts": [
+"properties"
+],
+"purity": 1.0,
+"n": 130
+},
+"ਸ੍ਰੀ": {
+"latin": "sree",
+"alts": [
+"sree",
+"shree"
+],
+"purity": 0.569,
+"n": 130
+},
+"ਕੰਸਟ੍ਰਕਸ਼ਨਜ਼": {
+"latin": "constructions",
+"alts": [
+"constructions"
+],
+"purity": 1.0,
+"n": 127
+},
+"കൃഷ്ണാ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 121
+},
+"ਸਨ": {
+"latin": "sun",
+"alts": [
+"sun"
+],
+"purity": 1.0,
+"n": 119
+},
+"ਡਿਜੀਟਲ": {
+"latin": "digital",
+"alts": [
+"digital"
+],
+"purity": 1.0,
+"n": 118
+},
+"ਸ਼ਿਆਮ": {
+"latin": "shyam",
+"alts": [
+"shyam"
+],
+"purity": 1.0,
+"n": 118
+},
+"ਬਿਜ਼ਨਸ": {
+"latin": "business",
+"alts": [
+"business"
+],
+"purity": 1.0,
+"n": 118
+},
+"ശിവാ": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 117
+},
+"ਫਾਰਚੂਨ": {
+"latin": "fortune",
+"alts": [
+"fortune"
+],
+"purity": 1.0,
+"n": 116
+},
+"കൃഷ്ണ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 114
+},
+"ശിവ": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 111
+},
+"ਹੋਟਲ": {
+"latin": "hotel",
+"alts": [
+"hotel"
+],
+"purity": 1.0,
+"n": 108
+},
+"ਸ਼ਿਵਮ": {
+"latin": "shivam",
+"alts": [
+"shivam"
+],
+"purity": 1.0,
+"n": 108
+},
+"ਗੋਲਡ": {
+"latin": "gold",
+"alts": [
+"gold"
+],
+"purity": 1.0,
+"n": 108
+},
+"ਕ੍ਰਿਏਟਿਵ": {
+"latin": "creative",
+"alts": [
+"creative"
+],
+"purity": 1.0,
+"n": 108
+},
+"ਅਨੰਦ": {
+"latin": "anand",
+"alts": [
+"anand"
+],
+"purity": 1.0,
+"n": 104
+},
+"ਏਸ": {
+"latin": "ace",
+"alts": [
+"ace"
+],
+"purity": 1.0,
+"n": 104
+},
+"ਡ੍ਰੀਮ": {
+"latin": "dream",
+"alts": [
+"dream"
+],
+"purity": 1.0,
+"n": 103
+},
+"ਮਾਂ": {
+"latin": "maa",
+"alts": [
+"maa"
+],
+"purity": 1.0,
+"n": 102
+},
+"ਈਸਟ": {
+"latin": "east",
+"alts": [
+"east"
+],
+"purity": 1.0,
+"n": 102
+},
+"ਫਿਊਚਰ": {
+"latin": "future",
+"alts": [
+"future"
+],
+"purity": 1.0,
+"n": 102
+},
+"ਕ੍ਰਿਸ਼ਨਾ": {
+"latin": "krishna",
+"alts": [
+"krishna"
+],
+"purity": 1.0,
+"n": 102
+},
+"ਰਾਜ": {
+"latin": "raj",
+"alts": [
+"raj"
+],
+"purity": 1.0,
+"n": 101
+},
+"ਅਲਫ਼ਾ": {
+"latin": "alpha",
+"alts": [
+"alpha"
+],
+"purity": 1.0,
+"n": 100
+},
+"ਅਰਿਹੰਤ": {
+"latin": "arihant",
+"alts": [
+"arihant"
+],
+"purity": 1.0,
+"n": 100
+},
+"ਸੁਪਰੀਮ": {
+"latin": "supreme",
+"alts": [
+"supreme"
+],
+"purity": 1.0,
+"n": 100
+},
+"ਪ੍ਰੀਮੀਅਰ": {
+"latin": "premier",
+"alts": [
+"premier"
+],
+"purity": 1.0,
+"n": 98
+},
+"ਸਵਾਸਤਿਕ": {
+"latin": "swastik",
+"alts": [
+"swastik"
+],
+"purity": 1.0,
+"n": 98
+},
+"ਬਿਗ": {
+"latin": "big",
+"alts": [
+"big"
+],
+"purity": 1.0,
+"n": 98
+},
+"ਬ੍ਰਾਈਟ": {
+"latin": "bright",
+"alts": [
+"bright"
+],
+"purity": 1.0,
+"n": 97
+},
+"ਰੈੱਡ": {
+"latin": "red",
+"alts": [
+"red"
+],
+"purity": 1.0,
+"n": 97
+},
+"ਯੂਨੀਕ": {
+"latin": "unique",
+"alts": [
+"unique"
+],
+"purity": 1.0,
+"n": 96
+},
+"ਯੂਨੀਵਰਸਲ": {
+"latin": "universal",
+"alts": [
+"universal"
+],
+"purity": 1.0,
+"n": 94
+},
+"ਗੋਲਡਨ": {
+"latin": "golden",
+"alts": [
+"golden"
+],
+"purity": 1.0,
+"n": 94
+},
+"ਵਿਜ਼ਨ": {
+"latin": "vision",
+"alts": [
+"vision"
+],
+"purity": 1.0,
+"n": 94
+},
+"ਸਿਲਵਰ": {
+"latin": "silver",
+"alts": [
+"silver"
+],
+"purity": 1.0,
+"n": 93
+},
+"ਸੈਵਨ": {
+"latin": "seven",
+"alts": [
+"seven"
+],
+"purity": 1.0,
+"n": 93
+},
+"ਸਨਰਾਈਜ਼": {
+"latin": "sunrise",
+"alts": [
+"sunrise"
+],
+"purity": 1.0,
+"n": 93
+},
+"ਗਲੈਕਸੀ": {
+"latin": "galaxy",
+"alts": [
+"galaxy"
+],
+"purity": 1.0,
+"n": 93
+},
+"ਸ਼ਕਤੀ": {
+"latin": "shakti",
+"alts": [
+"shakti"
+],
+"purity": 1.0,
+"n": 92
+},
+"ਸਕਾਈ": {
+"latin": "sky",
+"alts": [
+"sky"
+],
+"purity": 1.0,
+"n": 92
+},
+"ਡਾਇਨਾਮਿਕ": {
+"latin": "dynamic",
+"alts": [
+"dynamic"
+],
+"purity": 1.0,
+"n": 92
+},
+"ਸਦਰਨ": {
+"latin": "southern",
+"alts": [
+"southern"
+],
+"purity": 1.0,
+"n": 90
+},
+"ਰਾਮ": {
+"latin": "ram",
+"alts": [
+"ram"
+],
+"purity": 1.0,
+"n": 89
+},
+"ਮਾਈ": {
+"latin": "my",
+"alts": [
+"my"
+],
+"purity": 1.0,
+"n": 89
+},
+"ਰੀਅਲ": {
+"latin": "real",
+"alts": [
+"real"
+],
+"purity": 1.0,
+"n": 88
+},
+"ਸਟਾਰ": {
+"latin": "star",
+"alts": [
+"star"
+],
+"purity": 1.0,
+"n": 88
+},
+"ਸਾਊਥ": {
+"latin": "south",
+"alts": [
+"south"
+],
+"purity": 1.0,
+"n": 88
+},
+"ਲੋਟਸ": {
+"latin": "lotus",
+"alts": [
+"lotus"
+],
+"purity": 1.0,
+"n": 88
+},
+"ਵਿਜੈ": {
+"latin": "vijay",
+"alts": [
+"vijay"
+],
+"purity": 1.0,
+"n": 87
+},
+"ਐੱਸਐੱਸ": {
+"latin": "ss",
+"alts": [
+"ss"
+],
+"purity": 1.0,
+"n": 87
+},
+"ਹਾਈਟੈਕ": {
+"latin": "hitech",
+"alts": [
+"hitech"
+],
+"purity": 1.0,
+"n": 86
+},
+"ਗ੍ਰੇਟ": {
+"latin": "great",
+"alts": [
+"great"
+],
+"purity": 1.0,
+"n": 86
+},
+"ਇਨੋਵੇਟਿਵ": {
+"latin": "innovative",
+"alts": [
+"innovative"
+],
+"purity": 1.0,
+"n": 86
+},
+"ਆਦਿਤਿਆ": {
+"latin": "aditya",
+"alts": [
+"aditya"
+],
+"purity": 1.0,
+"n": 86
+},
+"ਆਲ": {
+"latin": "all",
+"alts": [
+"all"
+],
+"purity": 1.0,
+"n": 85
+},
+"ਮਾਡਰਨ": {
+"latin": "modern",
+"alts": [
+"modern"
+],
+"purity": 1.0,
+"n": 85
+},
+"ਬਾਲਾਜੀ": {
+"latin": "balaji",
+"alts": [
+"balaji"
+],
+"purity": 1.0,
+"n": 85
+},
+"ਨਿਊ": {
+"latin": "new",
+"alts": [
+"new"
+],
+"purity": 1.0,
+"n": 84
+},
+"ਸ਼ਿਵ": {
+"latin": "shiv",
+"alts": [
+"shiv"
+],
+"purity": 1.0,
+"n": 83
+},
+"ਬੈਸਟ": {
+"latin": "best",
+"alts": [
+"best"
+],
+"purity": 1.0,
+"n": 83
+},
+"ਲਾਈਫ਼": {
+"latin": "life",
+"alts": [
+"life"
+],
+"purity": 1.0,
+"n": 83
+},
+"ਪ੍ਰਾਈਮ": {
+"latin": "prime",
+"alts": [
+"prime"
+],
+"purity": 1.0,
+"n": 83
+},
+"ਸੁਪਰ": {
+"latin": "super",
+"alts": [
+"super"
+],
+"purity": 1.0,
+"n": 82
+},
+"ਗੁੱਡ": {
+"latin": "good",
+"alts": [
+"good"
+],
+"purity": 1.0,
+"n": 82
+},
+"ਗੁਰੂ": {
+"latin": "guru",
+"alts": [
+"guru"
+],
+"purity": 1.0,
+"n": 81
+},
+"ਸ਼ਿਵਾ": {
+"latin": "shiva",
+"alts": [
+"shiva"
+],
+"purity": 1.0,
+"n": 81
+},
+"ਬਾਬਾ": {
+"latin": "baba",
+"alts": [
+"baba"
+],
+"purity": 1.0,
+"n": 80
+},
+"ਹਾਈ": {
+"latin": "high",
+"alts": [
+"high"
+],
+"purity": 1.0,
+"n": 79
+},
+"ਈਸਟਰਨ": {
+"latin": "eastern",
+"alts": [
+"eastern"
+],
+"purity": 1.0,
+"n": 77
+},
+"ਗੁਜਰਾਤ": {
+"latin": "gujarat",
+"alts": [
+"gujarat"
+],
+"purity": 1.0,
+"n": 76
+},
+"ਜੈਨ": {
+"latin": "jain",
+"alts": [
+"jain"
+],
+"purity": 1.0,
+"n": 76
+},
+"ਗ੍ਰੀਨ": {
+"latin": "green",
+"alts": [
+"green"
+],
+"purity": 1.0,
+"n": 75
+},
+"ਵਨ": {
+"latin": "one",
+"alts": [
+"one"
+],
+"purity": 1.0,
+"n": 74
+},
+"ਬਲੈਕ": {
+"latin": "black",
+"alts": [
+"black"
+],
+"purity": 1.0,
+"n": 74
+},
+"ਏਪੈਕਸ": {
+"latin": "apex",
+"alts": [
+"apex"
+],
+"purity": 1.0,
+"n": 73
+},
+"ਕਲਾਸਿਕ": {
+"latin": "classic",
+"alts": [
+"classic"
+],
+"purity": 1.0,
+"n": 72
+},
+"ਸਮਾਰਟ": {
+"latin": "smart",
+"alts": [
+"smart"
+],
+"purity": 1.0,
+"n": 72
+},
+"ਇੰਡੀਅਨ": {
+"latin": "indian",
+"alts": [
+"indian"
+],
+"purity": 1.0,
+"n": 72
+},
+"ਹਰੀ": {
+"latin": "hari",
+"alts": [
+"hari"
+],
+"purity": 1.0,
+"n": 71
+},
+"ਯੂਨਾਈਟਿਡ": {
+"latin": "united",
+"alts": [
+"united"
+],
+"purity": 1.0,
+"n": 71
+},
+"ਪਾਇਨੀਅਰ": {
+"latin": "pioneer",
+"alts": [
+"pioneer"
+],
+"purity": 1.0,
+"n": 70
+},
+"ਬਲੂ": {
+"latin": "blue",
+"alts": [
+"blue"
+],
+"purity": 1.0,
+"n": 68
+},
+"ਤਿਰੂਪਤੀ": {
+"latin": "tirupati",
+"alts": [
+"tirupati"
+],
+"purity": 1.0,
+"n": 68
+},
+"ਭਾਰਤ": {
+"latin": "bharat",
+"alts": [
+"bharat"
+],
+"purity": 1.0,
+"n": 67
+},
+"ਇੰਡੋ": {
+"latin": "indo",
+"alts": [
+"indo"
+],
+"purity": 1.0,
+"n": 65
+},
+"ਸਿਟੀ": {
+"latin": "city",
+"alts": [
+"city"
+],
+"purity": 1.0,
+"n": 63
+},
+"ਪਰਫੈਕਟ": {
+"latin": "perfect",
+"alts": [
+"perfect"
+],
+"purity": 1.0,
+"n": 63
+},
+"ਅਰਬਨ": {
+"latin": "urban",
+"alts": [
+"urban"
+],
+"purity": 1.0,
+"n": 62
+},
+"ਰੌਇਲ": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 59
+},
+"ਰਾਇਲ": {
+"latin": "royal",
+"alts": [
+"royal"
+],
+"purity": 1.0,
+"n": 56
+},
+"ਅਲ": {
+"latin": "al",
+"alts": [
+"al"
+],
+"purity": 1.0,
+"n": 55
+},
+"ਨਾਰਥ": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 53
+},
+"ਸਾਈਂ": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 52
+},
+"ਵਾਈਟ": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 51
+},
+"ਬੰਬੇ": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 48
+},
+"ੴ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 47
+},
+"ਸਾਈ": {
+"latin": "sai",
+"alts": [
+"sai"
+],
+"purity": 1.0,
+"n": 44
+},
+"ਫਰਸਟ": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 42
+},
+"ਸੂਰਜ": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 42
+},
+"ਸ਼੍ਰੀ": {
+"latin": "shree",
+"alts": [
+"shree"
+],
+"purity": 1.0,
+"n": 42
+},
+"ਵ੍ਹਾਈਟ": {
+"latin": "white",
+"alts": [
+"white"
+],
+"purity": 1.0,
+"n": 41
+},
+"ਨੌਰਥ": {
+"latin": "north",
+"alts": [
+"north"
+],
+"purity": 1.0,
+"n": 41
+},
+"ਓਮ": {
+"latin": "om",
+"alts": [
+"om"
+],
+"purity": 1.0,
+"n": 38
+},
+"ਫਸਟ": {
+"latin": "first",
+"alts": [
+"first"
+],
+"purity": 1.0,
+"n": 38
+},
+"ਬੌਂਬੇ": {
+"latin": "bombay",
+"alts": [
+"bombay"
+],
+"purity": 1.0,
+"n": 35
+},
+"ਸੂਰਿਆ": {
+"latin": "surya",
+"alts": [
+"surya"
+],
+"purity": 1.0,
+"n": 33
+}
+}
