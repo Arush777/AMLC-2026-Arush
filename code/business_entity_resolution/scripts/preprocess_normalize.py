@@ -10,6 +10,7 @@ from src.normalize import normalize_record
 R=os.environ.get('ROOT','/data/amlc'); W=int(os.environ.get('WORKERS','16')); CH=int(os.environ.get('CHUNK','40000'))
 INDIC=re.compile(r'[ऀ-෿]')
 NAME_LEX={}; ADDR_LEX={}
+LEGAL_LATIN={'private','limited','pvt','ltd','llp','opc','inc','incorporated','corp','corporation','co','company','llc','plc','pc','lp','sa','sarl','sas','sasu','eurl','sci','ei','ets'}
 def _load_lex():
     global NAME_LEX, ADDR_LEX
     p=f'{R}/artifacts/translit_name_lexicon.json'; q=f'{R}/artifacts/translit_addr_lexicon.json'
