@@ -169,7 +169,14 @@ def run_case(d: Path, special, backend, extra=(), tag=None):
     assert set(ev["pair_recall"]["by_country"]) <= {"US", "India", "France"}
     assert set(ev["pair_recall"]["by_source"]) == {"S2", "S3"}
     assert m["cands_per_s1"]["max"] >= 1 and 0 < m["reduction_ratio"] < 1
+    assert "k_x1.0" in ev["sweeps"] and "revcap_0" in ev["sweeps"] and "nameaddr" in ev["recall_at_k"]
+    if "--reverse-cap" not in extra:  # the full-K sweep config must reproduce the run itself
+        assert abs(ev["sweeps"]["k_x1.0"]["union_pair_recall"] - union) < 1e-9
+        assert ev["sweeps"]["k_x1.0"]["pairs"] == m["n_pairs"]
     c = pl.read_parquet(out)
+    for col in ("rank_name", "rank_nameaddr", "rank_addr", "rank_word", "rank_rev", "is_match"):
+        assert col in c.columns, col
+    assert (c.get_column("f_name") == c.get_column("rank_name").is_not_null()).all()
     assert c.select(["s1_id", "cand_id"]).is_duplicated().sum() == 0
     assert c.filter(~pl.col("cand_id").str.starts_with("S2-") & ~pl.col("cand_id").str.starts_with("S3-")).height == 0
     got = set(zip(c.get_column("s1_id").to_list(), c.get_column("cand_id").to_list()))
@@ -204,9 +211,12 @@ def test_smoke():
         assert (j.get_column("sim_nameaddr") - j.get_column("sim_nameaddr_b")).abs().max() < 1e-4
     else:
         print("sparse_dot_topn not importable: sdt backend skipped")
-    m_s, _, _ = run_case(d, special, "scipy", extra=("--max-s1", "120", "--no-fill-sims"), tag="sample")
+    m_s, _, _ = run_case(d, special, "scipy", extra=("--max-s1", "120", "--no-fill-sims", "--reverse-cap", "5"), tag="sample")
     assert m_s["n_query_s1"] == 120 and m_s["n_pool_total"] == m_scipy["n_pool_total"]
     assert m_s["eval"]["n_query_s1"] == 120
+    cs = pl.read_parquet(d / "cands_sample.parquet")
+    fwd = pl.any_horizontal("f_name", "f_nameaddr", "f_addr", "f_word")
+    assert cs.filter(~fwd).group_by("s1_id").len().get_column("len").max() <= 5  # reverse cap honoured
     # challenge TSV
     tsv = d / "candidate_pairs.tsv"
     _run(["-m", "src.make_candidate_tsv", "--candidates", str(out_scipy), "--s1", str(d / "s1.tsv"), "--out", str(tsv)])

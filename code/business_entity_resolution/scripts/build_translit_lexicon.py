@@ -32,14 +32,17 @@ P("TEST name coverage:", cov.to_dict('records'))
 unc=con.execute(f"""WITH tt AS (SELECT unnest(string_split(trim(regexp_replace(business_name,'\\s+',' ','g')),' ')) itok FROM t23 WHERE regexp_matches(business_name,'{INDIC}'))
 SELECT tt.itok, count(*) n FROM tt LEFT JOIN lex l ON l.itok=tt.itok WHERE l.itok IS NULL AND regexp_matches(tt.itok,'{INDIC}') GROUP BY 1 ORDER BY n DESC LIMIT 25""").df()
 print("top uncovered test tokens:", dict(zip(unc.itok, unc.n)))
-print("share of test vendor names (Indic) fully covered:", con.execute(f"""WITH tn AS (SELECT entity_id, string_split(trim(regexp_replace(business_name,'\\s+',' ','g')),' ') toks FROM t23 WHERE regexp_matches(business_name,'{INDIC}'))
-SELECT round(avg(CASE WHEN len(list_filter(toks, t -> regexp_matches(t,'{INDIC}') AND t NOT IN (SELECT itok FROM lex)))=0 THEN 1 ELSE 0 END),4) FROM tn""").fetchone()[0])
+print("share of test vendor names (Indic) fully covered:", con.execute(f"""WITH tn AS (SELECT entity_id, unnest(string_split(trim(regexp_replace(business_name,'\\s+',' ','g')),' ')) tok FROM t23 WHERE regexp_matches(business_name,'{INDIC}')),
+ind AS (SELECT entity_id, tok FROM tn WHERE regexp_matches(tok,'{INDIC}')),
+unc AS (SELECT distinct entity_id FROM ind LEFT JOIN lex ON lex.itok=ind.tok WHERE lex.itok IS NULL)
+SELECT round(1 - (SELECT count(*) FROM unc)*1.0/(SELECT count(distinct entity_id) FROM ind),4)""").fetchone()[0])
+P("name coverage done")
 # ---- ADDRESS lexicon: Indic tokens in vendor addresses -> most co-occurring S1 address token (state/city names)
 con.execute(f"""CREATE OR REPLACE TABLE aal AS
 SELECT itok, ltok FROM (
   SELECT unnest(string_split(trim(regexp_replace(regexp_replace(y.business_address,'[,]',' ','g'),'\\s+',' ','g')),' ')) itok,
          string_split(trim(regexp_replace(regexp_replace(lower(strip_accents(x.business_address)),'[^a-z0-9]+',' ','g'),'\\s+',' ','g')),' ') ltoks
-  FROM pairs p JOIN s1 x ON x.entity_id=p.a JOIN s23 y ON y.entity_id=p.b WHERE regexp_matches(y.business_address,'{INDIC}')
+  FROM (SELECT * FROM pairs WHERE random()<0.35) p JOIN s1 x ON x.entity_id=p.a JOIN s23 y ON y.entity_id=p.b WHERE regexp_matches(y.business_address,'{INDIC}')
 ), LATERAL (SELECT unnest(ltoks) ltok) WHERE regexp_matches(itok,'{INDIC}')""")
 # score by lift: P(ltok | itok) / P(ltok overall in S1 addresses)
 con.execute("CREATE OR REPLACE TABLE s1tokfreq AS SELECT tok, count(*) f FROM (SELECT unnest(string_split(trim(regexp_replace(regexp_replace(lower(strip_accents(business_address)),'[^a-z0-9]+',' ','g'),'\\s+',' ','g')),' ')) tok FROM s1) GROUP BY 1")
