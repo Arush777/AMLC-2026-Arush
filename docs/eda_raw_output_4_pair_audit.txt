@@ -1,0 +1,173 @@
+=== eda_pairs_full.log ===
+building pair feature table over ALL gt pairs [0s]
+rows 7638365 [60s]
+feature tables done [139s]
+
+=== NAME NOISE OPERATION MIX (share of all true pairs; categories assigned in priority order) ===
+                       op       n   pct  name_j  addr_j  addr_empty
+          01_indic_script  542559  7.10   0.037   0.688       0.001
+           02_domain_form  429787  5.63   0.038   0.616       0.005
+      03_former_name_form  117757  1.54   0.491   0.992       0.001
+  04_identical_after_norm 1968060 25.77   1.000   0.576       0.054
+     05_legal_suffix_only 1788693 23.42   1.000   0.606       0.051
+   06_reorder_or_dup_only  268859  3.52   1.000   0.572       0.044
+           07_words_added  544921  7.13   0.642   0.649       0.068
+         08_words_dropped  386914  5.07   0.637   0.600       0.046
+       09_complete_rename  221274  2.90   0.000   0.675       0.000
+           10_typo_lev<=2  442449  5.79   0.437   0.585       0.048
+           11_typo_lev3-5  420262  5.50   0.424   0.584       0.053
+12_partial_overlap_j>=0.5  243758  3.19   0.537   0.560       0.054
+           13_low_overlap  263072  3.44   0.319   0.610       0.053
+
+by source and country (pct of that group):
+src                           S2     S3     S2     S3
+country                    India  India     US     US
+op                                                   
+01_indic_script            22.90  12.89    NaN    NaN
+02_domain_form              4.82   5.06   6.26   5.92
+03_former_name_form         0.02   2.14   0.04   3.50
+04_identical_after_norm    17.46  19.95  30.47  30.44
+05_legal_suffix_only       25.36  24.55  24.56  20.38
+06_reorder_or_dup_only      1.87   1.80   4.81   4.49
+07_words_added              9.87  11.77   3.79   5.45
+08_words_dropped            0.92   1.90   7.30   7.69
+09_complete_rename          2.24   3.99   2.67   2.79
+10_typo_lev<=2              4.57   4.67   6.82   6.34
+11_typo_lev3-5              4.44   4.71   6.28   5.97
+12_partial_overlap_j>=0.5   1.31   1.49   4.38   4.39
+13_low_overlap              4.20   5.09   2.63   2.64
+
+secondary flags (share of all pairs):
+ accent_injected  junk_name  digit_injected  prefix_added  caps_name  jw_core_lt_0_8  jw_core_lt_0_9
+          0.0667     0.0903          0.0394        0.0265      0.115          0.1528           0.251
+name mix done [141s]
+
+=== ADDRESS NOISE MIX (priority order) ===
+                     op       n   pct  name_j
+               01_empty  337018  4.41   0.821
+02_identical_after_norm  632221  8.28   0.617
+        03_reorder_only  352886  4.62   0.586
+  04_components_dropped  819890 10.73   0.645
+    05_components_added  336566  4.41   0.619
+          06_no_overlap    1211  0.02   0.750
+      07_partial_j>=0.6 2199951 28.80   0.701
+    08_partial_j0.3-0.6 2367265 30.99   0.732
+         09_low_overlap  591357  7.74   0.699
+src                         S2            S3       
+country                  India     US  India     US
+op                                                 
+01_empty                  3.83   4.90   4.02   4.58
+02_identical_after_norm  11.27  13.30   4.20   4.43
+03_reorder_only           8.65   5.70   3.31   1.96
+04_components_dropped    32.47   7.56  10.59   0.19
+05_components_added       9.90   4.73   5.35   0.04
+06_no_overlap             0.00    NaN   0.02   0.04
+07_partial_j>=0.6        26.40  29.23  41.40  21.48
+08_partial_j0.3-0.6       5.83  32.17  19.42  53.37
+09_low_overlap            1.65   2.41  11.69  13.91
+
+street number agreement (S1 address starts with a number):
+src country       n  vendor_no_number  num_equal  num_differs
+ S2   India  366969             0.004      0.781        0.215
+ S2      US 1809373             0.085      0.816        0.099
+ S3   India  390879             0.009      0.781        0.210
+ S3      US 1940952             0.071      0.819        0.110
+when num differs, is S1's number still present anywhere in vendor address?
+src country  s1num_present_elsewhere      n
+ S2   India                    0.607  78846
+ S2      US                    0.028 179281
+ S3   India                    0.600  82133
+ S3      US                    0.098 212807
+
+secondary address flags:
+src country  null_tok  po_box  half_num  indic_addr  v_starts_num
+ S2   India    0.0218  0.0000    0.0001      0.2310         0.176
+ S2      US    0.0286  0.0162    0.0198      0.0000         0.703
+ S3   India    0.0199  0.0000    0.0001      0.2158         0.176
+ S3      US    0.0268  0.0150    0.0188      0.0000         0.711
+address mix done [145s]
+
+=== JOINT: how many true pairs are hard on BOTH fields ===
+Traceback (most recent call last):
+  File "/opt/dlami/nvme/amlc/eda_pairs_full.py", line 97, in <module>
+    print(q("SELECT round(avg(CASE WHEN name_j=0 THEN 1 ELSE 0 END),4) name_j0, round(avg(CASE WHEN addr_j=0 OR addr_empty THEN 1 ELSE 0 END),4) addr_j0_or_empty, round(avg(CASE WHEN name_j=0 AND (addr_j=0 OR addr_empty) THEN 1 ELSE 0 END),5) both, round(avg(CASE WHEN name_j<0.34 AND addr_j<0.34 THEN 1 ELSE 0 END),4) both_lt_034, round(avg(CASE WHEN jw_core<0.85 AND addr_j<0.5 THEN 1 ELSE 0 END),4) jw85_addr50 FROM pf3").to_string(index=False))
+          ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/dlami/nvme/amlc/eda_pairs_full.py", line 7, in <lambda>
+    q=lambda s: con.execute(s).df(); P=lambda *a: print(*a, f"[{time.time()-t0:.0f}s]", flush=True)
+                ~~~~~~~~~~~^^^
+_duckdb.ParserException: Parser Error: syntax error at or near "both"
+
+LINE 1: ... name_j=0 AND (addr_j=0 OR addr_empty) THEN 1 ELSE 0 END),5) both, round(avg(CASE WHEN name_j<0.34 AND addr_j<0.34 THEN...
+                                                                        ^
+
+=== eda_pairs_rest.log ===
+=== JOINT: how many true pairs are hard on BOTH fields ===
+ name_j0  addr_j0_or_empty  both_zero  both_lt_034  jw85_addr50
+  0.1472            0.0443    0.00002        0.036       0.0433
+ab     a<.34  a<.67    a<1   a=0   a=1  a=empty
+nb                                             
+n<.34   1.14   3.51   3.10  0.00  1.50     0.45
+n<.67   2.28   7.88   4.91  0.00  3.67     1.03
+n<1     0.39   1.46   0.64  0.00  0.31     0.19
+n=0     2.00   5.32   5.10  0.00  2.29     0.00
+n=1     6.71  23.25  14.99  0.01  5.13     2.74
+joint done [0s]
+
+=== WITHIN-ENTITY VENDOR DUPLICATES: similarity between two vendor records of the SAME S1 entity ===
+ kind      n  core_equal  name_j  addr_j  name_j0
+S2-S2 340980       0.326   0.564   0.724    0.221
+S2-S3 909096       0.299   0.544   0.436    0.222
+S3-S3 399633       0.263   0.521   0.670    0.217
+collective done [29s]
+
+=== TRANSLITERATION LEXICON FEASIBILITY (Indic-script vendor names) ===
+src country      n  same_token_count  v_tokens  s1_tokens  addr_j
+ S2   India 339049               1.0      3.81       3.81   0.730
+ S3   India 203510               1.0      3.81       3.81   0.617
+           itok           ltok      n  purity
+        लिमिटेड        limited 219188   1.000
+       प्राइवेट        private 185293   1.000
+          प्रा.            pvt  40977   1.000
+            लि.            ltd  40977   1.000
+       లిమిటెడ్        limited  32034   0.844
+       ಲಿಮಿಟೆಡ್        limited  30636   0.844
+       ప్రైవేట్        private  27258   0.821
+       லிமிடெட்        limited  27569   0.843
+       ಪ್ರೈವೇಟ್        private  25892   0.821
+        লিমিটেড        limited  25143   0.840
+       பிரைவேட்        private  23426   0.820
+       প্রাইভেট        private  21206   0.815
+        લિમિટેડ        limited  25050   1.000
+       પ્રાઇવેટ        private  21196   1.000
+      ലിമിറ്റഡ്        limited  15524   0.844
+      പ്രൈവറ്റ്        private  13316   0.823
+        Limited        limited  14633   1.000
+         एलएलपी            llp  13884   1.000
+        Private        private  12404   1.000
+            टेक           tech   9656   1.000
+      इंटरनेशनल  international   9615   1.000
+         ग्लोबल         global   9494   1.000
+        लक्ष्मी          laxmi   3524   0.503
+             जय            jay   3490   0.506
+           श्री          shree   3551   0.517
+इंफ्रास्ट्रक्चर infrastructure   6406   1.000
+           आईटी             it   6357   1.000
+       बिल्डर्स       builders   6330   1.000
+       ट्रेडिंग        trading   6283   1.000
+     इंडस्ट्रीज     industries   6268   1.000
+distinct Indic-script vendor tokens: 1352
+share of Indic tokens (by occurrence) whose best Latin alignment has purity>=0.8: 0.983
+translit done [30s]
+
+=== COMPLETE RENAMES sample ===
+Empty DataFrame
+Columns: [src, country, n1, n2, a1, a2]
+Index: []
+
+=== S1 name collision frequency vs pair difficulty ===
+s1_name_freq  n_pairs  pct  name_j  addr_j
+           1  3883782 50.8   0.735   0.606
+         2-4  1462899 19.2   0.742   0.602
+         20+  1700443 22.3   0.541   0.631
+        5-19   591241  7.7   0.747   0.600
+ALL DONE [33s]

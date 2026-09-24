@@ -50,13 +50,21 @@ import os
 import sys
 import time
 import warnings
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 
 import numpy as np
 import polars as pl
 import scipy.sparse as sp
+from sklearn.feature_extraction.text import HashingVectorizer  # import before any fork
+
+try:  # import before any fork as well (native OpenMP runtime)
+    import sparse_dot_topn as _sdt
+except ImportError:
+    _sdt = None
 
 warnings.filterwarnings("ignore", message=r".*fork.*")  # polars' at-fork warning; workers never call polars
+warnings.filterwarnings("ignore", message=r".*empty_as_null.*")
 
 STRATS = ("name", "nameaddr", "addr", "word")
 SIM_COLS = [f"sim_{s}" for s in STRATS]
@@ -126,16 +134,11 @@ def stage(name: str):
 # --------------------------------------------------------------------------------------------
 def read_tsv(path: str, columns: list[str] | None = None) -> pl.DataFrame:
     """Read a challenge TSV with every column as string, no quoting, empty -> ''."""
-    df = pl.read_csv(
-        path,
-        separator="\t",
-        quote_char=None,
-        infer_schema_length=0,
-        missing_utf8_is_empty_string=True,
-        truncate_ragged_lines=True,
-        encoding="utf8-lossy",
-        columns=columns,
-    )
+    kw = dict(separator="\t", quote_char=None, infer_schema_length=0, truncate_ragged_lines=True,
+              encoding="utf8-lossy", columns=columns)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        df = pl.read_csv(path, **kw)
     return df.with_columns(pl.all().fill_null(""))
 
 
@@ -234,8 +237,6 @@ def _vec_worker(args):
     texts, kind, n_features = args
     hv = _HV.get((kind, n_features))
     if hv is None:
-        from sklearn.feature_extraction.text import HashingVectorizer
-
         hv = HashingVectorizer(
             analyzer=_char3 if kind == "char" else _word12,
             n_features=n_features,
@@ -251,7 +252,7 @@ def vectorize(texts: list[str], kind: str, n_features: int, vpool, chunk: int) -
     if not texts:
         return sp.csr_matrix((0, n_features), dtype=np.float32)
     jobs = ((texts[i : i + chunk], kind, n_features) for i in range(0, len(texts), chunk))
-    parts = list(vpool.imap(_vec_worker, jobs)) if vpool is not None else [_vec_worker(j) for j in jobs]
+    parts = list(vpool.map(_vec_worker, jobs)) if vpool is not None else [_vec_worker(j) for j in jobs]
     X = sp.vstack(parts, format="csr") if len(parts) > 1 else parts[0]
     del parts
     return X.astype(np.float32, copy=False)
@@ -318,8 +319,11 @@ def tfidf_pair(XA: sp.csr_matrix, XB: sp.csr_matrix, max_df: float) -> dict:
 _G: dict = {}  # globals shared with forked workers (copy-on-write)
 
 
-def _fork_pool(workers: int):
-    return mp.get_context("fork").Pool(workers)
+def _fork_pool(workers: int) -> ProcessPoolExecutor:
+    """Fork-based pool: workers inherit module globals (_G) copy-on-write. A worker that dies
+    raises BrokenProcessPool instead of hanging. On macOS run with
+    OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES (Linux needs nothing)."""
+    return ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork"))
 
 
 def _row_costs(Q: sp.csr_matrix, df_t: np.ndarray, block: int = 1_000_000) -> np.ndarray:
@@ -383,7 +387,7 @@ def _topk_scipy(Q, TT, k, min_sim, workers, chunks):
     try:
         if workers > 1 and len(chunks) > 1:
             with _fork_pool(workers) as p:
-                out = list(p.imap_unordered(_topk_scipy_worker, chunks, chunksize=1))
+                out = list(p.map(_topk_scipy_worker, chunks))
         else:
             out = [_topk_scipy_worker(c) for c in chunks]
     finally:
@@ -392,8 +396,7 @@ def _topk_scipy(Q, TT, k, min_sim, workers, chunks):
 
 
 def _topk_sdt(Q, TT, k, min_sim, workers, rows_per_call):
-    from sparse_dot_topn import sp_matmul_topn
-
+    sp_matmul_topn = _sdt.sp_matmul_topn
     out = []
     n = Q.shape[0]
     for lo in range(0, n, rows_per_call):
@@ -465,8 +468,7 @@ def fill_sims(a: np.ndarray, b: np.ndarray, mats: dict, workers: int, chunk: int
     try:
         if workers > 1 and len(tasks) > 1:
             with _fork_pool(workers) as p:
-                it = p.imap_unordered(_fill_worker, tasks, chunksize=1)
-                for lo, res in it:
+                for lo, res in p.map(_fill_worker, tasks):
                     for s, v in res.items():
                         out[s][lo : lo + len(v)] = v
         else:
@@ -742,19 +744,17 @@ def parse_args(argv=None):
 def main(argv=None) -> dict:
     args = parse_args(argv)
     if args.backend == "auto":
-        try:
-            import sparse_dot_topn
-
-            args.backend = "sdt" if getattr(sparse_dot_topn, "_has_openmp_support", True) or args.workers <= 1 else "scipy"
-        except ImportError:
-            args.backend = "scipy"
-    if args.backend == "sdt":
-        import sparse_dot_topn  # noqa: F401  (fail early)
+        omp = _sdt is not None and getattr(_sdt, "_has_openmp_support", True)
+        args.backend = "sdt" if _sdt is not None and (omp or args.workers <= 1) else "scipy"
+    if args.backend == "sdt" and _sdt is None:
+        raise SystemExit("--backend sdt requested but sparse_dot_topn is not importable (pip install sparse-dot-topn)")
     args.workers = max(1, args.workers)
     log(f"config: {vars(args)}")
 
-    # fork the vectoriser pool while the process is still small
+    # fork the vectoriser pool while the process is still small (fork happens on first submit)
     vpool = _fork_pool(args.workers) if args.workers > 1 else None
+    if vpool is not None:
+        vpool.submit(int).result()
     out_dir = os.path.dirname(os.path.abspath(args.out))
     os.makedirs(out_dir, exist_ok=True)
     metrics_path = os.path.splitext(args.out)[0] + ".metrics.json"
@@ -788,7 +788,7 @@ def main(argv=None) -> dict:
             gt_pairs = (
                 gt.join(query_ids, on="s1_id", how="inner")
                 .with_columns(pl.col("matched").str.split(","))
-                .explode("matched")
+                .explode("matched")  # empty lists -> null row, removed by the filter below
                 .with_columns(pl.col("matched").str.strip_chars())
                 .filter(pl.col("matched").str.len_chars() > 0)
                 .select("s1_id", pl.col("matched").alias("cand_id"), "country", pl.col("matched").str.slice(0, 2).alias("src"))
@@ -846,7 +846,7 @@ def main(argv=None) -> dict:
         if writer is not None:
             writer.close()
         if vpool is not None:
-            vpool.terminate()
+            vpool.shutdown(wait=False, cancel_futures=True)
 
     per_s1 = np.concatenate(per_s1_all) if per_s1_all else np.zeros(0, dtype=np.int64)
     metrics.update(

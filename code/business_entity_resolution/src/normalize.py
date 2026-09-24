@@ -30,7 +30,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import asdict, dataclass, field
+from collections import Counter
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 __all__ = [
@@ -43,15 +44,15 @@ __all__ = [
 # 1. Encoding repair
 # ----------------------------------------------------------------------------------------------
 # 'Â\x80\x93' / 'â\x80\x99': UTF-8 bytes of U+2013 / U+2019 decoded as latin-1 (first byte mangled).
-_MOJIBAKE_RE = re.compile("[Ââ]\u0080([\u0080-¿])")
+_MOJIBAKE_RE = re.compile("[\u00c2\u00e2]\u0080([\u0080-\u00bf])")
 _MOJIBAKE_THIRD = {
     0x90: "-", 0x91: "-", 0x92: "-", 0x93: "-", 0x94: "-", 0x95: "-",
     0x98: "'", 0x99: "'", 0x9a: "'", 0x9b: "'",
     0x9c: '"', 0x9d: '"', 0x9e: '"',
 }
 # Same thing decoded as cp1252 instead of latin-1 ('â€™'): cheap to cover as well.
-_CP1252_MOJIBAKE = {"â€™": "'", "â€˜": "'", "â€“": "-",
-                    "â€”": "-", "â€œ": '"'}
+_CP1252_MOJIBAKE = {"\u00e2\u20ac\u2122": "'", "\u00e2\u20ac\u02dc": "'", "\u00e2\u20ac\u201c": "-",
+                    "\u00e2\u20ac\u201d": "-", "\u00e2\u20ac\u0153": '"'}
 
 _CHAR_FIX = {
     # C1 controls read as cp1252 punctuation; everything else in U+0080-009F is dropped
@@ -78,7 +79,7 @@ def fix_encoding(s: str) -> str:
         return s
     if "\u0080" in s:
         s = _MOJIBAKE_RE.sub(lambda m: _MOJIBAKE_THIRD.get(ord(m.group(1)), " "), s)
-    if "€" in s:
+    if "\u20ac" in s:
         for bad, good in _CP1252_MOJIBAKE.items():
             s = s.replace(bad, good)
     return s.translate(_CHAR_FIX)
@@ -87,10 +88,10 @@ def fix_encoding(s: str) -> str:
 # ----------------------------------------------------------------------------------------------
 # 2. Accent folding (Latin only)
 # ----------------------------------------------------------------------------------------------
-_LATIN_COMBINING_RE = re.compile("[̀-ͯ᪰-᫿᷀-᷿⃐-⃿︠-︯]")
+_LATIN_COMBINING_RE = re.compile("[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]")
 _SPECIAL_LETTERS = str.maketrans({"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "đ": "d", "ł": "l",
                                   "ı": "i", "þ": "th", "ð": "d", "ŀ": "l"})
-_INDIC_RE = re.compile("[ऀ-෿]")
+_INDIC_RE = re.compile("[\u0900-\u0dff]")
 
 
 def fold_accents(s: str) -> str:
@@ -112,7 +113,7 @@ def _prep(s: str) -> str:
 # ----------------------------------------------------------------------------------------------
 def _build_punct_table() -> dict:
     table = {}
-    for cp in range(0x20, 0x10000):
+    for cp in range(0, 0x10000):
         if 0xD800 <= cp <= 0xDFFF:
             continue
         ch = chr(cp)
@@ -121,14 +122,13 @@ def _build_punct_table() -> dict:
         cat = unicodedata.category(ch)
         if cat[0] in "PS" or cat == "Cc":
             table[cp] = " "
-    for cp in (9, 10, 13):
-        table[cp] = " "
     return table
 
 
 _PUNCT_TABLE = _build_punct_table()
 _ACRONYM_RE = re.compile(r"(?<![a-z0-9])((?:[a-z]\.){1,}[a-z])\.?(?![a-z0-9])")  # s.a.r.l. -> sarl
 _APOS_RE = re.compile(r"['\"]")
+_ELISION_SPACE_RE = re.compile(r"(?<![a-z])([cdjlmnst]|qu)'\s+(?=[a-z])")  # "l' egalite" -> "l'egalite"
 _WWW_RE = re.compile(r"\b(?:https?://)?www\.")
 _DOMAIN_SUFFIX_RE = re.compile(r"(?<=[a-z0-9])\.(?:c[o0]m|co\.in|in|fr|net|org)\b")
 _NULL_TOKEN_RE = re.compile(r"<\s*null\s*>|\bnull\b")
@@ -159,9 +159,21 @@ def _split_separators(text: str) -> list:
     return out
 
 
+def _dedupe_adjacent(toks: list) -> list:
+    """Drop immediately repeated alphabetic tokens ('Family Family Health', 'Unit UNIT 4')."""
+    out = []
+    for t in toks:
+        if out and t == out[-1] and not t[:1].isdigit():
+            continue
+        out.append(t)
+    return out
+
+
 def _to_tokens(s: str) -> list:
     """Shared punctuation pipeline on an already lower-cased / folded string."""
     s = _ACRONYM_RE.sub(lambda m: m.group(1).replace(".", ""), s)
+    if "'" in s:
+        s = _ELISION_SPACE_RE.sub(r"\1'", s)
     s = _APOS_RE.sub("", s)
     s = s.translate(_PUNCT_TABLE)
     return _split_separators(s)
@@ -222,15 +234,15 @@ def country_key(country) -> str:
 # ----------------------------------------------------------------------------------------------
 STRONG, EDGE, SUFFIX, PAIR = "strong", "edge", "suffix", "pair"
 # token -> (canonical, kind). STRONG: removed anywhere. EDGE: removed at either edge / next to a
-# legal token / right before a trailing generic word. SUFFIX: right edge only. PAIR: only when
-# followed by ltd/limited ('public limited').
+# legal token / right before a trailing generic word. SUFFIX ('private', 'public'): right edge,
+# next to a legal token, or anywhere once ltd/limited is present. PAIR: only before ltd/limited.
 _LEGAL_COMMON = {
     "inc": ("inc", STRONG), "incorporated": ("inc", STRONG), "corp": ("corp", STRONG),
     "corporation": ("corp", STRONG), "co": ("co", EDGE), "company": ("co", EDGE),
     "llc": ("llc", STRONG), "ltd": ("ltd", STRONG), "limited": ("ltd", STRONG),
-    "llp": ("llp", STRONG), "pllc": ("pllc", STRONG), "pc": ("pc", EDGE), "plc": ("plc", STRONG),
-    "lp": ("lp", EDGE),
-    "pvt": ("pvt", STRONG), "private": ("pvt", SUFFIX), "opc": ("opc", EDGE), "public": ("public", PAIR),
+    "llp": ("llp", STRONG), "pllc": ("pllc", STRONG), "pc": ("pc", STRONG), "plc": ("plc", STRONG),
+    "lp": ("lp", STRONG),
+    "pvt": ("pvt", STRONG), "private": ("pvt", SUFFIX), "opc": ("opc", EDGE), "public": ("public", SUFFIX),
 }
 _LEGAL_FRANCE = {
     "sarl": ("sarl", STRONG), "sas": ("sas", STRONG), "sasu": ("sasu", STRONG), "eurl": ("eurl", STRONG),
@@ -274,12 +286,16 @@ _EDGE_FILLERS = frozenset(["and"])
 _ALIAS_RE = re.compile(
     r"\s+(?:f\s*/\s*k\s*/\s*a|fka|formerly\s+known\s+as|formerly|d\s*/\s*b\s*/\s*a|d\.b\.a\.?|dba"
     r"|doing\s+business\s+as|a\s*/\s*k\s*/\s*a|a\.k\.a\.?|aka|also\s+known\s+as|trading\s+as|t\s*/\s*a"
-    r"|n[é]e)\s*:?\s+")  # 'née' only when accented: plain 'nee' is a common surname
+    r"|n[\u00e9]e)\s*:?\s+")  # 'née' only when accented: plain 'nee' is a common surname
 _DOMAIN_RE = re.compile(r"^(?:https?://)?(?:www\.)?([a-z0-9][a-z0-9.\-]*?)\.(?:c[o0]m|co\.in|in|fr|net|org|biz|info)$")
 _HANDLE_RE = re.compile(r"^[@#]([a-z0-9_.]{3,})$")
 _ORDINAL_RE = re.compile(r"^\d+(?:st|nd|rd|th)$")
 _LEET = str.maketrans({"0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "6": "g", "7": "t", "8": "b"})
 _LEET_DIGITS = frozenset("01345678")
+_LEET_SHORT = {"c0": "co", "0f": "of", "t0": "to"}
+_PLUS_AND_RE = re.compile(r"\s\+\s")   # 'Marshall + Perry' == 'Marshall & Perry'; 'V+ Select' untouched
+_CODE_TOKEN_RE = re.compile(r"^\d+[a-z]$|^[a-z]\d+$")   # '68a', 'a206': house/unit codes, not leet
+_NON_ALNUM_RE = re.compile(r"[^a-z0-9]")
 
 
 def _deleet(tok: str) -> str:
@@ -289,15 +305,30 @@ def _deleet(tok: str) -> str:
         return "i" + tok[1:]
     if tok.isalpha() or tok.isdigit() or not tok.isascii():
         return tok
-    if tok == "c0":
-        return "co"
+    if tok in _LEET_SHORT:
+        return _LEET_SHORT[tok]
     digits = [c for c in tok if c.isdigit()]
     letters = sum(c.isalpha() for c in tok)
     if (letters < 2 or len(digits) > 2 or not all(d in _LEET_DIGITS for d in digits)
-            or not tok.isalnum() or _ORDINAL_RE.match(tok)
-            or re.match(r"^\d+[a-z]$|^[a-z]\d+$", tok)):
+            or not tok.isalnum() or _ORDINAL_RE.match(tok) or _CODE_TOKEN_RE.match(tok)):
         return tok
     return tok.translate(_LEET)
+
+
+def _overlap(a: str, b: str) -> float:
+    return sum((Counter(a) & Counter(b)).values()) / max(len(a), len(b))
+
+
+def _fuzzy_legal_word(tok: str):
+    """Scrambled 'private' / 'limited' ('Pivaet', 'Pricivate', 'Lmiietd'). Requires the first
+    letter plus the word's distinctive letters so 'printers', 'pirates', 'limits' do not match."""
+    if len(tok) < 5 or len(tok) > 10 or not tok.isalpha():
+        return None
+    if tok[0] == "p" and "v" in tok and _overlap(tok, "private") >= 0.7:
+        return "private"
+    if tok[0] == "l" and "m" in tok and "d" in tok and _overlap(tok, "limited") >= 0.7:
+        return "limited"
+    return None
 
 
 def _extract_legal(tokens: list, table: dict):
@@ -306,7 +337,20 @@ def _extract_legal(tokens: list, table: dict):
     if n == 0:
         return [], []
     info = [table.get(t) for t in tokens]
+    # scrambled legal words: 'private' right before ltd/limited, 'limited' at the end or after pvt
+    for i, t in enumerate(tokens):
+        if info[i] is None and n > 1 and t[:1] in ("p", "l"):
+            w = _fuzzy_legal_word(t)
+            if w == "private" and i + 1 < n and info[i + 1] and info[i + 1][0] == "ltd":
+                info[i] = table.get("private")
+            elif w == "limited" and (i == n - 1 or (i > 0 and info[i - 1] and info[i - 1][0] == "pvt")):
+                info[i] = table.get("limited")
     legal = [bool(x and x[1] == STRONG) for x in info]
+    # 'private' anywhere once a ltd/limited is present ('Private Asian Transcripts Ltd')
+    if any(x and x[0] == "ltd" and legal[i] for i, x in enumerate(info)):
+        for i, x in enumerate(info):
+            if x and x[1] == SUFFIX:
+                legal[i] = True
     # PAIR ('public') only directly before ltd/limited
     for i, x in enumerate(info):
         if x and x[1] == PAIR and i + 1 < n and info[i + 1] and info[i + 1][0] == "ltd":
@@ -356,24 +400,23 @@ def _name_segment(seg: str, table: dict):
     Returns (core_tokens, legal_forms, is_domain_form, full_tokens)."""
     s = fold_accents(seg)
     s = _ID_RE.sub(" ", s)
-    s = _PIPE_DOMAIN_TAIL_RE.sub("", s)
-    s = _JUNK_EDGE_RE.sub("", s).strip()
-    s = _PREFIX_RE.sub("", s).strip()
-    s = _JUNK_EDGE_RE.sub("", s).strip()
+    s = _PIPE_DOMAIN_TAIL_RE.sub("", s).strip()
     # domain / handle form: 'shylabrothersprivate.com', 'viprivate.c0m', '#BUSHSANTORO', '@rapidquality'
-    if s and " " not in s:
-        m = _DOMAIN_RE.match(s) or _HANDLE_RE.match(s)
-        if m:
-            label = _deleet(re.sub(r"[^a-z0-9]", "", m.group(1)))
-            if label:
-                return [label], [], True, [label]
-        if s[0] in "@#":
-            s = s[1:]
+    m = _HANDLE_RE.match(s)
+    if not m:
+        s = _JUNK_EDGE_RE.sub("", s).strip()
+        s = _PREFIX_RE.sub("", s).strip()
+        s = _JUNK_EDGE_RE.sub("", s).strip()
+        m = _DOMAIN_RE.match(s) if (s and " " not in s) else None
+    if m:
+        label = _deleet(_NON_ALNUM_RE.sub("", m.group(1)))
+        if label:
+            return [label], [], True, [label]
     s = _WWW_RE.sub("", s)
     s = _DOMAIN_SUFFIX_RE.sub("", s)
     s = _NULL_TOKEN_RE.sub(" ", s)
-    s = s.replace("&", " and ").replace("+", " ").replace("#", " ")
-    toks = [_deleet(t) for t in _to_tokens(s)]
+    s = _PLUS_AND_RE.sub(" and ", s).replace("&", " and ").replace("+", " ").replace("#", " ")
+    toks = _dedupe_adjacent([_deleet(t) for t in _to_tokens(s)])
     while len(toks) > 1 and toks[0] in _HONORIFICS:
         toks.pop(0)
     if len(toks) > 2 and toks[0] == "m" and toks[1] == "s":  # 'M S' left from an unusual 'M/s'
@@ -448,7 +491,7 @@ _US_STATE_LOOKUP = {**_US_STATES, **{v: v for v in _US_STATES.values()},
 
 _IN_STATE_CODES = {
     "tg": "telangana", "ts": "telangana", "ka": "karnataka", "mh": "maharashtra", "up": "uttar pradesh",
-    "od": "odisha", "or": "odisha", "wb": "west bengal", "dl": "delhi", "hr": "haryana", "gj": "gujarat",
+    "od": "odisha", "wb": "west bengal", "dl": "delhi", "hr": "haryana", "gj": "gujarat",
     "tn": "tamil nadu", "ap": "andhra pradesh", "mp": "madhya pradesh", "rj": "rajasthan", "pb": "punjab",
     "kl": "kerala", "br": "bihar", "jh": "jharkhand", "cg": "chhattisgarh", "ct": "chhattisgarh",
     "uk": "uttarakhand", "ut": "uttarakhand", "hp": "himachal pradesh", "as": "assam", "ga": "goa",
@@ -555,22 +598,41 @@ _STREET_TYPES = frozenset(
 _NULL_PARTS = frozenset(["null", "n a", "na", "none", "nil", "nan", "not available", "unknown"])
 
 _COUNTRY_CFG = {
+    # state_code_first: when several parts look like a state, a 2-letter code beats a full name
+    # (US cities named Washington / Delaware / Indiana ...). India prefers full names because a
+    # stray fragment ('Flo, Or') can look like a code.
     "us": {"abbr": _ABBR_COMMON, "states": _US_STATE_LOOKUP, "districts": frozenset(),
-           "st_rule": True, "saint_street": True, "drop_after_number": frozenset()},
+           "st_rule": True, "saint_street": True, "drop_after_number": frozenset(),
+           "state_code_first": True, "city_suffix_noise": True},
     "india": {"abbr": {**_ABBR_COMMON, **_ABBR_INDIA_EXTRA}, "states": _IN_STATE_LOOKUP,
               "districts": frozenset(), "st_rule": True, "saint_street": True,
-              "drop_after_number": frozenset()},
+              "drop_after_number": frozenset(), "state_code_first": False, "city_suffix_noise": False},
     "france": {"abbr": _ABBR_FRANCE, "states": _FR_STATE_LOOKUP, "districts": _FR_DEPARTEMENTS,
                "st_rule": False, "saint_street": False,
-               "drop_after_number": frozenset(["bis", "ter", "quater", "b"])},
+               "drop_after_number": frozenset(["bis", "ter", "quater", "b"]),
+               "state_code_first": False, "city_suffix_noise": False},
 }
 _CFG_DEFAULT = {"abbr": _ABBR_COMMON, "states": {}, "districts": frozenset(), "st_rule": True,
-                "saint_street": False, "drop_after_number": frozenset()}
+                "saint_street": False, "drop_after_number": frozenset(), "state_code_first": False,
+                "city_suffix_noise": False}
+_CITY_TYPOS = frozenset(["cty", "ciy", "citty", "ctiy", "cit", "ctiy"])
+_CDP_RE = re.compile(r"^[a-z]?c?cdp$")
+
+
+def _strip_city_noise(toks: tuple) -> tuple:
+    """US vendor noise on the city part: '... CDP', '... CCDP', 'PHOENIXCDP', '... CTIY', and an
+    appended 'City' ('Granite City' vs 'Granite'); trailing city/cdp are dropped on both sides."""
+    toks = list(toks)
+    if toks and len(toks[-1]) > 5 and toks[-1].endswith("cdp"):
+        toks[-1] = toks[-1][:-3]
+    while len(toks) > 1 and (_CDP_RE.match(toks[-1]) or toks[-1] in _CITY_TYPOS or toks[-1] == "city"):
+        toks.pop()
+    return tuple(toks)
 
 # ----------------------------------------------------------------------------------------------
 # 9. Address part processing
 # ----------------------------------------------------------------------------------------------
-_PO_BOX_RE = re.compile(r"\b(?:p\s*\.?\s*o\s*\.?\s*box|post\s+box|postbox)\b\s*[#:.-]?\s*\d*")
+_PO_BOX_RE = re.compile(r"\b(?:p\s*\.?\s*o\s*\.?\s*box|post\s+box|postbox|pmb)\b\s*[#:.-]?\s*\d*")
 _HASH_NUM_RE = re.compile(r"#+(?=\s*\d)")
 _FUSED_NO_RE = re.compile(r"^(no|nos|hno|hn|dno)[-/.:]?(?=\d)")
 _NUMISH_RE = re.compile(r"^[a-z]{0,2}[-/]?\d")
@@ -595,7 +657,7 @@ def _base_part_tokens(part: str, drop_after_number: frozenset) -> list:
     s = _HASH_NUM_RE.sub("", s)
     s = _NULL_TOKEN_RE.sub(" ", s)
     s = s.replace("&", " and ").replace("#", " ")
-    raw = _to_tokens(s)
+    raw = _dedupe_adjacent(_to_tokens(s))
     toks = []
     for t in raw:
         m = _FUSED_NO_RE.match(t)
@@ -668,20 +730,28 @@ def _process_part(part: str, ck: str):
     cfg = _COUNTRY_CFG.get(ck, _CFG_DEFAULT)
     base = _base_part_tokens(part, cfg["drop_after_number"])
     if not base:
-        return ((), "", "", True, False, False, False, False)
+        return ((), "", "", True, False, False, False, False, 0)
     joined = " ".join(base)
     if joined in _NULL_PARTS:
-        return ((), "", "", True, False, False, False, False)
+        return ((), "", "", True, False, False, False, False, 0)
     state = cfg["states"].get(joined, "")
     district = joined if (not state and joined in cfg["districts"]) else ""
     toks = tuple(_expand_tokens(base, cfg))
     if state:
         toks = tuple(state.split())
+        is_code = len(joined) <= 2 or joined == "district of columbia"
+        state_prio = 2 if is_code == cfg["state_code_first"] else 1
+    else:
+        state_prio = 0
     first = base[0]
     starts_num = _numish(first) or (len(first) == 1 and first.isalpha() and len(base) > 1 and _numish(base[1]))
     all_num = all(_HAS_DIGIT_RE.search(t) for t in base)
+    if cfg["city_suffix_noise"] and not state and not starts_num:
+        toks = _strip_city_noise(toks)
     return (toks, state, district, False, starts_num, all_num,
-            first in _UNIT_WORDS, bool(toks) and toks[-1] in _STREET_TYPES)
+            first in _UNIT_WORDS,
+            len(toks) > 1 and (toks[-1] in _STREET_TYPES or toks[0] in _STREET_TYPES),  # 'Main St' / 'Rue X'
+            state_prio)
 
 
 def _first_number(tokens) -> str:
@@ -691,6 +761,22 @@ def _first_number(tokens) -> str:
             m = _DIGITS_RE.search(tok)
             return _strip_zeros(m.group()) if m else ""
     return ""
+
+
+_DISTRICT_LIKE_RE = re.compile(
+    r"(?:^| )(?:city|urban|rural|district|dist|distt)$"
+    r"|^(?:north|south|east|west|central)(?: (?:north|south|east|west))? \S")
+
+
+def _pick_city(localities: list) -> str:
+    """Last locality part, skipping parts with digits and district-like parts ('Mumbai City',
+    'Bangalore Urban', 'South West Delhi') when an alternative exists. On 60k GT pairs this matches
+    the S1 city in 67% of India pairs (plain 'last part': 60%) and 83% of US pairs (unchanged)."""
+    if not localities:
+        return ""
+    cands = [p for p in localities if not _HAS_DIGIT_RE.search(p)] or localities
+    cands = [p for p in cands if not _DISTRICT_LIKE_RE.search(p)] or cands
+    return cands[-1]
 
 
 @dataclass
@@ -725,8 +811,8 @@ def normalize_address(s: str, country: str = "") -> AddrNorm:
     if not procs:
         return AddrNorm()
 
-    # state: last recognised state part; district: last recognised district part
-    state_idx = max((i for i, p in enumerate(procs) if p[1]), default=-1)
+    # state: highest-priority recognised state part, last one on ties; district: last one
+    state_idx = max((i for i, p in enumerate(procs) if p[1]), key=lambda i: (procs[i][8], i), default=-1)
     district_idx = max((i for i, p in enumerate(procs) if p[2]), default=-1)
     classes = []
     street_found = False
@@ -745,7 +831,7 @@ def normalize_address(s: str, country: str = "") -> AddrNorm:
         else:
             c = P_OTHER
         classes.append(c)
-    if not street_found:  # no number: first non-state part ending in a street type ('Kenforest Drive')
+    if not street_found:  # no number: first part starting/ending with a street type ('Kenforest Drive', 'Rue Darras')
         for i, p in enumerate(procs):
             if classes[i] == P_OTHER and p[7]:
                 classes[i] = P_STREET
@@ -777,7 +863,7 @@ def normalize_address(s: str, country: str = "") -> AddrNorm:
         street = " ".join(t for t in st_toks if not _HAS_DIGIT_RE.search(t) and not (len(t) == 1 and t.isalpha()))
 
     localities = [" ".join(procs[i][0]) for i in range(len(procs)) if classes[i] == P_OTHER]
-    city = localities[-1] if localities else ""
+    city = _pick_city(localities)
     return AddrNorm(
         tokens=tokens,
         numbers=numbers,
@@ -838,8 +924,8 @@ def normalize_record(name: str, address: str, country: str) -> dict:
     nn = normalize_name(name, country)
     an = normalize_address(address, country)
     rec = {"country": country_key(country)}
-    rec.update({f"name_{k}": v for k, v in asdict(nn).items()})
-    rec.update({f"addr_{k}": v for k, v in asdict(an).items()})
+    rec.update({f"name_{k}": v for k, v in vars(nn).items()})
+    rec.update({f"addr_{k}": v for k, v in vars(an).items()})
     rec["blocking_keys"] = blocking_keys(nn, an, country)
     return rec
 

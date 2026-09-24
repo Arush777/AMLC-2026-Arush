@@ -135,6 +135,8 @@ def make_dataset(d: Path, seed: int = 7, n_per_country: int = 90):
 
 def _run(args, cwd=ROOT):
     env = dict(os.environ, PYTHONPATH=str(ROOT))
+    if sys.platform == "darwin":  # fork-based worker pools need this on macOS only
+        env.setdefault("OBJC_DISABLE_INITIALIZE_FORK_SAFETY", "YES")
     r = subprocess.run([sys.executable, *args], cwd=cwd, env=env, capture_output=True, text=True)
     if r.returncode != 0:
         print(r.stdout[-5000:], r.stderr[-5000:])
