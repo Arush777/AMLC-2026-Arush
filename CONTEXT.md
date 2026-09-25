@@ -114,6 +114,14 @@ Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·fina
 - **Submitted tonight (user): `matching_results_ce_USIN_refFR.tsv`**, MD5 1d08d3b1fb0cb768172dff8a30d3936b (Desktop SUBMIT_CE_USIN_refinedFR_matching_results.tsv).
 - **LB result: 0.9812** (team best stays Anupam's 0.98186; gap −0.0007). Pre-submit estimate was 0.980–0.984. The "our France beats Anupam's" claim from pattern rates is NOT confirmed by LB. Next: paired probe (our US/IN + Anupam FR) to split the gap by country; macro-F0.5 is a per-S1 mean, so country contributions add exactly.
 
+### 3a-10. Fable reviewer findings (25 Sep 20:20–21:05 IST; outputs /data/amlc/fable*/, loco_shift/, indic_check*)
+- France root cause (measured): mis-ranking not calibration (LOCO oracle calibration India .912→.928, US .9607→.9616); French vendors carry région 32% / département 32% / none 36% instead of a state → `a_state3` −0.06 on top French pairs vs .997 US; France crowded (43.5 S1/street vs 17.5; 4.2 same-address unrelated-name pairs per S1 vs 0.57); parsing fine (numbers 93%). Our France over-predicts (empty 4.65% vs 5.5% Anupam, 5.6% train).
+- LOCO logit-shift sweep (`/data/amlc/loco_shift/sweep.log`): India-held-out 0 → .9120, −0.5 → .9190, −1.0 → .9235, −1.5 → .9273, +0.5 → .9038; US-held-out .9607 / .9620 / .9614 / .9587 / .9578 → conservative shift helps on an unseen country.
+- US/IN (measured on OOF): 79% of FN pairs are empty-address vendors whose name is shared by several S1 (calibrated ≈1/k, irreducible); decoder/calibration/caps/one-parent variants ≤ +0.00015. Test US/IN distributions match OOF → LB gap is France. Implied France (inferred): ours ≈.938, Anupam ≈.941.
+- Blocking (measured, train): full top-15 ∪ name top-5 = 17.9 cands/S1, recall 98.96% (proxy F0.5 −0.0010); + exact key city|number|street → 18.8/S1, 99.17% (−0.0006). Anupam-style cosine margin 0.15 → 92.3% recall with our model: do not port.
+- Code audit: decoder, metric, folds, calibration, output path verified correct. US frequency features are absolute counts (test US tables half size → −0.0005; fix: per-million rates). Audit claim "fine-tuned retrieval misses Indic test-only vocabulary, +0.003–0.007" is WRONG: those words occur in train and the 19,286 train vendors containing them have a true parent 0.0% of the time (decoys); Anupam's file assigns none of the 36,379 test ones either.
+- Probe file built (not planned for submission; user rule: no diagnostic/heuristic submissions): Desktop PROBE_26SEP_anupamUSIN_ourFR.tsv, MD5 62461a2d….
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
