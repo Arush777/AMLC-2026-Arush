@@ -223,7 +223,48 @@ def _sample_negatives(rows: np.ndarray, y: np.ndarray, s1_rank: np.ndarray, neg_
     return rows[keep], w[keep]
 
 
+class _XGBWrap:
+    """XGBoost booster with the small LightGBM-Booster surface this module uses (predict, best_iteration,
+    save_model, feature_importance), so --learner xgb is a drop-in ablation of the fusion learner."""
+
+    def __init__(self, booster, feat_cols):
+        self.b, self.cols = booster, feat_cols
+        self.best_iteration = int(getattr(booster, "best_iteration", booster.num_boosted_rounds() - 1)) + 1
+
+    def predict(self, X, num_threads: int = 0):
+        import xgboost as xgb
+        if num_threads:
+            self.b.set_param({"nthread": num_threads})
+        return self.b.predict(xgb.DMatrix(X, enable_categorical=True), iteration_range=(0, self.best_iteration))
+
+    def save_model(self, path, num_iteration=None):
+        self.b.save_model(path)
+
+    def feature_importance(self, kind="gain"):
+        sc = self.b.get_score(importance_type="total_gain" if kind == "gain" else "weight")
+        return np.array([sc.get(c, 0.0) for c in self.cols], dtype=float)
+
+
+def _fit_xgb(X: pd.DataFrame, y: np.ndarray, tr_rows, w_tr, va_rows, a, cat_cols):
+    import xgboost as xgb
+    t = time.time()
+    dtr = xgb.QuantileDMatrix(X.iloc[tr_rows], label=y[tr_rows], weight=w_tr, enable_categorical=True, max_bin=255)
+    dva = xgb.DMatrix(X.iloc[va_rows], label=y[va_rows], enable_categorical=True)
+    params = dict(objective="binary:logistic", eval_metric="logloss", tree_method="hist", grow_policy="lossguide",
+                  max_leaves=a.leaves, max_depth=0, eta=a.lr, min_child_weight=1.0, subsample=0.8,
+                  colsample_bytree=a.feature_fraction, reg_lambda=1.0, max_bin=255, nthread=a.workers, seed=a.seed,
+                  max_cat_to_onehot=8)
+    b = xgb.train(params, dtr, num_boost_round=a.rounds, evals=[(dva, "val")], early_stopping_rounds=a.early_stop,
+                  verbose_eval=a.log_period if a.log_period > 0 else False)
+    w = _XGBWrap(b, list(X.columns))
+    log(f"   [xgb] trained on {len(tr_rows):,} rows: best_iter={w.best_iteration}, val logloss={b.best_score:.5f} "
+        f"({time.time() - t:.0f}s)")
+    return w
+
+
 def _fit(X: pd.DataFrame, y: np.ndarray, tr_rows, w_tr, va_rows, a, cat_cols):
+    if getattr(a, "learner", "lgb") == "xgb":
+        return _fit_xgb(X, y, tr_rows, w_tr, va_rows, a, cat_cols)
     import lightgbm as lgb
 
     Xtr = X.iloc[tr_rows]
@@ -557,7 +598,7 @@ def run(a) -> dict:
             ev = np.flatnonzero(is_eval)
             raw_eval[ev] += predict_raw([b], X.iloc[ev], feat_cols, num_threads=a.workers) / a.folds
         best_iters.append(b.best_iteration)
-        fn = f"model_fold{k}.txt"
+        fn = f"model_fold{k}.xgb.json" if getattr(a, "learner", "lgb") == "xgb" else f"model_fold{k}.txt"
         b.save_model(os.path.join(a.out_dir, fn), num_iteration=b.best_iteration)
         boosters.append(b)
         model_files.append(fn)
@@ -637,6 +678,7 @@ def run(a) -> dict:
     with open(os.path.join(a.out_dir, "calibrator.pkl"), "wb") as fh:
         pickle.dump(iso, fh)
     meta = {"features": feat_cols, "categorical": cat_cols, "models": model_files, "calibrator": "calibrator.pkl",
+            "learner": getattr(a, "learner", "lgb"),
             "decode": {"min_prob": a.min_prob, "max_k": a.max_k, "threshold_oof": t_oof},
             "variant": metrics["headline"], "holdout_country": holdout, "train_config": vars(a)}
     with open(os.path.join(a.out_dir, "features.json"), "w") as fh:
@@ -685,6 +727,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--pair-audit", default=None,
                     help="parquet a,b,indic_name,domain_form,former_form,addr_empty,name_j for the noise breakdown")
     ap.add_argument("--eval-universe", choices=["auto", "all", "cands"], default="auto")
+    ap.add_argument("--learner", choices=["lgb", "xgb"], default="lgb", help="fusion learner (xgb = ablation)")
     ap.add_argument("--exclude-s1", default=None,
                     help="parquet with column s1_id: drop these S1 from the trained/evaluated universe (candidates keep them)")
     ap.add_argument("--neg-ratio", type=float, default=0.0,

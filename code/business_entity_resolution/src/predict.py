@@ -69,7 +69,14 @@ def run(a) -> dict:
         meta = json.load(fh)
     import lightgbm as lgb
 
-    boosters = [lgb.Booster(model_file=os.path.join(a.model_dir, m)) for m in meta["models"]]
+    if meta.get("learner", "lgb") == "xgb":
+        import xgboost as xgb
+        from src.train_matcher import _XGBWrap
+        boosters = []
+        for m in meta["models"]:
+            bx = xgb.Booster(); bx.load_model(os.path.join(a.model_dir, m)); boosters.append(_XGBWrap(bx, meta["features"]))
+    else:
+        boosters = [lgb.Booster(model_file=os.path.join(a.model_dir, m)) for m in meta["models"]]
     with open(os.path.join(a.model_dir, meta.get("calibrator", "calibrator.pkl")), "rb") as fh:
         iso = pickle.load(fh)
     dec = meta.get("decode", {})
