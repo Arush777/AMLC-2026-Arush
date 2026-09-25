@@ -86,6 +86,12 @@ Full-text cosine only. US/India = embed_eval set R@20; France = Anupam synthetic
 | final ft | .9990 | .9995 | .8537 | .8833 | .9427 |
 Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·final) keeps the US/India gain and beats stock on France. Full chain launched 16:13 IST on the 2nd HF account: 10 parallel encode jobs (`WISE_ALPHA=0.5`, `EMB_DIR=emb_w50`, `ONLY_VARIANT`), local orchestrator launches retrieval (`OUT_PREFIX=dense_w50`), box `scripts/pipeline_variant.sh` (P=dense_w50, MN=lgb_dense_w50, log /data/amlc/pipeline_w50.log).
 
+### 3a-6. 50/50 blend pipeline and per-country files (25 Sep 17:05–17:45 IST)
+- Blend LightGBM CV (same 300k/folds): **0.98551** (US .9849, India .9863; P .9954 R .9638; blocking recall .9949) vs fine-tuned 0.98772, stock 0.97468. Blend France on Anupam's bench: syn .9641/.9859, mix .9630/.9841 (raw/cal) — best France on the bench.
+- XGBoost fusion ablation abandoned: ~6 s/round on the 16-vCPU box (≈4 h/model); code path works (`--learner xgb`).
+- Real test: blend France adds 77,423 pairs vs submission 1; 52% also in Anupam's file. By house numbers: additions carrying all S1 numbers (45k, 72% in Anupam) or no number (7.6k, 78%) look true; numbers disagreeing (23k, **5%**) are number-shifted decoys.
+- **Best of ours: `matching_results_ftUSIN_refFR.tsv`** (MD5 8ec414d6…, validator PASS with --check-ids): fine-tuned (fixed) US/India + refined France (submission-1 France + blend additions with agreeing/absent numbers; `scripts/external_compare/fr_refined.py`). Agreement with Anupam: ALL .9795, FR .9374, IN .9855, US .9886 → implied LB ≈ 0.979 (method underestimates files as good as his). Desktop copy SUBMIT_BEST_OURS_ftUSIN_refinedFR.tsv. Not confidently above 0.982 → cross-encoder route next.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
