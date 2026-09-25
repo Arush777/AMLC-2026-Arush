@@ -2,6 +2,11 @@
 
 Written 2026-09-25 ~11:40 IST for a fresh session. Everything below is measured unless marked *estimate*. Times in IST (UTC+5:30). Challenge window ends **27 Sep 2026 23:59 IST**. Submissions: 5 per day. Model rule: MIT/Apache-2.0, ≤ 8B params.
 
+## 00. ORGANISER RULE (relayed 25 Sep ~18:52 IST) — candidate set size counts in the final ranking
+1. Blocking must scale (billions of records): no all-pairs comparison; candidate generation must cut to a small candidate set per S1.
+2. Organisers review candidate_pairs.tsv AND the code that produces it alongside matching_results.tsv; **a smaller candidate set per S1 entity ranks higher**, beyond the public/private leaderboard.
+Current dense route: ~37 candidates per S1 (64.3M test pairs). Anupam: top-20 within 0.15 cosine of the best (~15/S1). TODO before the final zip: recall-vs-size curve on held-out labels, shrink (e.g. cosine top-k + relative margin), retrain the matcher on the reduced set, candidate_pairs.tsv from the same run.
+
 ## 0. First principles (read this before anything else)
 
 Business problem: Source 1 (S1) is a clean deduplicated list of businesses; Sources 2 and 3 are noisy vendor records (name, address, country only). For each S1 entity return the set of S2/S3 records that are the same business (0..11 of them). Scoring: **macro F0.5 per S1 entity** (precision weighted 2×; a singleton predicted empty scores 1.0, anything else 0.0). Test adds **France**, unseen in training.
