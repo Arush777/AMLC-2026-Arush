@@ -107,7 +107,7 @@ _I_WRATIO, _I_ATSET = PAIR_FEATURES.index("n_wratio"), PAIR_FEATURES.index("a_ts
 POOL_FLAG_FEATURES = ["p_is_domain", "p_has_indic", "p_translit_unknown"]
 CONTEXT_FEATURES = ["s1_name_freq", "s1_addr_freq", "pool_name_freq",
                     "log_s1_name_freq", "log_s1_addr_freq", "log_pool_name_freq"]
-BLOCK_SIMS = ["sim_name", "sim_nameaddr", "sim_addr", "sim_word"]
+BLOCK_SIMS = ["sim_name", "sim_nameaddr", "sim_addr", "sim_word", "sim_e5_full", "sim_e5_name", "sim_bm25_word", "sim_bm25_word_norm"]
 BLOCK_FLAGS = ["f_name", "f_nameaddr", "f_addr", "f_word"]            # optional
 BLOCK_RANKS = ["rank_name", "rank_nameaddr", "rank_addr", "rank_word", "rank_rev"]  # optional
 COMPETITION_FEATURES = [

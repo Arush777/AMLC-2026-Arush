@@ -17,7 +17,7 @@ PY
 for f in $ROOT/hub/code/src/blocking.py $ROOT/hub/norm/t1.parquet $ROOT/hub/norm/t3.parquet; do [ -s "$f" ] || { log "FATAL missing $f"; exit 1; }; done
 cd $ROOT/hub/code
 log "TEST BLOCKING start"
-python -m src.blocking --norm-dir $ROOT/hub/norm --split test --out $ROOT/blocking/test_cands.parquet --backend sdt --workers $W --reverse-cap 20 2>&1 | tee $ROOT/blocking/test.log | grep -E "fwd:|rev:|unique|<< (france|india|us)/(union|write)|Error|Traceback"
+python -m src.blocking --norm-dir $ROOT/hub/norm --split test --out $ROOT/blocking/test_cands.parquet --backend sdt --workers $W --reverse-cap 20 2>&1 | tee $ROOT/blocking/test.log | grep --line-buffered -E "fwd:|rev:|unique|<< (france|india|us)/(union|write)|Error|Traceback"
 log "TEST BLOCKING done"; ls -la $ROOT/blocking
 up $ROOT/blocking/test.log blocking_test; for f in $ROOT/blocking/test_cands*.json; do [ -f "$f" ] && up "$f" blocking_test; done
 up $ROOT/blocking/test_cands.parquet blocking_test

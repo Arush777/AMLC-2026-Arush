@@ -11,6 +11,9 @@ Spec (matches the validated zero-shot evaluation):
                       emb/e5_{variant}/{table}_ids.parquet (entity_id, same order)
   * order: variant "full" for s1,s2,s3,t1,t2,t3, then variant "name"; each table is committed to the Hub
     (Arushhh/amlc-work, dataset) as soon as it is written, in a background thread so the GPU keeps working.
+Job splitting (env): TABLES=s1,s2,s3 restricts the job to those tables (default: all six, in the order above);
+JOB_TAG names this job's manifest emb/e5_manifest_{JOB_TAG}.json (default emb/e5_manifest.json);
+SKIP_EXISTING=1 (default) skips a variant/table whose .npy (exact expected byte size) and _ids.parquet are already on the Hub.
 In-job integrity checks per table: shape/dtype via np.load(mmap), non-finite count, min/max L2 norm over all rows,
 and an order check (256 random rows re-encoded on their own must have cosine > 0.99 with the stored rows).
 """
@@ -29,7 +32,11 @@ PROMPT = 'query: '
 BATCH = 512
 CHUNK = int(os.environ.get('CHUNK', 262144))
 DIM = 1024
-TABLES = ['s1', 's2', 's3', 't1', 't2', 't3']
+ALL_TABLES = ['s1', 's2', 's3', 't1', 't2', 't3']
+TABLES = [t for t in ALL_TABLES if t in os.environ.get('TABLES', ','.join(ALL_TABLES)).split(',')]
+JOB_TAG = os.environ.get('JOB_TAG', '')
+MANIFEST = f'emb/e5_manifest_{JOB_TAG}.json' if JOB_TAG else 'emb/e5_manifest.json'
+SKIP_EXISTING = os.environ.get('SKIP_EXISTING', '1') == '1'
 VARIANTS = [('full', 80), ('name', 32)]
 EXPECTED_ROWS = {'s1': 2206821, 's2': 5034616, 's3': 5285603, 't1': 1732544, 't2': 4887273, 't3': 5082316}
 WORK = os.environ.get('WORKDIR', '/workspace/e5')
@@ -72,6 +79,23 @@ def main():
     log('GPU:', gpu, f'{torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GiB', 'CPUs:', os.cpu_count())
     du = shutil.disk_usage(WORK)
     log(f'disk at {WORK}: free {du.free / 2**30:.0f} GiB of {du.total / 2**30:.0f} GiB')
+    log(f'TABLES={TABLES} JOB_TAG={JOB_TAG!r} manifest={MANIFEST} SKIP_EXISTING={SKIP_EXISTING}')
+    assert TABLES, 'no tables selected'
+    on_hub = {}
+    if SKIP_EXISTING:
+        try:
+            for f in api.list_repo_tree(REPO, path_in_repo='emb', recursive=True, repo_type='dataset'):
+                if getattr(f, 'size', None) is not None:
+                    on_hub[f.path] = f.size
+        except Exception as ex:  # noqa: BLE001  (no emb/ folder yet)
+            log('list_repo_tree emb/:', repr(ex))
+    skip = set()
+    for variant, _ in VARIANTS:
+        for table in TABLES:
+            npy_p, ids_p = f'emb/e5_{variant}/{table}.npy', f'emb/e5_{variant}/{table}_ids.parquet'
+            if on_hub.get(npy_p) == 128 + EXPECTED_ROWS[table] * DIM * 2 and ids_p in on_hub:
+                skip.add((variant, table))
+                log(f'SKIP {variant}/{table}: already on the Hub ({npy_p} {on_hub[npy_p]} bytes, {ids_p} present)')
 
     t = time.time()
     snapshot_download(REPO, repo_type='dataset', allow_patterns=['norm/*'], local_dir=f'{WORK}/hub', token=TOKEN)
@@ -96,7 +120,7 @@ def main():
     pool = ThreadPoolExecutor(max_workers=1)
     futures = []
     manifest = {'model': MODEL, 'prompt': PROMPT, 'normalize_embeddings': True, 'dtype': 'float16', 'batch_size': BATCH,
-                'chunk_rows': CHUNK, 'gpu': gpu, 'torch': torch.__version__,
+                'chunk_rows': CHUNK, 'job_tables': TABLES, 'skipped_already_on_hub': sorted(f'{v}/{t}' for v, t in skip), 'gpu': gpu, 'torch': torch.__version__,
                 'sentence_transformers': sentence_transformers.__version__, 'transformers': transformers.__version__,
                 'tables': {}}
     mlock = threading.Lock()
@@ -108,7 +132,7 @@ def main():
                 t = time.time()
                 ops = [CommitOperationAdd(path_in_repo=f'{dest}/{table}.npy', path_or_fileobj=npy),
                        CommitOperationAdd(path_in_repo=f'{dest}/{table}_ids.parquet', path_or_fileobj=ids),
-                       CommitOperationAdd(path_in_repo='emb/e5_manifest.json', path_or_fileobj=manifest_bytes)]
+                       CommitOperationAdd(path_in_repo=MANIFEST, path_or_fileobj=manifest_bytes)]
                 api.create_commit(repo_id=REPO, repo_type='dataset', operations=ops,
                                   commit_message=f'e5-large zero-shot {variant}/{table}')
                 sz = os.path.getsize(npy)
@@ -131,6 +155,8 @@ def main():
         var_n = 0
         var_t = 0.0
         for table in TABLES:
+            if (variant, table) in skip:
+                continue
             tb = pq.read_table(f'{WORK}/hub/norm/{table}.parquet', columns=['entity_id', 'raw_name', 'raw_address'])
             n = tb.num_rows
             if n != EXPECTED_ROWS[table]:
@@ -202,13 +228,13 @@ def main():
                     raise f.exception()
             futures.append(pool.submit(upload, variant, table, npy, ids, mb))
             del texts, ids_arr
-        log(f'===== variant {variant} encoded: {var_n} rows in {var_t:.0f}s = {var_n / var_t:.0f} rec/s')
+        log(f'===== variant {variant} encoded: {var_n} rows in {var_t:.0f}s = {var_n / max(var_t, 1e-9):.0f} rec/s')
 
     log('all encoding done; waiting for uploads')
     for f in futures:
         f.result()
     pool.shutdown()
-    log(f'ALL DONE: {grand_n} row-encodings in {grand_t:.0f}s encode time ({grand_n / grand_t:.0f} rec/s), '
+    log(f'ALL DONE: {grand_n} row-encodings in {grand_t:.0f}s encode time ({grand_n / max(grand_t, 1e-9):.0f} rec/s), '
         f'wall {time.time() - T0:.0f}s')
     log(f'GPU {torch.cuda.get_device_name(0)} max_memory_allocated '
         f'{torch.cuda.max_memory_allocated() / 2**30:.2f} GiB ({torch.cuda.max_memory_allocated()} bytes)')
