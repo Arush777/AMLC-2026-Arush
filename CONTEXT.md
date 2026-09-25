@@ -123,6 +123,9 @@ Pending/unknown: public leaderboard score (compare with 0.975); fine-tuned e5 re
 
 ## 5. Next steps (the plan; do not add detours)
 
+**User decision 25 Sep ~16:45 IST:** if neither the 50/50-blend LightGBM nor the XGBoost fusion is expected to beat Anupam's 0.982, next = train our own cross-encoder (hard pairs from training S1 only, never the held-out 300k / exclude-s1 set), add cross-encoder score + bi-encoder cosines as fusion features, and upweight the cross-encoder (e.g. final p = w·p_CE + (1−w)·p_fusion, w chosen on held-out). Anupam's trained cross-encoder was also requested (weights, input format, ce_seen_s1 / s1_split) for a combination.
+
+
 1. When `emb_ft/` (12 arrays) exists and the fine-tuned model beats zero-shot on the eval: run `scripts/dense_retrieval.py` with the new vectors (HF a100 job; the L4 is gone) for train and test; report recall.
 2. `add_pair_scores --bm25` on both; retrain fusion (5-fold) → compare with 0.9750; predict test with one fold model; validator; **submission 2**.
 3. Candidate union (dense ∪ TF-IDF forward-only) → retrain → the recall ceiling (97%) is the largest remaining loss.
