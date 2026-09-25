@@ -49,6 +49,7 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 | Zero-shot decision macro F0.5 (single cosine + calibrate + decode, 142k pool): e5 / TF-IDF / BM25 / e5+TF-IDF avg | US .965/.964/.950/.977; India .945/.896/.865/.943 |
 | **Fusion model, dense route** (300k held-out S1) | **macro F0.5 0.9750** (US .9767, India .9725), P .994, R .939, singletons 95.2%, AUC .99988 |
 | Fusion model, TF-IDF route (200k held-out S1; vendor-side competition features dropped) | **0.9743**, AUC .99977 |
+| Ablation, dense route, WITHOUT e5 cosines and BM25 (66 features; same 300k entities and folds as 0.9750; `/data/amlc/train_lgb_dense_ablation.log`, done 11:41 IST) | **0.97342** (US .9751, India .9708), AUC .99986 → e5+BM25 features are worth **+0.0016** |
 | Dry run 3k India entities, strings+BM25 only, 2 folds | 0.953 (sanity only) |
 
 **Submission 1 (uploaded 25 Sep ~11:15 IST):** dense-route model, one fold model, `output/dense_v1/matching_results.tsv` (MD5 bd4f374575156ca9d1644a0e060528f0), 1,732,544 rows, 5.53% empty, 3.28 matches/entity, France 841,909 / India 2,638,730 / US 2,194,756 selected pairs, validator PASS. Its `candidate_pairs.tsv` (829 MB, 62.6M ids) is beside it and must go in the final zip. Code zip: `amlc_code_dense_v1.zip`.
@@ -64,13 +65,13 @@ Within-country reference: 0.9750. **Implication for France:** an unseen country 
 ### 3c. e5 fine-tune status at hand-off
 Triplets prepared and uploaded (`ft/train_triplets.parquet`, `ft/train_s1_ids.parquet` = S1 ids used for fine-tuning; **exclude these ids from fusion-model evaluation folds when fine-tuned cosines are used**). HF job `6ab609496b030d633f690634` (a100-large) running since ~11:10 IST. The GPU agent that owns the chain reports into the OLD chat session; the new session should instead check `hf jobs inspect 6ab609496b030d633f690634`, the model repo `Arushhh/amlc-e5-ft`, and `emb_ft/` files on `Arushhh/amlc-work`.
 
-Pending/unknown: public leaderboard score (compare with 0.975); LOCO scores; ablation without e5/BM25 (queued); fine-tuned e5 results.
+Pending/unknown: public leaderboard score (compare with 0.975); fine-tuned e5 results. (LOCO and the ablation are done: sections 3, 3b.)
 
 ## 4. Jobs running at hand-off (check these first)
 
 | Job | Where | Log / output | Expected |
 |---|---|---|---|
-| BM25-score dense train cands → LOCO India → LOCO US → ablation (no e5/BM25) | AWS on-demand box, nohup chain | `/data/amlc/score_dense_train.log`, `/data/amlc/train_loco_dense_{India,US}.log`, `/data/amlc/train_lgb_dense_ablation.log`; models synced to `s3://amlc-2026-478982785786/models/` | LOCO ~12:15–13:00, ablation ~13:30 |
+| DONE by 11:41 IST: BM25-score dense train cands → LOCO India → LOCO US → ablation (no e5/BM25). Box now runs only `pipeline_ft_compare.sh` (polling the Hub) | AWS on-demand box, nohup chain | `/data/amlc/score_dense_train.log`, `/data/amlc/train_loco_dense_{India,US}.log`, `/data/amlc/train_lgb_dense_ablation.log`; models synced to `s3://amlc-2026-478982785786/models/` | LOCO ~12:15–13:00, ablation ~13:30 |
 | e5 contrastive fine-tune chain (agent) | prep on the on-demand box → HF a100-large fine-tune → eval → re-encode (2× a100) | HF repo `Arushhh/amlc-work` paths `ft/`, `emb_ft/`; model repo `Arushhh/amlc-e5-ft`; `hf jobs inspect <id>` | fine-tune done ~12:20, eval ~12:45, re-encode ~13:25 |
 | TF-IDF-route scored test pairs | on box `/data/amlc/blocking/test_cands_scored.parquet` (2.76 GB) + model `models/lgb_v2_1fold` | ready; prediction NOT run (user declined; ~30 min if wanted) | — |
 
