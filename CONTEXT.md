@@ -108,3 +108,29 @@ Pending/unknown: public leaderboard score (compare with 0.975); LOCO scores; abl
 
 ## 8. Key files
 `docs/problem_analysis.md`, `docs/dataset_findings.md`, `docs/cv_protocol.md`, `docs/embed_eval_results.txt`, `docs/embed_f05_results.csv`, `docs/eda_raw_output_1..6*.txt`, `code/business_entity_resolution/README.md` (reproduction commands), explainer page https://claude.ai/artifact/GjMuvQYQMWyRgU2oKTAvzM.
+
+## 9. TAKEOVER RUNBOOK for the e5 fine-tune chain (the agent driving it lives in the OLD chat; if that chat is closed, drive these steps by hand)
+
+State at 11:55 IST 25 Sep: fine-tune job `6ab609496b030d633f690634` (a100-large) RUNNING, ~45% done, training ETA 12:33 IST; halfway checkpoint already pushed to model repo `Arushhh/amlc-e5-ft`. Triplets: `Arushhh/amlc-work/ft/train_triplets.parquet` (1.5M), fine-tune S1 ids `ft/train_s1_ids.parquet`. Agent writes progress to `Arushhh/amlc-work/ft/STATUS.md` after each step — read it first. All scripts are in `code/hf_jobs/` locally and on the Hub under `code/hf_jobs/`.
+
+Always: `set -a && . /Users/ashoksharma/AMLC_2026/.env && set +a` first (HF_TOKEN). Check a job: `hf jobs inspect <id>`; read its log: `curl -s -N --max-time 20 -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/jobs/Arushhh/<id>/logs`.
+
+**Step A — wait for the fine-tune to finish** (`hf jobs inspect 6ab609496b030d633f690634` → COMPLETED; model repo gets branch `final` and `ft/train_log.json` appears). If it fails, relaunch `hf_jobs/train_e5_ft.py` (read its docstring for env vars) on a100-large, timeout 180m.
+
+**Step B — evaluate fine-tuned vs zero-shot** (decides whether to continue). Job on l4x1 or a100-large, timeout 90m:
+`hf jobs run --flavor a100-large --timeout 90m --secrets HF_TOKEN -e FT_MODEL=Arushhh/amlc-e5-ft -d pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime bash -lc 'pip install -q huggingface_hub 2>&1|tail -1; python -c "import os; from huggingface_hub import snapshot_download; snapshot_download(\"Arushhh/amlc-work\", repo_type=\"dataset\", local_dir=\"/workspace/boot\", allow_patterns=[\"code/hf_jobs/eval_ft_job.sh\"], token=os.environ[\"HF_TOKEN\"])"; bash /workspace/boot/code/hf_jobs/eval_ft_job.sh'`
+Needs `eval/` on the Hub (eval set + zero-shot cache + singletons); the agent prepared it (check `eval/` files exist; if not, they are in `s3://amlc-2026-478982785786/ckpt/embed_eval/` — copy from the box with `code/scripts/hub_upload.py`). Results land in `eval/results_ft/`. Continue only if the fine-tuned model is >= zero-shot on India recall@20 and macro F0.5 (zero-shot: R@20 US .988 / India .973; macro F0.5 US .965 / India .945).
+
+**Step C — re-encode 24M records with the fine-tuned model**, two jobs in parallel (a100-large, timeout 240m):
+`hf jobs run --flavor a100-large --timeout 240m --secrets HF_TOKEN -e MODEL=Arushhh/amlc-e5-ft -e EMB_DIR=emb_ft -e TABLES=s1,s2,s3 -e JOB_TAG=A -d pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime bash -lc 'pip install -q huggingface_hub 2>&1|tail -1; python -c "import os; from huggingface_hub import snapshot_download; snapshot_download(\"Arushhh/amlc-work\", repo_type=\"dataset\", local_dir=\"/workspace/boot\", allow_patterns=[\"code/hf_jobs/encode_e5_ft.py\"], token=os.environ[\"HF_TOKEN\"])"; pip install -q "sentence-transformers==4.1.0" "transformers==4.51.3" "huggingface_hub==0.36.1" pyarrow 2>&1|tail -1; python /workspace/boot/code/hf_jobs/encode_e5_ft.py'`
+and the same with `-e TABLES=t1,t2,t3 -e JOB_TAG=B`. Expect ~70 min each, ~$3 each. Verify 12 arrays under `emb_ft/e5_full/` and `emb_ft/e5_name/` on the Hub.
+
+**Step D — dense candidates from the fine-tuned vectors** (a100-large, timeout 240m; script already on the Hub):
+`hf jobs run --flavor a100-large --timeout 240m --secrets HF_TOKEN -d pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime bash -lc 'pip install -q huggingface_hub 2>&1|tail -1; python -c "import os; from huggingface_hub import snapshot_download; snapshot_download(\"Arushhh/amlc-work\", repo_type=\"dataset\", local_dir=\"/workspace/boot\", allow_patterns=[\"code/hf_jobs/dense_ft_retrieval.sh\"], token=os.environ[\"HF_TOKEN\"])"; bash /workspace/boot/code/hf_jobs/dense_ft_retrieval.sh'`
+Outputs `dense_ft/train_cands.parquet`, `dense_ft/test_cands.parquet`, `dense_ft/train_cands_metrics.json` (train recall; compare with zero-shot 97.05%).
+
+**Step E — automatic on the AWS box.** `scripts/pipeline_ft_compare.sh` is already running under nohup on 98.81.204.199 (log `/data/amlc/pipeline_ft_compare.log`), polling the Hub every 2 min for `dense_ft/*`. It then: filters train candidates to S1 ids NOT in `ft/train_s1_ids.parquet` (no leakage), BM25-scores, trains `lgb_dense_ft` and the zero-shot baseline `lgb_dense_zs_clean` on the same entities/folds (`--max-s1 300000 --eval-universe cands`), prints both HEADLINE macro-F0.5 lines (the comparison against 0.9750), scores test with one fold model, validates, uploads `output_dense_ft/` to S3. If the box process died (`pgrep -f pipeline_ft_compare`), relaunch: `cd /data/amlc && setsid nohup bash -c "W=16 bash /data/amlc/code/scripts/pipeline_ft_compare.sh > /data/amlc/pipeline_ft_compare.log 2>&1" &`.
+
+**Also running/queued on the box:** ablation without e5/BM25 (`/data/amlc/train_lgb_dense_ablation.log`, after the LOCO runs); results sync to `s3://amlc-2026-478982785786/models/`.
+
+**Submission status:** submission 1 uploaded twice on 25 Sep (first attempt failed at the portal for an unknown reason with a file that passes every published check incl. `--check-ids`; the exact file is `output/dense_v1/matching_results.tsv`, MD5 bd4f374575156ca9d1644a0e060528f0; a copy `~/Desktop/SUBMIT_THIS_matching_results.tsv`). If the portal fails again, get the portal's error text before changing anything.
