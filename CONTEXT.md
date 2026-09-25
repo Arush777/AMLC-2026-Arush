@@ -92,6 +92,10 @@ Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·fina
 - Real test: blend France adds 77,423 pairs vs submission 1; 52% also in Anupam's file. By house numbers: additions carrying all S1 numbers (45k, 72% in Anupam) or no number (7.6k, 78%) look true; numbers disagreeing (23k, **5%**) are number-shifted decoys.
 - **Best of ours: `matching_results_ftUSIN_refFR.tsv`** (MD5 8ec414d6…, validator PASS with --check-ids): fine-tuned (fixed) US/India + refined France (submission-1 France + blend additions with agreeing/absent numbers; `scripts/external_compare/fr_refined.py`). Agreement with Anupam: ALL .9795, FR .9374, IN .9855, US .9886 → implied LB ≈ 0.979 (method underestimates files as good as his). Desktop copy SUBMIT_BEST_OURS_ftUSIN_refinedFR.tsv. Not confidently above 0.982 → cross-encoder route next.
 
+### 3a-7. Cross-encoder route (25 Sep 17:49–18:17 IST) and HF hygiene
+- bge-reranker-base fine-tuned 1 epoch on 1.18M pairs (S1 outside the 300k eval universe; positives + 4 hardest cosine negatives), job on 2nd account: val AUC 0.8823 → 0.9968 (25%) → 0.9974 → 0.9977 → **0.9979**, logloss 0.052. Model `Arushhh/amlc-ce` (private). Scored held-out 1.88M pairs + test 10.26M pairs (FT fusion p > 1e-3) → `ce/scores/`. Box `scripts/ce_pipeline.sh` (log /data/amlc/ce_pipeline.log): merge sim_ce/sim_ce_rank/sim_ce_gap → LightGBM `lgb_dense_ft_ce` → blend check → test → + refined France → validator → comparison.
+- 18:17 IST: cancelled a forgotten cpu-xl job on the Arushhh account (6ab5aa52…, old TF-IDF train blocking `train_stage.sh`, running since 25 Sep 04:25 IST, no output since 10:33 IST, not used by the pipeline). Both HF accounts verified with no live jobs. Always check `HfApi().list_jobs(namespace=…)` on both accounts after a stage.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
