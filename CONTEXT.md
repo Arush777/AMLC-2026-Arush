@@ -53,6 +53,17 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 
 **Submission 1 (uploaded 25 Sep ~11:15 IST):** dense-route model, one fold model, `output/dense_v1/matching_results.tsv` (MD5 bd4f374575156ca9d1644a0e060528f0), 1,732,544 rows, 5.53% empty, 3.28 matches/entity, France 841,909 / India 2,638,730 / US 2,194,756 selected pairs, validator PASS. Its `candidate_pairs.tsv` (829 MB, 62.6M ids) is beside it and must go in the final zip. Code zip: `amlc_code_dense_v1.zip`.
 
+
+### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
+| Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
+|---|---|---|---|---|
+| US only | India (120,228 entities) | **0.9120** | 0.963 | over-confident by 5 pts |
+| India only | US (179,772 entities) | **0.9607** | 0.971 | over-confident by 1 pt |
+Within-country reference: 0.9750. **Implication for France:** an unseen country costs 1.4 to 6.3 points, mainly because calibration does not transfer (the model over-predicts on the unseen country, hurting precision). Mitigations to test next, in order: (1) retrain without the `country` categorical and any country-scaled frequency features (country-agnostic model) and re-run LOCO; (2) a more conservative decode on unseen-country entities (higher `--min-prob`, or shrink calibrated probabilities toward the prior); (3) pseudo-label calibration on the France test slice (high-confidence pairs only). Logs: `/data/amlc/train_loco_dense_{India,US}.log`, models in `s3://amlc-2026-478982785786/models/loco_dense_*`.
+
+### 3c. e5 fine-tune status at hand-off
+Triplets prepared and uploaded (`ft/train_triplets.parquet`, `ft/train_s1_ids.parquet` = S1 ids used for fine-tuning; **exclude these ids from fusion-model evaluation folds when fine-tuned cosines are used**). HF job `6ab609496b030d633f690634` (a100-large) running since ~11:10 IST. The GPU agent that owns the chain reports into the OLD chat session; the new session should instead check `hf jobs inspect 6ab609496b030d633f690634`, the model repo `Arushhh/amlc-e5-ft`, and `emb_ft/` files on `Arushhh/amlc-work`.
+
 Pending/unknown: public leaderboard score (compare with 0.975); LOCO scores; ablation without e5/BM25 (queued); fine-tuned e5 results.
 
 ## 4. Jobs running at hand-off (check these first)
