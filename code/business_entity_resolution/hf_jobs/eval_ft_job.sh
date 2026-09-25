@@ -22,6 +22,16 @@ cp /workspace/in/eval/embed_eval_set.parquet $B/parquet/
 ln -sf /workspace/in/eval/cache/e5-large__full.npy $B/embed_eval_cache/e5-large__full.npy
 cp -r /workspace/in/code/src $B/code/
 ls -la $B $B/parquet $B/embed_eval_cache
+# The model repo is private and sentence-transformers does not pick up the token on every lookup:
+# download it with an explicit token and point FT_MODEL at the local copy.
+python - <<'PY'
+import os
+from huggingface_hub import snapshot_download
+p = snapshot_download(os.environ.get('FT_MODEL', 'Arushhh/amlc-e5-ft'), revision=os.environ.get('FT_REVISION', 'main'),
+                      local_dir='/workspace/e5ft', token=os.environ['HF_TOKEN'])
+print('model downloaded to', p, sorted(os.listdir(p)), flush=True)
+PY
+export FT_MODEL=/workspace/e5ft
 echo "== embed_eval (e5-large cached + e5-ft) $(date -u +%T)"
 python -u /workspace/in/code/scripts/embed_eval.py --models e5-large,e5-ft --no-upload
 echo "== embed_f05 $(date -u +%T)"
