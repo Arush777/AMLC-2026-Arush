@@ -245,7 +245,11 @@ def retrieve(Q: np.ndarray, P, Pn, k: int, args, tag: str):
     free = torch.cuda.mem_get_info()[0]
     chunk = int((free - args.work_gb * 1e9) / (B * 2 * args.sims_factor))
     chunk = max(65536, min(args.max_chunk, chunk)) // 4096 * 4096
-    log(f"   {tag}: retrieve k={k_eff} (+margin {kk - k_eff}) for {n:,} queries vs {m:,} pool, batch {B}, pool chunk {chunk:,} ({gpu_mem()})")
+    log(f"   {tag}: retrieve k={k_eff} (+margin {kk - k_eff}) for {n:,} queries vs {m:,} pool, batch {B}, pool chunk {chunk:,}, group {args.group} ({gpu_mem()})")
+    G = args.group
+    if G:
+        chunk = max(G, chunk // G * G)
+    ar_g = torch.arange(G or 1, device="cuda")
     idx_out = np.empty((n, k_eff), np.int64)
     sim_out = np.empty((n, k_eff), np.float32)
     t0 = time.time()
@@ -255,11 +259,27 @@ def retrieve(Q: np.ndarray, P, Pn, k: int, args, tag: str):
         bs = q.shape[0]
         vs, ix = [], []
         for c0 in range(0, m, chunk):
-            S = torch.matmul(q, P[c0 : c0 + chunk].T)  # fp16 in/out, fp32 accumulate
-            v, i = torch.topk(S, min(kk, S.shape[1]), dim=1, sorted=False)
-            del S
-            vs.append(v)
-            ix.append(i.add_(c0))
+            C = min(chunk, m - c0)
+            Cg = C // G * G if G else 0
+            if Cg >= kk * G and G:
+                # grouped top-k (exact): the top-kk entries lie in the kk groups of G columns with the largest max
+                S = torch.matmul(q, P[c0 : c0 + Cg].T)  # fp16 in/out, fp32 accumulate
+                gm = S.view(bs, Cg // G, G).amax(2)
+                _, gi = torch.topk(gm, kk, dim=1, sorted=False)
+                cols = (gi.unsqueeze(2) * G + ar_g).reshape(bs, -1)
+                v, j = torch.topk(torch.gather(S, 1, cols), kk, dim=1, sorted=False)
+                i = torch.gather(cols, 1, j)
+                del S, gm, gi, cols
+                vs.append(v)
+                ix.append(i.add_(c0))
+            else:
+                Cg = 0
+            if Cg < C:
+                S = torch.matmul(q, P[c0 + Cg : c0 + C].T)
+                v, i = torch.topk(S, min(kk, S.shape[1]), dim=1, sorted=False)
+                del S
+                vs.append(v)
+                ix.append(i.add_(c0 + Cg))
         v, i = torch.cat(vs, 1), torch.cat(ix, 1)
         if v.shape[1] > kk:
             v, j = torch.topk(v, kk, dim=1, sorted=False)
@@ -443,6 +463,11 @@ def union_country(country, lists, cross, s1_ids_c: pa.Array, pool_ids: pa.Array,
     sim_name = np.concatenate([fns.ravel(), ns[rr, jj]]).astype(np.float32)
     rank_full = np.concatenate([np.tile(np.arange(1, kf + 1, dtype=np.int32), n), np.full(len(rr), -1, np.int32)])
     rank_name = np.concatenate([rank_name_of_f.ravel(), (jj + 1).astype(np.int32)])
+    key = np.sort(rows * (1 << 32) + cand)
+    n_dup = int((key[1:] == key[:-1]).sum())
+    del key
+    if n_dup:
+        raise RuntimeError(f"{country}: {n_dup} duplicate (s1, cand) pairs after union")
     o = np.argsort(rows, kind="stable")  # per S1: full list by rank, then name-only pairs by name rank
     rows, cand, sim_full, sim_name, rank_full, rank_name = (x[o] for x in (rows, cand, sim_full, sim_name, rank_full, rank_name))
     N = len(rows)
@@ -472,6 +497,7 @@ def union_country(country, lists, cross, s1_ids_c: pa.Array, pool_ids: pa.Array,
         "pairs_name_only": int(len(rr)),
         "cands_per_s1_hist": {int(a): int(b) for a, b in zip(*np.unique(per_s1, return_counts=True))},
         "sim_consistency": cons,
+        "duplicate_pairs": n_dup,
         "top1_sim_full_mean": float(fs[:, 0].mean()) if kf else None,
         "top1_sim_name_mean": float(ns[:, 0].mean()) if kn else None,
         "kth_sim_full_mean": float(fs[:, -1].mean()) if kf else None,
@@ -621,6 +647,7 @@ def main():
     ap.add_argument("--margin", type=int, default=10, help="extra fp16 shortlist entries rescored exactly")
     ap.add_argument("--batch", type=int, default=2048)
     ap.add_argument("--max-chunk", type=int, default=1 << 20, help="max pool rows per matmul/topk chunk")
+    ap.add_argument("--group", type=int, default=64, help="grouped exact top-k: column group size (0 = plain torch.topk)")
     ap.add_argument("--sims-factor", type=float, default=2.5, help="GPU bytes per sims element / 2 budgeted for topk workspace")
     ap.add_argument("--work-gb", type=float, default=1.5, help="GPU memory kept free besides the sims chunk")
     ap.add_argument("--reserve-gb", type=float, default=4.5, help="GPU memory not used for the pool when sharding")
@@ -798,9 +825,7 @@ def main():
     # ---- sanity: schema + uniqueness on the written file
     sch = pq.read_schema(out_path)
     assert sch.names == OUT_SCHEMA.names, sch.names
-    dup = (
-        pl.scan_parquet(out_path).select("s1_id", "cand_id").group_by("s1_id", "cand_id").len().filter(pl.col("len") > 1).select(pl.len()).collect().item()
-    )
+    dup = sum(c.get("duplicate_pairs", 0) for c in metrics["per_country"].values())  # checked per country in union
     nnan = pl.scan_parquet(out_path).select(pl.col("sim_e5_full").is_nan().sum() + pl.col("sim_e5_full").is_null().sum(), pl.col("sim_e5_name").is_nan().sum() + pl.col("sim_e5_name").is_null().sum()).collect().row(0)
     metrics["checks"] = {"duplicate_pairs": int(dup), "nan_sim_full": int(nnan[0]), "nan_sim_name": int(nnan[1])}
     log(f"checks: {metrics['checks']}")
