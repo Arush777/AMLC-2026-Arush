@@ -70,6 +70,12 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 - France gap is mainly retrieval: 71,257 France pairs in his file not in sub1, only 23,455 of them in our zero-shot candidates. Inferred France: his ≈ .94, ours ≈ .91.
 - Rules: guidelines forbid "cheating, plagiarism, or unfair practices"; nothing on unlabelled test data. Combining with Anupam's outputs only if he is on the same team.
 
+### 3a-4. French synthetic bench (25 Sep 15:30–15:55 IST; Anupam's synthetic_france, eval only)
+- Bench: `hf_jobs/frsyn_bench_job.py` (HF, 2nd account) + box scripts in `scripts/external_compare/frsyn_*`. Anupam's metric (20k S1 incl. 1,112 empty = 1.0; true copy into another S1 weighs 12.97; calibrated lookalike weights). Protocol syn = synthetic pool only (his), mix = synthetic added to real France pool.
+- Results (raw / calibrated): Anupam 0.9578 / 0.9755. Ours stock-e5 (submission-1 model): syn 0.9585 / 0.9777, mix 0.9541 / 0.9731. Fine-tuned: syn 0.9369 / 0.9587, mix 0.9123 / 0.9322 → never use the fine-tuned model for France.
+- A France logit shift +1.5 looked better on the bench (syn 0.9632/0.9835, mix 0.9579/0.9780) BUT on real test it added 37,223 France pairs of which only 30% are in Anupam's file and a sample is mostly decoys (number changed, one word swapped, other street) → the generator's lookalikes do not match real decoys; the bench is fine for large differences, not for threshold tuning. V2 file (MD5 8e314507…) NOT to be submitted.
+- Estimates: HYBRID ≈ 0.975–0.98 (sub1 0.965 + 0.85 × CV gain 0.9–1.3 pts; agreement map 0.978) — below Anupam's 0.982. Path to beat it: team ensemble with Anupam's model (his v2/v1n per-pair scores on his untouched REPORT half + on test).
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
