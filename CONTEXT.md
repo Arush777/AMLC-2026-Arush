@@ -64,6 +64,12 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 - Test file `output_dense_ft/matching_results.tsv` (MD5 13c09318…, validator PASS, 64.3M candidates). **France defect:** 7,199 France pairs (0.86%) link to a vendor naming another French city (submission 1: 421); 63 rows had >11 matches (60 France, up to 29, e.g. "Calais Distribution SASU" linked to 29 "... Distribution SASU" in other cities). The fine-tuned encoder never saw France.
 - `scripts/postfix_ft_submission.py` → **`matching_results_ftfix.tsv`** (France cross-city pairs dropped, cap 11 by calibrated prob; 5,787,382 pairs; MD5 6c0bb06f…; PASS) and **`matching_results_hybrid.tsv`** (ftfix for US/India + submission 1 for France; 5,798,412 pairs; MD5 9c0b0c98…; PASS). Copies on Desktop: SUBMIT_FT_…, SUBMIT_HYBRID_…. Agreement of ftfix with submission 1: France 0.865, India 0.956, US 0.970 → France changed a lot; submitting both isolates France on the LB.
 
+### 3a-3. Anupam's 0.982 file (25 Sep ~15:00 IST) — reference for France
+- His approach (artifact claude.ai/artifact/Py3NevsQm2eaXeNdEtqZVy): fine-tuned e5-small retrieval (top-20 within 0.15 of best), ~50 features, US/India = LightGBM with cross-encoder t=0.45 (held-out 0.9891, P .996 R .973); **France = branch WITHOUT the cross-encoder, t=0.21**, chosen on a synthetic French check set (20k real France test S1 names/addresses → 68,934 noisy copies + 43,474 lookalikes of 5 types shaped on train lookalike stats; synthetic France F0.5 0.9755); caps 5 S2 / 6 S3 per S1.
+- Agreement with his file reproduces known LB (friend .922/Chavhan .955/sub1 .965; linear fit residual ≤ .0015) → implied LB: FT raw .966, FT fixed .9665, **HYBRID .978**. By country vs his: FT US .989 / India .986 (sub1 .977/.967), **FT France .849 (sub1 .935)**.
+- France gap is mainly retrieval: 71,257 France pairs in his file not in sub1, only 23,455 of them in our zero-shot candidates. Inferred France: his ≈ .94, ours ≈ .91.
+- Rules: guidelines forbid "cheating, plagiarism, or unfair practices"; nothing on unlabelled test data. Combining with Anupam's outputs only if he is on the same team.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
