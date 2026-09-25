@@ -11,8 +11,14 @@ grep -qE "Traceback" $ROOT/blocking/test.log && { log "TEST BLOCKING LOG HAS A T
 ls -la $ROOT/blocking; aws s3 sync $ROOT/blocking $S3/blocking --only-show-errors &
 log "waiting for 12 e5 arrays"
 until [ "$(ls $ROOT/hub/emb/e5_full/*.npy $ROOT/hub/emb/e5_name/*.npy 2>/dev/null | wc -l)" -ge 12 ]; do sleep 60; done
+log "filtering test candidates to forward-only strategies (matches the forward-only train study)"
+$PY -c "
+import polars as pl
+lf=pl.scan_parquet('$ROOT/blocking/test_cands.parquet'); keep=pl.any_horizontal([pl.col(f'f_{s}') for s in ['name','nameaddr','addr','word']])
+lf.filter(keep).sink_parquet('$ROOT/blocking/test_cands_fwd.parquet'); import pyarrow.parquet as pq; print('fwd rows', pq.read_metadata('$ROOT/blocking/test_cands_fwd.parquet').num_rows, 'of', pq.read_metadata('$ROOT/blocking/test_cands.parquet').num_rows)"
+aws s3 cp $ROOT/blocking/test_cands_fwd.parquet $S3/blocking/ --only-show-errors &
 log "scoring test pairs (e5 cosines + BM25)"
-$PY -m src.add_pair_scores --cands $ROOT/blocking/test_cands.parquet --out $ROOT/blocking/test_cands_scored.parquet --norm-dir $ROOT/norm --split test --emb-dir $ROOT/hub/emb --bm25 --workers $W > $ROOT/score_test.log 2>&1 || { log "SCORER FAILED"; tail -30 $ROOT/score_test.log; exit 1; }
+$PY -m src.add_pair_scores --cands $ROOT/blocking/test_cands_fwd.parquet --out $ROOT/blocking/test_cands_scored.parquet --norm-dir $ROOT/norm --split test --emb-dir $ROOT/hub/emb --bm25 --workers $W > $ROOT/score_test.log 2>&1 || { log "SCORER FAILED"; tail -30 $ROOT/score_test.log; exit 1; }
 tail -5 $ROOT/score_test.log
 log "waiting for model v2 in S3"
 until aws s3 ls $S3/models/lgb_v2/ 2>/dev/null | grep -qE "model|features"; do sleep 60; done
