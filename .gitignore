@@ -10,3 +10,4 @@ student_resource/.DS_Store
 *.log
 output/*.tsv
 code/business_entity_resolution/output/
+output/dense_v1/*.tsv

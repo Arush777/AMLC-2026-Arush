@@ -128,12 +128,16 @@ def predict_raw(boosters, feats: pd.DataFrame, feat_cols: list, chunk_rows: int 
     """Average predicted probability of the boosters, in row chunks (bounded conversion memory)."""
     n = len(feats)
     out = np.zeros(n, dtype=np.float64)
+    t0 = time.time()
     for lo in range(0, n, chunk_rows):
         X = feats.iloc[lo:lo + chunk_rows][feat_cols]
         acc = np.zeros(len(X))
         for b in boosters:
             acc += b.predict(X, num_threads=num_threads)
         out[lo:lo + len(X)] = acc / len(boosters)
+        done = lo + len(X)
+        print(f"[predict] {done:,}/{n:,} rows scored, {done / max(time.time() - t0, 1e-9):,.0f} rows/s, "
+              f"eta {(n - done) / max(done / max(time.time() - t0, 1e-9), 1e-9):.0f}s", flush=True)
     return out
 
 
