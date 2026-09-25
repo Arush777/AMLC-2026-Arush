@@ -55,6 +55,10 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 **Submission 1 (uploaded 25 Sep ~11:15 IST):** dense-route model, one fold model, `output/dense_v1/matching_results.tsv` (MD5 bd4f374575156ca9d1644a0e060528f0), 1,732,544 rows, 5.53% empty, 3.28 matches/entity, France 841,909 / India 2,638,730 / US 2,194,756 selected pairs, validator PASS. Its `candidate_pairs.tsv` (829 MB, 62.6M ids) is beside it and must go in the final zip. Code zip: `amlc_code_dense_v1.zip`.
 
 
+### 3a. Public leaderboard
+- **Submission 1 (dense route, held-out 0.9750): public LB 0.965** (reported by the user 25 Sep ~14:05 IST). External reference files: friend 0.922, Chavhan 0.955.
+- Gap −1.0 pt vs held-out is consistent with an unseen-country penalty: if US/India hold at ~0.974, France (15% of test S1) would be ≈0.91 — same as LOCO US→India 0.912 (inference, not measured). France calibration is the biggest lever.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
@@ -74,7 +78,8 @@ Within-country reference: 0.9750. **Implication for France:** an unseen country 
 - Eval job 6ab61e7952d0dbd7f1d8ea3c (a100) COMPLETED 12:46 IST, results `eval/results_ft/`. **Gate passed.** R@20 US 0.9883→**0.9990**, India 0.9725→**0.9995** (India empty-address 0.435→1.000, rename 0.973→0.999). Single-cosine macro F0.5 US 0.9595→**0.9629**, India 0.9378→**0.9678**; e5ft+tfidf ensemble US 0.9846, India 0.9802. (This run's zero-shot F0.5 is lower than the older reference .965/.945 — config differs; same-run comparison is the valid one.)
 - Launch failures fixed: L4 container fault (HF side); `hf` CLI used before install in ft_launch_step34.sh; private model not loaded without token in eval (pre-download with token now, same in encode_e5_ft.py). Launch job loops in bash, not zsh (zsh does not word-split `set -- $spec`).
 - Encode jobs (a100-large, 12:51 IST): A = 6ab621086b030d633f690890 (s1,s2,s3), B = 6ab621086b030d633f690892 (t1,t2,t3) → `emb_ft/`.
-- dense_ft_retrieval.sh now takes SPLITS=train|test: launch train when A is done, test when B is done.
+- dense_ft_retrieval.sh now takes SPLITS=train|test. Encode B done 14:02 IST (all 6 test arrays verified). Retrieval runs on the SECOND HF account (HF_TOKEN_2 = user anupamrawatIITB; Arushhh had $9.41 left at 13:45) via `hf_jobs/launch_retrieval.py` (job secret = Arushhh token for repo writes): test job 6ab631c46b030d633f690a86 launched 14:03; train job launched automatically when encode A completes.
+- Stock-e5 baseline on the clean universe (`--exclude-s1 ft/out/train_s1_ids.parquet`, all S1 kept as competitors): **0.97468** (US .9764, India .9720), 300k S1, singletons 8.6% (vs 5.6% in the 0.9750 sample, because fine-tune S1 all had matches) — the number the fine-tuned model must beat on identical entities. Box pipeline `scripts/pipeline_ft_compare2.sh` (log /data/amlc/pipeline_ft_compare2.log) waits for dense_ft train → trains lgb_dense_ft → waits for test → predicts → output_dense_ft/.
 
 ### 3c. e5 fine-tune status at hand-off
 Triplets prepared and uploaded (`ft/train_triplets.parquet`, `ft/train_s1_ids.parquet` = S1 ids used for fine-tuning; **exclude these ids from fusion-model evaluation folds when fine-tuned cosines are used**). HF job `6ab609496b030d633f690634` (a100-large) running since ~11:10 IST. The GPU agent that owns the chain reports into the OLD chat session; the new session should instead check `hf jobs inspect 6ab609496b030d633f690634`, the model repo `Arushhh/amlc-e5-ft`, and `emb_ft/` files on `Arushhh/amlc-work`.
