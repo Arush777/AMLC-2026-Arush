@@ -1,0 +1,99 @@
+# AMLC 2026 — Business Entity Resolution: hand-off context
+
+Written 2026-09-25 ~11:40 IST for a fresh session. Everything below is measured unless marked *estimate*. Times in IST (UTC+5:30). Challenge window ends **27 Sep 2026 23:59 IST**. Submissions: 5 per day. Model rule: MIT/Apache-2.0, ≤ 8B params.
+
+## 0. First principles (read this before anything else)
+
+Business problem: Source 1 (S1) is a clean deduplicated list of businesses; Sources 2 and 3 are noisy vendor records (name, address, country only). For each S1 entity return the set of S2/S3 records that are the same business (0..11 of them). Scoring: **macro F0.5 per S1 entity** (precision weighted 2×; a singleton predicted empty scores 1.0, anything else 0.0). Test adds **France**, unseen in training.
+
+Science problem: one-to-many record linkage from a deduplicated reference, with abstention, under a country shift. Four stages, each with its own metric:
+1. **Candidate generation (blocking)** — recall ceiling; nothing not proposed can be matched.
+2. **Pairwise scoring** — calibrated probability per (S1, vendor) pair.
+3. **Set decoding** — per entity, choose the subset maximising *expected* F0.5 (empty set is a candidate); enforce **one parent per vendor record** (S1 is deduplicated, verified on all 7.6M training pairs).
+4. **Generalisation** — leave-one-country-out as the France proxy.
+
+Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by S1 entity (5 folds, seed 2026, shared folds file), full vendor pool as distractors, out-of-fold isotonic calibration, expected-F0.5 decoder, one-parent rule, macro F0.5 over ALL held-out entities incl. singletons via `src/metric.py`; breakdown per country/source/match-count; LOCO for France.
+
+## 1. Dataset facts (all measured; details in `docs/dataset_findings.md`, raw outputs `docs/eda_raw_output_*.txt`)
+
+| | Train | Test |
+|---|---|---|
+| S1 | 2,206,821 (US 60%, India 40%) | 1,732,544 (India 47%, US 38%, **France 15%**) |
+| S2 / S3 | 5,034,616 / 5,285,603 | 4,887,273 / 5,082,316 |
+
+- Singletons 5.58%. Match count per entity: 1: 5.4%, 2: 17%, 3: 24%, 4: 22%, 5: 15%, 6+: 11%; mean 3.66.
+- 26% of vendor records are **orphans** (match nothing). Every matched vendor record has exactly one S1 parent. Country always agrees within a pair. No id/row-order leakage. Data is synthetic from one generator (US/India distributions identical).
+- Names are templated: 39% of S1 share an exact normalised name (“primary care group” ×253); only 109k distinct name tokens. Addresses are discriminative (5% shared). **No postal codes anywhere.**
+- Name noise mix over all 7.6M pairs: identical-after-norm 26%, legal-suffix-only 23%, Indic script 7% (23% of S2 Indian names), domain-form (“duttainternationalschool.com”) 5.6%, complete rename 2.9%, former-name (“X f/k/a Y”) 1.5%, typos ~11%, word add/drop 12%. **14% of true pairs share no name token; 4% share no address token; 0% both** → candidate generation must union name-driven and address-driven retrieval.
+- Address noise: empty 4.4%, components dropped 11%, street number differs in 10% (US) / 21% (India) of true pairs → number mismatch is a soft negative.
+- France: 3 régions, 4 départements, 15 cities; 96% of S1 addresses have 3 comma parts; legal forms SARL/SAS/EURL/SA/SASU/SCI; vendors abbreviate street types (R., Av, Bd, Imp.) and give département instead of région. Accents (genuine and injected) all vanish under NFKD stripping. Structurally the easiest country; risk is only the absence of labels.
+
+## 2. Pipeline as built (code: `code/business_entity_resolution/`, also on GitHub `Arush777/AMLC-2026-Arush` and HF `Arushhh/amlc-work/code`)
+
+1. **Normalise** (`src/normalize.py`, `scripts/preprocess_normalize.py`): NFKD + strip accents, mojibake fix, junk tokens, legal-form extraction (3 countries), street types, US/India/France state & city canonicalisation, number extraction, transliteration of Indic tokens via a lexicon learned from training pairs (`artifacts/translit_name_lexicon.json`, 1,201 tokens, 96% test coverage). Output `norm/{s1,s2,s3,t1,t2,t3}.parquet` (S3 + HF).
+2. **Candidates**, two routes (same schema: s1_id, cand_id, country, src, sim_*, f_*, rank_*):
+   - **TF-IDF route** (`src/blocking.py`): char-3gram TF-IDF on spaceless name / name+address / address + word n-grams, sparse top-K (sparse_dot_topn), within country. Full test run took **6h20m** on the 16-vCPU box (India address passes are heavy). Test file: 86.5M pairs, 49.9/entity; forward-only filtered: 78.6M.
+   - **Dense route** (`scripts/dense_retrieval.py`): multilingual-e5-large vectors (`emb/e5_full`, `emb/e5_name` on HF), GPU top-30 by full text + top-10 by name. Train: 79.7M pairs; test: 62.6M pairs; 36/entity.
+3. **Pair scores** (`src/add_pair_scores.py`): e5 cosines (full, name) + BM25 word score (+normalised) per pair.
+4. **Features** (`src/features.py`): 70 columns — rapidfuzz string sims on core/translit/spaceless names, IDF-weighted token overlap, address/number/city/state agreement (3-state), name & address frequency in S1, **competition margins** (entity-side and vendor-side: rank/gap to runner-up), source, country (open categorical), blocking sims.
+5. **Fusion model** (`src/train_matcher.py`): LightGBM, 5-fold GroupKFold by S1, isotonic on OOF, decoder (`src/decode.py`, exact Poisson-binomial expected-F0.5), one-parent rule, `src/metric.py` scorer. Top feature: vendor-side competition margin (47% of gain).
+6. **Predict** (`src/predict.py`): scores test pairs (use ONE fold model for speed: 5 models over 62.6M pairs takes hours on 8 cores), decodes, writes `matching_results.tsv` + `candidate_pairs.tsv`, runs the official validator.
+
+## 3. Results so far (all held-out under the protocol)
+
+| Measurement | Value |
+|---|---|
+| Blocking recall, TF-IDF route, forward-only, full pool (100k S1/country) | India **97.15%**, US **98.9%** pair recall; 46 cands/entity |
+| Blocking recall, dense route, full pool, all 2.2M S1 | **97.05%** (India 96.2%, US 97.6%); 36 cands/entity |
+| Zero-shot retrieval (142k pool, R@20): e5-large / bge-m3 / Qwen3-Emb-0.6B / Qwen3-Emb-4B | US .988/.982/.971/.983; India .973/.950/.912/.950 |
+| Zero-shot decision macro F0.5 (single cosine + calibrate + decode, 142k pool): e5 / TF-IDF / BM25 / e5+TF-IDF avg | US .965/.964/.950/.977; India .945/.896/.865/.943 |
+| **Fusion model, dense route** (300k held-out S1) | **macro F0.5 0.9750** (US .9767, India .9725), P .994, R .939, singletons 95.2%, AUC .99988 |
+| Fusion model, TF-IDF route (200k held-out S1; vendor-side competition features dropped) | **0.9743**, AUC .99977 |
+| Dry run 3k India entities, strings+BM25 only, 2 folds | 0.953 (sanity only) |
+
+**Submission 1 (uploaded 25 Sep ~11:15 IST):** dense-route model, one fold model, `output/dense_v1/matching_results.tsv` (MD5 bd4f374575156ca9d1644a0e060528f0), 1,732,544 rows, 5.53% empty, 3.28 matches/entity, France 841,909 / India 2,638,730 / US 2,194,756 selected pairs, validator PASS. Its `candidate_pairs.tsv` (829 MB, 62.6M ids) is beside it and must go in the final zip. Code zip: `amlc_code_dense_v1.zip`.
+
+Pending/unknown: public leaderboard score (compare with 0.975); LOCO scores; ablation without e5/BM25 (queued); fine-tuned e5 results.
+
+## 4. Jobs running at hand-off (check these first)
+
+| Job | Where | Log / output | Expected |
+|---|---|---|---|
+| BM25-score dense train cands → LOCO India → LOCO US → ablation (no e5/BM25) | AWS on-demand box, nohup chain | `/data/amlc/score_dense_train.log`, `/data/amlc/train_loco_dense_{India,US}.log`, `/data/amlc/train_lgb_dense_ablation.log`; models synced to `s3://amlc-2026-478982785786/models/` | LOCO ~12:15–13:00, ablation ~13:30 |
+| e5 contrastive fine-tune chain (agent) | prep on the on-demand box → HF a100-large fine-tune → eval → re-encode (2× a100) | HF repo `Arushhh/amlc-work` paths `ft/`, `emb_ft/`; model repo `Arushhh/amlc-e5-ft`; `hf jobs inspect <id>` | fine-tune done ~12:20, eval ~12:45, re-encode ~13:25 |
+| TF-IDF-route scored test pairs | on box `/data/amlc/blocking/test_cands_scored.parquet` (2.76 GB) + model `models/lgb_v2_1fold` | ready; prediction NOT run (user declined; ~30 min if wanted) | — |
+
+## 5. Next steps (the plan; do not add detours)
+
+1. When `emb_ft/` (12 arrays) exists and the fine-tuned model beats zero-shot on the eval: run `scripts/dense_retrieval.py` with the new vectors (HF a100 job; the L4 is gone) for train and test; report recall.
+2. `add_pair_scores --bm25` on both; retrain fusion (5-fold) → compare with 0.9750; predict test with one fold model; validator; **submission 2**.
+3. Candidate union (dense ∪ TF-IDF forward-only) → retrain → the recall ceiling (97%) is the largest remaining loss.
+4. Cross-encoder (bge-reranker-v2-m3, Apache) fine-tuned on hard candidate pairs; score only 0.2<p<0.8 test pairs; add as a column; retrain.
+5. LOCO readout → if France proxy is weak, drop country-specific features.
+6. Methodology doc (`student_resource/Documentation_template.md`), final zip: `output/{matching_results.tsv,candidate_pairs.tsv}` from the SAME run + `code/business_entity_resolution/{src,README.md,requirements.txt}` + the doc.
+
+## 6. Infrastructure — how to operate it
+
+### AWS (account 478982785786, us-east-1; operator card: https://claude.ai/code/artifact/d19dabd9-f62e-4b95-bc2b-4f4bfbd497b7)
+- **Only machine left:** `ssh -i ~/.ssh/id_ed25519 ubuntu@98.81.204.199` — r7i.4xlarge ON-DEMAND (16 vCPU = 8 physical cores, 123 GB RAM, ~$1.06/h, cannot be reclaimed). Python: `/data/venv/bin/python` (NOT /opt/pp). Data root `/data/amlc`: `raw/`, `parquet/` (tables + gt/pairs), `norm/`, `hub/emb/` (all 12 e5 arrays), `dense/`, `blocking/`, `models/`, `output_*`, `code/` (rsync of the repo). `aws` CLI works via instance role (no keys) for **S3 `s3://amlc-2026-478982785786`** (raw, parquet, norm, artifacts, blocking, blocking_study, dense, models, output_*). Sync stage outputs to S3 immediately.
+- Spot: **five reclaims in one night** (CPU workers lived 20–74 min; the L4 GPU box lived 12.5 h and is gone). Do not plan >20-minute uninterruptible work on spot. The "AWS MLC setup steps" Claude session (peer on this Mac) operates the console via CloudShell; message it for launches/terminations; it will not relaunch spot without explicit instruction.
+- Traps learned: (1) `pgrep -f "src.blocking"` matches the **tmux server** whose argv contains the launch command — check `ps -o cmd` before signalling; a SIGSTOP on it freezes every tmux command. (2) `pkill -f <pattern>` with the literal pattern in your own ssh command kills your own shell — use `[s]rc.predict` style and never put the literal string in the same command as its launch. (3) SSH to the box stalls while it is CPU-saturated; use short commands, run long ones under `setsid nohup ... &` or tmux with logs, and read logs, never the tmux server. (4) parquet outputs of `blocking.py` are valid only when the run completes.
+
+### Hugging Face (user `Arushhh`; token `HF_TOKEN` in `/Users/ashoksharma/AMLC_2026/.env`; guide `USING_HF_GPUS.md`)
+- Load token without printing: `set -a && . /Users/ashoksharma/AMLC_2026/.env && set +a`. Never write it to a file or the remote; for uploads from the box use `code/scripts/hub_upload.py` with the token on stdin.
+- **Repos:** dataset `Arushhh/amlc-work` (PUBLIC, ~120 GB: `code/`, `norm/`, `emb/e5_full|e5_name/{table}.npy + _ids.parquet`, `ft/`, `emb_ft/`), model `Arushhh/amlc-e5-ft` (fine-tuned e5). Challenge data mirror `Anupam-Rawat-IITB/data_` (public).
+- **Jobs:** `hf jobs run --flavor a100-large --timeout 240m --secrets HF_TOKEN -d <image> bash -lc '<cmd>'` (timeout single unit; verify `hf jobs inspect <id>` command starts with ["bash","-lc"]). Read logs of running jobs with `curl -s -N --max-time 20 -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/jobs/Arushhh/<id>/logs` (data: JSON lines); `hf jobs logs` and `hf jobs ps` misbehave from non-TTY. Disk is ephemeral: upload outputs during the job. `cpu-xl` (64 vCPU) was **slower than 8 real cores** for sparse blocking — don't use it for that. a100-large: e5-large encodes ~4,650 rec/s (full text, max_seq 80), ~8,400 rec/s (name, 32).
+- **Billing:** by actual job runtime only; nothing is billed when no job runs (`hf jobs inspect` shows RUNNING/COMPLETED). Spent so far: **$6.18** on GPU (3 encode jobs) + unpriced `cpu-xl` runs (~8 h; rate unlisted — read it off https://huggingface.co/settings/billing). Started at $34.35. Keep a $5 reserve; the fine-tune chain is budgeted ≤ $12.
+- Job scripts: `code/hf_jobs/encode_e5.py` (encoding), `hf_jobs/train_stage.sh`, `hf_jobs/test_block.sh` (CPU stages; slow flavour), evaluation scripts `code/scripts/embed_eval.py`, `embed_f05.py`, `bm25_eval.py` (eval set + vector caches in `s3://…/ckpt/embed_eval/`).
+
+### GitHub
+- Repo `https://github.com/Arush777/AMLC-2026-Arush` (token `GITHUB_TOKEN` in `.env`; push with a transient credential helper, never write the token into `.git/config`). Push: `code/`, `docs/`, `CONTEXT.md`, README/requirements, scripts. Never push: `.env`, dataset TSVs, parquet/npy/duckdb, submission TSVs (`.gitignore` covers these). Commit messages end with `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
+
+### Laptop
+8 GB M2. Never load the TSVs in pandas; DuckDB copy of all tables lives in the session scratchpad (`amlc.duckdb`). The official validator on the 829 MB candidate file swaps the laptop; run `--matching` only locally, full check on the box.
+
+## 7. Standing rules from the user
+- Follow the plan; no side experiments without asking. When spot dies, move GPU work to HF immediately. Always give ETAs in IST. Watch the HF balance. Report only numbers traceable to a log line; flag doubts immediately.
+
+## 8. Key files
+`docs/problem_analysis.md`, `docs/dataset_findings.md`, `docs/cv_protocol.md`, `docs/embed_eval_results.txt`, `docs/embed_f05_results.csv`, `docs/eda_raw_output_1..6*.txt`, `code/business_entity_resolution/README.md` (reproduction commands), explainer page https://claude.ai/artifact/GjMuvQYQMWyRgU2oKTAvzM.
