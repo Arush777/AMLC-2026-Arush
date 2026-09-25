@@ -106,6 +106,13 @@ Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·fina
 - Test: `cmp/pf/matching_results_ce_USIN_refFR.tsv` (CE LightGBM US/India + refined France), MD5 1d08d3b1fb0cb768172dff8a30d3936b, validator PASS --check-ids, Desktop SUBMIT_CE_USIN_refinedFR_matching_results.tsv. Agreement with Anupam: ALL .9803 (best of ours), FR .9374, IN .9866, US .9894. CE model on France directly (ce_raw) is bad (FR agreement .8639, 1,566 cross-city) → France stays refined.
 - Leaderboard context (user, 18:35 IST): #1 = 0.98695; team rank 21 with Anupam's 0.98186.
 
+### 3a-9. France v2 (French-aware cross-encoder) — REJECTED; submission of 25 Sep night (19:41 IST)
+- CE v2 = CE v1 warm start, lr 1e-5, 1 epoch on 700k original + 709k Frenchified US train pairs (`scripts/external_compare/frenchify.py`, train-only, label-blind). Val: original AUC .99791→.99798 (no loss), Frenchified .98472→.99565. French bench, CE alone (true copy vs lookalike): v1 .9348 → v2 .9746. Blend+CE v2 LightGBM (`lgb_dense_w50_ce2`) CV US/India .98711; French bench (mix, Anupam metric) raw .9663 / cal .9864 (best on bench).
+- REAL TEST says no: France v2 vs refined France, using P(true | address×name pattern) measured on labelled TRAIN pairs (`pattern_rates.py`, `pattern_apply.py`): v2 adds 37,780 pairs (≈41% true) and drops 23,742 (≈68% true, incl. 11,603 "same street+number, one word swapped" which are 98% true in train) → ≈ −500 TP, +14,600 FP. House-number-conflict pairs 3.25% vs 1.11%. The synthetic bench misleads (its lookalikes ≠ real decoys) — use it only for coarse screening.
+- Refined France vs Anupam's France (same method): refined-only 51,910 pairs ≈73% true (~37.7k), Anupam-only 32,989 ≈43% true (~14.2k) → ours better on France. Sonnet judges (AUC .874 on known answers) disagreed because they treat same-address word swaps as decoys (instruction bias).
+- Key train pattern rates: same st+no & identical name .997; one word swapped .980; one word added .933; no shared word (rename/initials) .782; same street other number & identical .54, swap .50, word added .077; other address identical .146.
+- **Submitted tonight (user): `matching_results_ce_USIN_refFR.tsv`**, MD5 1d08d3b1fb0cb768172dff8a30d3936b (Desktop SUBMIT_CE_USIN_refinedFR_matching_results.tsv).
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
