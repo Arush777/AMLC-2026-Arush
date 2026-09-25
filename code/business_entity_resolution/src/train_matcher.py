@@ -468,6 +468,13 @@ def run(a) -> dict:
     cov = cand_meta.join(univ_all, on="s1_id", how="semi").height / max(univ_all.height, 1)
     mode = a.eval_universe if a.eval_universe != "auto" else ("all" if cov >= 0.5 else "cands")
     universe = (univ_all if mode == "all" else univ_all.join(cand_s1, on="s1_id", how="semi")).sort("s1_id")
+    if a.exclude_s1:
+        # e.g. S1 ids used to fine-tune the encoder: they stay in the candidate table (so competition features see
+        # every competing S1, as at test time) but are never trained on or evaluated.
+        excl = pl.read_parquet(a.exclude_s1, columns=["s1_id"]).select(pl.col("s1_id").cast(pl.Utf8)).unique()
+        n0 = universe.height
+        universe = universe.join(excl, on="s1_id", how="anti")
+        log(f"--exclude-s1 {a.exclude_s1}: {excl.height:,} ids listed, universe {n0:,} -> {universe.height:,}")
     log(f"S1 universe: {universe.height:,} ids ({mode}; candidates cover {cov:.1%} of the "
         f"{univ_all.height:,} gt S1 ids in countries {sorted(cand_cks)})")
     if cov < 0.5:
@@ -678,6 +685,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--pair-audit", default=None,
                     help="parquet a,b,indic_name,domain_form,former_form,addr_empty,name_j for the noise breakdown")
     ap.add_argument("--eval-universe", choices=["auto", "all", "cands"], default="auto")
+    ap.add_argument("--exclude-s1", default=None,
+                    help="parquet with column s1_id: drop these S1 from the trained/evaluated universe (candidates keep them)")
     ap.add_argument("--neg-ratio", type=float, default=0.0,
                     help="keep ~R negatives per positive in training folds (0 = keep all); weighted 1/q")
     ap.add_argument("--hard-neg-rank", type=int, default=3, help="negatives with S1 base rank <= this are always kept")
