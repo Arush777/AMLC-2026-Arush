@@ -96,6 +96,11 @@ Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·fina
 - bge-reranker-base fine-tuned 1 epoch on 1.18M pairs (S1 outside the 300k eval universe; positives + 4 hardest cosine negatives), job on 2nd account: val AUC 0.8823 → 0.9968 (25%) → 0.9974 → 0.9977 → **0.9979**, logloss 0.052. Model `Arushhh/amlc-ce` (private). Scored held-out 1.88M pairs + test 10.26M pairs (FT fusion p > 1e-3) → `ce/scores/`. Box `scripts/ce_pipeline.sh` (log /data/amlc/ce_pipeline.log): merge sim_ce/sim_ce_rank/sim_ce_gap → LightGBM `lgb_dense_ft_ce` → blend check → test → + refined France → validator → comparison.
 - 18:17 IST: cancelled a forgotten cpu-xl job on the Arushhh account (6ab5aa52…, old TF-IDF train blocking `train_stage.sh`, running since 25 Sep 04:25 IST, no output since 10:33 IST, not used by the pipeline). Both HF accounts verified with no live jobs. Always check `HfApi().list_jobs(namespace=…)` on both accounts after a stage.
 
+### 3a-8. Cross-encoder route RESULT (25 Sep 18:31 IST)
+- LightGBM with CE features (`models/lgb_dense_ft_ce`), same 300k/folds: **0.98858** (US .9878, India .9897; P .9976 R .9680; singletons 98.9%; AUC .99978, logloss .00745) vs fine-tuned 0.98772, blend 0.98551, stock 0.97468; Anupam held-out 0.9891. sim_ce = 77.7% of gain. Post-hoc upweighting p=(1-w)fusion+w·CE: w=0/0.1 → .98858, w=.3 .98795, .5 .98524, .7 .97463 → not used.
+- Test: `cmp/pf/matching_results_ce_USIN_refFR.tsv` (CE LightGBM US/India + refined France), MD5 1d08d3b1fb0cb768172dff8a30d3936b, validator PASS --check-ids, Desktop SUBMIT_CE_USIN_refinedFR_matching_results.tsv. Agreement with Anupam: ALL .9803 (best of ours), FR .9374, IN .9866, US .9894. CE model on France directly (ce_raw) is bad (FR agreement .8639, 1,566 cross-city) → France stays refined.
+- Leaderboard context (user, 18:35 IST): #1 = 0.98695; team rank 21 with Anupam's 0.98186.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
