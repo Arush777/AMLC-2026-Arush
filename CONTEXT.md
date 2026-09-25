@@ -59,6 +59,11 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 - **Submission 1 (dense route, held-out 0.9750): public LB 0.965** (reported by the user 25 Sep ~14:05 IST). External reference files: friend 0.922, Chavhan 0.955.
 - Gap −1.0 pt vs held-out is consistent with an unseen-country penalty: if US/India hold at ~0.974, France (15% of test S1) would be ≈0.91 — same as LOCO US→India 0.912 (inference, not measured). France calibration is the biggest lever.
 
+### 3a-2. Fine-tuned route results (25 Sep 14:40–14:53 IST)
+- CV on identical 300k clean S1 / folds / seed: **fine-tuned 0.98772** (US .9870, India .9887; P .9970, R .9669; singletons left empty 98.6%; candidate recall 99.49%) vs **stock-e5 0.97468** (P .9929, R .9381; 96.1%; 97.05%). Contamination check (`cmp/leak_check.py` on the box): entities with no candidate used as a fine-tune hard negative (18,757) gain +1.10 vs +1.32 for the rest; the channel via fine-tune S1 competitors could not be isolated (99.99% of entities exposed). Realistic gain +0.9 to +1.3 pts.
+- Test file `output_dense_ft/matching_results.tsv` (MD5 13c09318…, validator PASS, 64.3M candidates). **France defect:** 7,199 France pairs (0.86%) link to a vendor naming another French city (submission 1: 421); 63 rows had >11 matches (60 France, up to 29, e.g. "Calais Distribution SASU" linked to 29 "... Distribution SASU" in other cities). The fine-tuned encoder never saw France.
+- `scripts/postfix_ft_submission.py` → **`matching_results_ftfix.tsv`** (France cross-city pairs dropped, cap 11 by calibrated prob; 5,787,382 pairs; MD5 6c0bb06f…; PASS) and **`matching_results_hybrid.tsv`** (ftfix for US/India + submission 1 for France; 5,798,412 pairs; MD5 9c0b0c98…; PASS). Copies on Desktop: SUBMIT_FT_…, SUBMIT_HYBRID_…. Agreement of ftfix with submission 1: France 0.865, India 0.956, US 0.970 → France changed a lot; submitting both isolates France on the LB.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
