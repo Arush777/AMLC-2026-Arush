@@ -43,7 +43,7 @@ TABLES = [t for t in ALL_TABLES if t in os.environ.get('TABLES', ','.join(ALL_TA
 JOB_TAG = os.environ.get('JOB_TAG', '')
 MANIFEST = f'{EMB}/e5_manifest_{JOB_TAG}.json' if JOB_TAG else f'{EMB}/e5_manifest.json'
 SKIP_EXISTING = os.environ.get('SKIP_EXISTING', '1') == '1'
-VARIANTS = [('full', 80), ('name', 32)]
+VARIANTS = [v for v in [('full', 80), ('name', 32)] if os.environ.get('ONLY_VARIANT', '') in ('', v[0])]  # ONLY_VARIANT=full|name splits a table across jobs
 EXPECTED_ROWS = {'s1': 2206821, 's2': 5034616, 's3': 5285603, 't1': 1732544, 't2': 4887273, 't3': 5082316}
 WORK = os.environ.get('WORKDIR', '/workspace/e5')
 TOKEN = os.environ['HF_TOKEN']
@@ -115,6 +115,17 @@ def main():
                                                                  local_dir=f'{WORK}/model')
     log('model files', sorted(os.listdir(mpath)))
     model = SentenceTransformer(mpath, device='cuda', model_kwargs={'torch_dtype': torch.float16})
+    wa = float(os.environ.get('WISE_ALPHA', '0') or 0)
+    if wa > 0:  # WiSE-FT: weights = (1 - a) * stock e5-large + a * this model (fine-tuned), then fp16
+        base = SentenceTransformer('intfloat/multilingual-e5-large', device='cuda', model_kwargs={'torch_dtype': torch.float32})
+        ft32 = SentenceTransformer(mpath, device='cuda', model_kwargs={'torch_dtype': torch.float32})
+        sd_b, sd_f = base.state_dict(), ft32.state_dict()
+        with torch.no_grad():
+            for k, v in base.state_dict().items():
+                if v.is_floating_point():
+                    v.copy_((1 - wa) * sd_b[k] + wa * sd_f[k])
+        model = base.half(); del ft32
+        log(f'WiSE-FT weight average: alpha={wa} (0 = stock e5-large, 1 = {MODEL}@{MODEL_REVISION})')
     model.eval()
     pdt = next(model.parameters()).dtype
     if pdt != torch.float16:

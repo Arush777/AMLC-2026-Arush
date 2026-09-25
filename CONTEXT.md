@@ -76,6 +76,16 @@ Fixed evaluation protocol (never deviate; `docs/cv_protocol.md`): GroupKFold by 
 - A France logit shift +1.5 looked better on the bench (syn 0.9632/0.9835, mix 0.9579/0.9780) BUT on real test it added 37,223 France pairs of which only 30% are in Anupam's file and a sample is mostly decoys (number changed, one word swapped, other street) → the generator's lookalikes do not match real decoys; the bench is fine for large differences, not for threshold tuning. V2 file (MD5 8e314507…) NOT to be submitted.
 - Estimates: HYBRID ≈ 0.975–0.98 (sub1 0.965 + 0.85 × CV gain 0.9–1.3 pts; agreement map 0.978) — below Anupam's 0.982. Path to beat it: team ensemble with Anupam's model (his v2/v1n per-pair scores on his untouched REPORT half + on test).
 
+### 3a-5. Encoder variants: WiSE-FT fixes France (25 Sep 16:02–16:15 IST, `hf_jobs/ckpt_diag_job.py`)
+Full-text cosine only. US/India = embed_eval set R@20; France = Anupam synthetic set (record→S1 top-1 over 259k France S1; S1→record R@30; P(true copy > lookalike)).
+| encoder | US R@20 | India R@20 | FR top-1 | FR R@30 | FR sep |
+| stock zs | .9885 | .9725 | .9781 | .9744 | .9348 |
+| WiSE 25% | .9977 | .9954 | .9844 | .9946 | .9731 |
+| **WiSE 50%** | **.9995** | **.9989** | .9814 | **.9954** | **.9864** |
+| halfway ckpt | .9988 | .9995 | .9050 | .9508 | .9698 |
+| final ft | .9990 | .9995 | .8537 | .8833 | .9427 |
+Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·final) keeps the US/India gain and beats stock on France. Full chain launched 16:13 IST on the 2nd HF account: 10 parallel encode jobs (`WISE_ALPHA=0.5`, `EMB_DIR=emb_w50`, `ONLY_VARIANT`), local orchestrator launches retrieval (`OUT_PREFIX=dense_w50`), box `scripts/pipeline_variant.sh` (P=dense_w50, MN=lgb_dense_w50, log /data/amlc/pipeline_w50.log).
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
