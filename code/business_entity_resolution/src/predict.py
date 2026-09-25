@@ -67,6 +67,8 @@ def run(a) -> dict:
     os.makedirs(a.out_dir, exist_ok=True)
     with open(os.path.join(a.model_dir, "features.json")) as fh:
         meta = json.load(fh)
+    # frequency features must be computed the way the model was trained (counts vs per-million rates)
+    os.environ["AMLC_FREQ_RATE"] = str(meta.get("freq_rate", "0"))
     import lightgbm as lgb
 
     if meta.get("learner", "lgb") == "xgb":

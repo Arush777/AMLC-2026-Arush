@@ -233,12 +233,17 @@ def _list_len(t: pa.Table, name: str) -> np.ndarray:
 
 
 def _freq_within_country(t: pa.Table, key_expr_col: str, is_list: bool = False) -> np.ndarray:
-    """Count of rows sharing (country, value) in table t, per row."""
+    """Count of rows sharing (country, value) in table t, per row.
+
+    With AMLC_FREQ_RATE=1 the count is divided by the country's row count (per million rows), so the
+    feature does not shrink when a split's table is smaller (test US tables are half the train size)."""
     c = _col(t, key_expr_col)
     if c is None or t.num_rows == 0:
         return np.ones(t.num_rows, dtype=np.int32)
     val = _join_list(c, " ") if is_list else pc.cast(c, pa.large_string())
     df = pl.from_arrow(pa.table({"c": pc.fill_null(_col(t, "country"), ""), "v": pc.fill_null(val, "")}))
+    if os.environ.get("AMLC_FREQ_RATE", "0") == "1":
+        return df.select((pl.len().over(["c", "v"]) * 1e6 / pl.len().over("c")).cast(pl.Float32)).to_series().to_numpy()
     return df.select(pl.len().over(["c", "v"]).cast(pl.Int32)).to_series().to_numpy()
 
 

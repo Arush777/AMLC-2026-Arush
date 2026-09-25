@@ -679,6 +679,7 @@ def run(a) -> dict:
         pickle.dump(iso, fh)
     meta = {"features": feat_cols, "categorical": cat_cols, "models": model_files, "calibrator": "calibrator.pkl",
             "learner": getattr(a, "learner", "lgb"),
+            "freq_rate": os.environ.get("AMLC_FREQ_RATE", "0"),
             "decode": {"min_prob": a.min_prob, "max_k": a.max_k, "threshold_oof": t_oof},
             "variant": metrics["headline"], "holdout_country": holdout, "train_config": vars(a)}
     with open(os.path.join(a.out_dir, "features.json"), "w") as fh:
