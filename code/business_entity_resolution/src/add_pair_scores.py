@@ -602,10 +602,10 @@ def main(argv=None) -> dict:
     log(f"config: {vars(args)}")
     t = time.time()
     keys = Keys(args.cands, need_country=args.bm25)
-    log(f"keys: {keys.n:,} pairs, {len(keys.s1_vals):,} unique S1 ids, {len(keys.cand_vals):,} unique candidates, "
-        f"countries {keys.ctry_vals.to_pylist()} ({time.time() - t:.1f}s)")
+    timings = {"keys": time.time() - t}
+    log(f"keys: {keys.n:,} pairs, {len(keys.s1_vals):,} unique S1 ids, {len(keys.cand_vals):,} unique "
+        f"candidates, countries {keys.ctry_vals.to_pylist()} ({_rate(keys.n, timings['keys'])})")
     new_cols: dict = {}
-    timings = {}
     if args.emb_dir:
         t = time.time()
         new_cols.update(run_embeddings(keys, args))
