@@ -69,6 +69,13 @@ Within-country reference: 0.9750. **Implication for France:** an unseen country 
 - Pair probabilities for submission 1 regenerated (same model/cands) with `--save-probs` → `/data/amlc/output_dense_1fold_probs/pair_probs.parquet` (log `predict_1fold_probs.log`).
 - **Handover:** the old chat's fine-tune agent was stopped at 12:02 IST; this session alone launches HF jobs now.
 
+### 3c-2. Fine-tune chain progress (takeover session, 25 Sep)
+- Fine-tune job 6ab609496b030d633f690634 COMPLETED 12:34 IST; val loss 2.4727 → 0.00767 (25%) → 0.00557 → 0.00445 → **0.00392**; final = `Arushhh/amlc-e5-ft` commit af8ae184cce6e6cad37d8ad5ef53d158c9c84b96 (branch `final`).
+- Eval job 6ab61e7952d0dbd7f1d8ea3c (a100) COMPLETED 12:46 IST, results `eval/results_ft/`. **Gate passed.** R@20 US 0.9883→**0.9990**, India 0.9725→**0.9995** (India empty-address 0.435→1.000, rename 0.973→0.999). Single-cosine macro F0.5 US 0.9595→**0.9629**, India 0.9378→**0.9678**; e5ft+tfidf ensemble US 0.9846, India 0.9802. (This run's zero-shot F0.5 is lower than the older reference .965/.945 — config differs; same-run comparison is the valid one.)
+- Launch failures fixed: L4 container fault (HF side); `hf` CLI used before install in ft_launch_step34.sh; private model not loaded without token in eval (pre-download with token now, same in encode_e5_ft.py). Launch job loops in bash, not zsh (zsh does not word-split `set -- $spec`).
+- Encode jobs (a100-large, 12:51 IST): A = 6ab621086b030d633f690890 (s1,s2,s3), B = 6ab621086b030d633f690892 (t1,t2,t3) → `emb_ft/`.
+- dense_ft_retrieval.sh now takes SPLITS=train|test: launch train when A is done, test when B is done.
+
 ### 3c. e5 fine-tune status at hand-off
 Triplets prepared and uploaded (`ft/train_triplets.parquet`, `ft/train_s1_ids.parquet` = S1 ids used for fine-tuning; **exclude these ids from fusion-model evaluation folds when fine-tuned cosines are used**). HF job `6ab609496b030d633f690634` (a100-large) running since ~11:10 IST. The GPU agent that owns the chain reports into the OLD chat session; the new session should instead check `hf jobs inspect 6ab609496b030d633f690634`, the model repo `Arushhh/amlc-e5-ft`, and `emb_ft/` files on `Arushhh/amlc-work`.
 

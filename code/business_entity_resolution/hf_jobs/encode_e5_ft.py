@@ -110,8 +110,11 @@ def main():
 
     from sentence_transformers import SentenceTransformer
     t = time.time()
-    model = SentenceTransformer(MODEL, device='cuda', model_kwargs={'torch_dtype': torch.float16}, token=TOKEN,
-                                revision=MODEL_REVISION)
+    # private repo: fetch the exact revision with an explicit token, then load from the local copy
+    mpath = MODEL if os.path.isdir(MODEL) else snapshot_download(MODEL, revision=MODEL_REVISION, token=TOKEN,
+                                                                 local_dir=f'{WORK}/model')
+    log('model files', sorted(os.listdir(mpath)))
+    model = SentenceTransformer(mpath, device='cuda', model_kwargs={'torch_dtype': torch.float16})
     model.eval()
     pdt = next(model.parameters()).dtype
     if pdt != torch.float16:
