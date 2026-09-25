@@ -7,8 +7,12 @@ import os, sys, time, subprocess, numpy as np, polars as pl, pyarrow as pa, pyar
 from huggingface_hub import snapshot_download, HfApi
 TOK = os.environ['HF_TOKEN']; REPO = 'Arushhh/amlc-work'; W = '/workspace/fr'; T0 = time.time()
 def log(*a): print(f'[{time.strftime("%H:%M:%S")} +{time.time()-T0:5.0f}s]', *a, flush=True)
+ENC = {'zs': ('intfloat/multilingual-e5-large', None), 'ft': ('Arushhh/amlc-e5-ft', 'af8ae184cce6e6cad37d8ad5ef53d158c9c84b96'),
+       'w50': ('WISE', 0.5)}
+DIRS = {'zs': 'emb', 'ft': 'emb_ft', 'w50': 'emb_w50'}
+ENC = {k: v for k, v in ENC.items() if k in os.environ.get('ENCODERS', 'zs,ft').split(',')}
 pats = ['frsyn/norm/*', 'code/scripts/dense_retrieval.py'] + [f'norm/{t}.parquet' for t in ('t1', 't2', 't3')] + \
-       [f'{d}/e5_{v}/{t}{e}' for d in ('emb', 'emb_ft') for v in ('full', 'name') for t in ('t1', 't2', 't3') for e in ('.npy', '_ids.parquet')]
+       [f'{d}/e5_{v}/{t}{e}' for d in sorted({'emb'} | {DIRS[k] for k in ENC}) for v in ('full', 'name') for t in ('t1', 't2', 't3') for e in ('.npy', '_ids.parquet')]
 snapshot_download(REPO, repo_type='dataset', local_dir=f'{W}/in', allow_patterns=pats, token=TOK, max_workers=16); log('downloaded')
 syn = {s: pl.read_parquet(f'{W}/in/frsyn/norm/sy{s}.parquet', columns=['entity_id', 'country', 'raw_name', 'raw_address']) for s in ('2', '3')}
 def texts(df, variant):
@@ -19,12 +23,20 @@ def texts(df, variant):
     return out
 import torch
 from sentence_transformers import SentenceTransformer
-ENC = {'zs': ('intfloat/multilingual-e5-large', None), 'ft': ('Arushhh/amlc-e5-ft', 'af8ae184cce6e6cad37d8ad5ef53d158c9c84b96')}
-DIRS = {'zs': 'emb', 'ft': 'emb_ft'}
 synvec = {}
 for enc, (mid, rev) in ENC.items():
-    path = mid if rev is None else snapshot_download(mid, revision=rev, token=TOK, local_dir=f'{W}/m_{enc}')
-    m = SentenceTransformer(path, device='cuda', model_kwargs={'torch_dtype': torch.float16}); m.eval()
+    if mid == 'WISE':  # (1-a)*stock + a*final fine-tune, same recipe as encode_e5_ft.py WISE_ALPHA
+        pf = snapshot_download('Arushhh/amlc-e5-ft', revision='af8ae184cce6e6cad37d8ad5ef53d158c9c84b96', token=TOK, local_dir=f'{W}/m_ftw')
+        m = SentenceTransformer('intfloat/multilingual-e5-large', device='cuda', model_kwargs={'torch_dtype': torch.float32})
+        f32 = SentenceTransformer(pf, device='cuda', model_kwargs={'torch_dtype': torch.float32}); sb, sf = m.state_dict(), f32.state_dict()
+        with torch.no_grad():
+            for k, v in m.state_dict().items():
+                if v.is_floating_point(): v.copy_((1 - rev) * sb[k] + rev * sf[k])
+        m = m.half(); del f32
+    else:
+        path = mid if rev is None else snapshot_download(mid, revision=rev, token=TOK, local_dir=f'{W}/m_{enc}')
+        m = SentenceTransformer(path, device='cuda', model_kwargs={'torch_dtype': torch.float16})
+    m.eval()
     for v, L in (('full', 80), ('name', 32)):
         m.max_seq_length = L
         for s in ('2', '3'):
