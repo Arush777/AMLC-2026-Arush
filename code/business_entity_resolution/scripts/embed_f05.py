@@ -4,24 +4,28 @@ For each model: cosine top-50 per query -> isotonic calibration (fit on fold A e
 Runs on the L4 box: /opt/pytorch/bin/python embed_f05.py"""
 import os, sys, time, json, re, unicodedata, gc
 import numpy as np, pandas as pd, torch, duckdb
-sys.path.insert(0, '/opt/dlami/nvme/amlc/code')
+sys.path.insert(0, os.environ.get('AMLC_BASE','/opt/dlami/nvme/amlc')+'/code')
 from src.decode import best_subset
 from src.metric import f05_entity
 from sklearn.isotonic import IsotonicRegression
-BASE='/opt/dlami/nvme/amlc'; CACHE=f'{BASE}/embed_eval_cache'; SC=f'{BASE}/embed_f05_cache'; os.makedirs(SC, exist_ok=True)
+BASE=os.environ.get('AMLC_BASE','/opt/dlami/nvme/amlc'); CACHE=f'{BASE}/embed_eval_cache'; SC=f'{BASE}/embed_f05_cache'; os.makedirs(SC, exist_ok=True)
 N_SING=400; K=50; SEED=7; dev='cuda' if torch.cuda.is_available() else 'cpu'
 def log(*a): print(f"[{time.strftime('%H:%M:%S')}]", *a, flush=True)
 ev=pd.read_parquet(f'{BASE}/parquet/embed_eval_set.parquet')
 MODELS={'bge-m3':dict(hf='BAAI/bge-m3',dtype=torch.float16,qp=None,dp=None),
         'e5-large':dict(hf='intfloat/multilingual-e5-large',dtype=torch.float16,qp='query: ',dp='query: '),
         'qwen3-0.6b':dict(hf='Qwen/Qwen3-Embedding-0.6B',dtype=torch.bfloat16,qp_name='query',dp=None,left=True),
-        'qwen3-4b':dict(hf='Qwen/Qwen3-Embedding-4B',dtype=torch.bfloat16,qp_name='query',dp=None,left=True)}
+        'qwen3-4b':dict(hf='Qwen/Qwen3-Embedding-4B',dtype=torch.bfloat16,qp_name='query',dp=None,left=True),
+        'e5-ft':dict(hf=os.environ.get('FT_MODEL','Arushhh/amlc-e5-ft'),dtype=torch.float16,qp='query: ',dp='query: ')}  # fine-tuned e5-large
 avail=[k for k in MODELS if os.path.exists(f'{CACHE}/{k}__full.npy')]; log("cached models:", avail)
 # ---- singleton queries (real S1 entities with no matches), per country
-con=duckdb.connect(f'{BASE}/amlc.duckdb', read_only=True); con.execute("SET memory_limit='8GB'; SET threads=4")
-sing=con.execute(f"""SELECT x.entity_id, x.business_name, x.business_address, x.country FROM gt g JOIN s1 x ON x.entity_id=g.source1_entity_id
+if os.environ.get('SING_PARQUET'):  # same sample, pre-computed with the query below (e.g. for an HF job without amlc.duckdb)
+    sing=pd.read_parquet(os.environ['SING_PARQUET'])
+else:
+  con=duckdb.connect(f'{BASE}/amlc.duckdb', read_only=True); con.execute("SET memory_limit='8GB'; SET threads=4")
+  sing=con.execute(f"""SELECT x.entity_id, x.business_name, x.business_address, x.country FROM gt g JOIN s1 x ON x.entity_id=g.source1_entity_id
   WHERE g.matched_entity_ids='' AND x.country IN ('US','India') QUALIFY row_number() OVER (PARTITION BY x.country ORDER BY hash(x.entity_id||'sing{SEED}'))<={N_SING}""").df()
-con.close()
+  con.close()
 sing['text_full']=np.where(sing.business_address.str.strip().str.len()>0, sing.business_name.str.strip()+' | '+sing.business_address.str.strip(), sing.business_name.str.strip())
 log("singletons:", sing.country.value_counts().to_dict())
 def encode_singletons(key):
@@ -117,6 +121,7 @@ for c in ['US','India']:
     if 'e5-large' in sims: ens['ens:e5+tfidf']=ensemble(['e5-large','tfidf-char3'])
     if 'e5-large' in sims and 'qwen3-4b' in sims: ens['ens:e5+qwen4b']=ensemble(['e5-large','qwen3-4b'])
     if 'e5-large' in sims and 'bge-m3' in sims: ens['ens:e5+bge+tfidf']=ensemble(['e5-large','bge-m3','tfidf-char3'])
+    if 'e5-ft' in sims: ens['ens:e5ft+tfidf']=ensemble(['e5-ft','tfidf-char3'])
     sims.update(ens)
     for key,(v,i) in sims.items():
         cand_ids=pool_ids[i]; cand_lab=np.array([[1.0 if cid in truth[all_q[r]] else 0.0 for cid in cand_ids[r]] for r in range(len(all_q))],dtype=np.float32)

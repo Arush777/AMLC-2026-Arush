@@ -1,0 +1,17 @@
+# Pinned to the versions used on the AWS r7i.4xlarge box (Python 3.12) and the HF A100 jobs.
+numpy==2.5.3
+pandas==3.0.6
+polars==1.44.2
+pyarrow==25.0.1
+duckdb==1.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+rapidfuzz==3.14.6
+lightgbm==4.7.0
+sparse-dot-topn==1.2.0
+huggingface_hub==2.0.0
+tqdm==4.67.1
+# GPU stages (HF Jobs, a100-large): encoding and dense retrieval
+torch==2.5.1
+transformers==4.51.3
+sentence-transformers==4.1.0

@@ -33,7 +33,7 @@ import torch
 import torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 
-BASE = "/opt/dlami/nvme/amlc"
+BASE = os.environ.get("AMLC_BASE", "/opt/dlami/nvme/amlc")
 DB = f"{BASE}/amlc.duckdb"
 AUDIT = f"{BASE}/parquet/pair_audit.parquet"
 S3 = "s3://amlc-2026-478982785786/ckpt/embed_eval/"
@@ -58,6 +58,9 @@ MODELS = {
     "qwen3-4b": dict(hf="Qwen/Qwen3-Embedding-4B", dtype="bfloat16", bs=64,
                      q_prompt_name="query", d_prompt=None, left_pad=True,
                      name_variant=True, inst_variant=True),
+    # contrastively fine-tuned e5-large (hf_jobs/train_e5_ft.py; private repo, loaded with HF_TOKEN)
+    "e5-ft": dict(hf=os.environ.get("FT_MODEL", "Arushhh/amlc-e5-ft"), dtype="float16", bs=256,
+                  q_prompt="query: ", d_prompt="query: "),
 }
 ENS = ("bge-m3", "qwen3-4b")
 
@@ -212,7 +215,11 @@ def load_model(cfg):
         m = SentenceTransformer(cfg["hf"], **kw)
     except TypeError:
         kw.pop("processor_kwargs", None)
-        m = SentenceTransformer(cfg["hf"], **kw)
+        try:
+            m = SentenceTransformer(cfg["hf"], **kw)
+        except TypeError:  # older transformers only know torch_dtype
+            kw["model_kwargs"] = {"torch_dtype": dt}
+            m = SentenceTransformer(cfg["hf"], **kw)
     if next(m.parameters()).dtype != dt:
         m = m.to(dt)
     if cfg.get("left_pad"):
