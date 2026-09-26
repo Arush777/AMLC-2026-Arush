@@ -1,0 +1,18 @@
+import sys, polars as pl
+SET = [1, 2, 3, 4, 5, 7, 9, 11, 13, 21]
+D = pl.read_parquet("work/desc_fr_test.parquet", columns=["s1_id", "cand_id", "dno", "near", "add", "drop", "aempty_2"])
+R = pl.read_parquet("work/roles_fr_test.parquet")
+Ra = R.filter(pl.col("kind") == "add").select("t", pl.col("score").alias("sa"), pl.col("n0").alias("a_n0"), pl.col("nS").alias("a_nS"))
+P = pl.read_parquet(sys.argv[1], columns=["s1_id", "cand_id", "cal", "selected"])
+X = D.filter(pl.col("near") & (pl.col("dno") == 0) & ~pl.col("aempty_2")).join(P, on=["s1_id", "cand_id"])
+X = X.with_columns(na=pl.col("add").list.len(), nd=pl.col("drop").list.len())
+print("A1 same-number pairs by (#added, #dropped): n, accept")
+print(X.group_by(pl.col("na").clip(upper_bound=3), pl.col("nd").clip(upper_bound=3)).agg(pl.len(), pl.col("selected").mean().round(4), pl.col("cal").mean().round(4)).sort("na", "nd").rows())
+pl.Config(tbl_rows=40, tbl_width_chars=200)
+one = X.filter((pl.col("na") == 1) & (pl.col("nd") == 0)).with_columns(t=pl.col("add").list.first()).join(Ra, on="t", how="left")
+print("pure single-token additions at the same number: top tokens")
+print(one.group_by("t").agg(pl.len(), pl.col("selected").mean().round(3).alias("acc"), pl.col("sa").first().round(2), pl.col("a_n0").first(), pl.col("a_nS").first()).sort("len", descending=True).head(30))
+sw = X.filter((pl.col("na") == 1) & (pl.col("nd") == 1)).with_columns(ta=pl.col("add").list.first(), td=pl.col("drop").list.first())
+print("single swaps at the same number: top (dropped -> added)")
+print(sw.group_by("td", "ta").agg(pl.len(), pl.col("selected").mean().round(3).alias("acc")).sort("len", descending=True).head(25))
+print("swaps total", sw.height, "accepted", sw["selected"].sum())

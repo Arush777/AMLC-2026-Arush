@@ -1,0 +1,30 @@
+"""Verify F6 test qi/di mapping: qi = row in concat(test_source2, test_source3), di = row in test_source1."""
+import polars as pl, numpy as np, time
+T0=time.time()
+RAW="/home/arush/amlc_ws/raw/dataset/test"
+W="/home/arush/amlc_ws/agents/r2/f6plus/work"
+def rd(p): return pl.read_csv(p, separator="\t", quote_char=None, infer_schema=False, missing_utf8_is_empty_string=True)
+t1=rd(f"{RAW}/test_source1.tsv"); t2=rd(f"{RAW}/test_source2.tsv"); t3=rd(f"{RAW}/test_source3.tsv")
+q=pl.concat([t2.with_columns(pl.lit(2).alias("src")), t3.with_columns(pl.lit(3).alias("src"))]).with_row_index("qi").with_columns(pl.col("qi").cast(pl.Int32))
+d=t1.with_row_index("di").with_columns(pl.col("di").cast(pl.Int32))
+q.select("qi","entity_id","src","country").write_parquet(f"{W}/test_qmap.parquet")
+d.select("di","entity_id","country").write_parquet(f"{W}/test_dmap.parquet")
+print("rows q", q.height, "d", d.height, time.time()-T0)
+ce=pl.read_parquet("/home/arush/amlc_ws/f6/models/reranker_bgerr_full/test_ce.parquet")
+print("ce qi max", ce["qi"].max(), "di max", ce["di"].max(), "n qi", ce["qi"].n_unique())
+m=pl.read_csv("/home/arush/amlc_ws/amlc-scored/AMLC_F6_matching_results.tsv", separator="\t", infer_schema=False, quote_char=None, missing_utf8_is_empty_string=True)
+m=m.with_columns(pl.col("matched_entity_ids").str.split(",")).explode("matched_entity_ids").filter(pl.col("matched_entity_ids")!="")
+m=m.select(pl.col("source1_entity_id").alias("s1"), pl.col("matched_entity_ids").alias("v"))
+print("F6 pairs", m.height)
+m=m.join(d.select(pl.col("entity_id").alias("s1"),"di","country"), on="s1").join(q.select(pl.col("entity_id").alias("v"),"qi"), on="v")
+print("F6 pairs mapped", m.height)
+ce=ce.with_columns(pl.col("ce").rank("ordinal",descending=True).over("qi").alias("rk"))
+j=m.join(ce, on=["qi","di"], how="left")
+for c in ["US","India","France"]:
+    jj=j.filter(pl.col("country")==c)
+    print(c, "F6 pairs", jj.height, "in test_ce cands", jj["ce"].is_not_null().mean(), "rank1 by bgerr", (jj["rk"]==1).mean())
+# country consistency: vendor country == s1 country for cand pairs (sample)
+s=ce.sample(200000, seed=1).join(q.select("qi",pl.col("country").alias("cq")),on="qi").join(d.select("di",pl.col("country").alias("cd")),on="di")
+print("cand country agree", (s["cq"]==s["cd"]).mean())
+m.write_parquet(f"{W}/f6_sub_pairs.parquet")
+print("done", time.time()-T0)

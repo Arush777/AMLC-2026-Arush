@@ -1,0 +1,309 @@
+<title>AMLC 0.9892 Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{
+  --paper:#F5F7FA;--ink:#16202C;--muted:#596474;--line:#8C96A3;--rule-line:#D5DBE3;
+  --f6f:#E4EAF3;--f6s:#4E6690;--f6z:#EEF2F8;
+  --of:#FBE8C8;--os:#A3620A;--oz:#FDF4E6;
+  --rf:#DEF0E4;--rs:#2E7648;--rz:#EEF7F1;
+  --xf:#F7E0DC;--xs:#A63F2E;
+  --iof:#FFFFFF;--ios:#778293;
+  --outf:#16202C;--outk:#F5F7FA;
+  --sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#10151B;--ink:#E5EAF1;--muted:#9BA6B5;--line:#6C7786;--rule-line:#2A323D;
+    --f6f:#1B2535;--f6s:#8AA5D0;--f6z:#141C28;
+    --of:#36260F;--os:#E3A24A;--oz:#1E1710;
+    --rf:#142A1D;--rs:#6CC08D;--rz:#101F16;
+    --xf:#2F1815;--xs:#E8806F;
+    --iof:#171D25;--ios:#7E8A99;
+    --outf:#E5EAF1;--outk:#10151B;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#10151B;--ink:#E5EAF1;--muted:#9BA6B5;--line:#6C7786;--rule-line:#2A323D;
+  --f6f:#1B2535;--f6s:#8AA5D0;--f6z:#141C28;
+  --of:#36260F;--os:#E3A24A;--oz:#1E1710;
+  --rf:#142A1D;--rs:#6CC08D;--rz:#101F16;
+  --xf:#2F1815;--xs:#E8806F;
+  --iof:#171D25;--ios:#7E8A99;
+  --outf:#E5EAF1;--outk:#10151B;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:28px 40px}
+.head{max-width:1080px;margin-inline:auto;display:grid;gap:14px}
+.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,34px);line-height:1.15;text-wrap:balance}
+.lede{margin:0;max-width:68ch;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--rule-line);background:var(--iof);font-variant-numeric:tabular-nums}
+.chip.est{border-color:var(--os);color:var(--os);font-weight:500}
+.chip.top{border-color:var(--xs);color:var(--xs)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:22px;height:14px;border-radius:4px;border:1.5px solid}
+.fig{margin:22px auto 0;max-width:1560px}
+.scroll{overflow-x:auto;border-top:1px solid var(--rule-line);border-bottom:1px solid var(--rule-line);padding-block:14px}
+.scroll svg{display:block;width:100%;min-width:1120px;height:auto}
+figcaption{max-width:1080px;margin:10px auto 0;font-size:13px;color:var(--muted)}
+.foot{max-width:1080px;margin:18px auto 0;font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+svg .t{font:600 13.5px var(--sans);fill:var(--ink)}
+svg .m{font:500 10.5px var(--mono)}
+svg .d{font:400 10.5px var(--sans);fill:var(--muted)}
+svg .bdg{font:600 9.5px var(--sans)}
+svg .n{font:700 10.5px var(--sans);fill:var(--paper)}
+svg .cl{font:700 10.5px var(--sans);letter-spacing:.08em}
+svg .ch{font:700 11px var(--sans);letter-spacing:.14em;fill:var(--muted)}
+svg .lane{font:700 11px var(--sans);letter-spacing:.14em;fill:var(--muted)}
+svg .al{font:500 10px var(--sans);fill:var(--muted)}
+svg .ax{font:400 9.5px var(--mono);fill:var(--muted)}
+</style>
+
+<header class="head">
+  <p class="eyebrow">Amazon ML Challenge 2026 · entity resolution · submission #1</p>
+  <h1>How the 0.9892 submission is built</h1>
+  <p class="lede">Every S1 company receives the S2/S3 vendor records that belong to it. For US and India we keep F6's pipeline and re-decide only the vendors F6 is unsure about, using our Qwen3.5 judge. For France we keep F6's picks and apply label-free rules.</p>
+  <div class="chips">
+    <span class="chip">LB = 0.3827·US + 0.4675·IN + 0.1498·FR</span>
+    <span class="chip est">estimate ≈ 0.9892 (0.9886–0.9894)</span>
+    <span class="chip top">leaderboard top 0.9903</span>
+  </div>
+  <ul class="legend">
+    <li><span class="sw" style="background:var(--f6f);border-color:var(--f6s)"></span>F6 model, reused unchanged</li>
+    <li><span class="sw" style="background:var(--of);border-color:var(--os)"></span>ours: trained or built by us</li>
+    <li><span class="sw" style="background:var(--rf);border-color:var(--rs)"></span>label-free rule that adds pairs</li>
+    <li><span class="sw" style="background:var(--xf);border-color:var(--xs)"></span>label-free rule that removes pairs</li>
+    <li><span class="sw" style="background:var(--iof);border-color:var(--ios)"></span>data and output</li>
+  </ul>
+</header>
+
+<figure class="fig">
+  <div class="scroll"><svg viewBox="0 0 1545 1216" role="img" aria-label="Architecture of submission 1"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--line)"/></marker><marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--os)"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--rs)"/></marker></defs><rect x="900" y="601.0" width="335" height="594.5" rx="10" fill="var(--rz)" stroke="var(--rs)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="912" y="620.0" class="cl" fill="var(--rs)">LABEL-FREE FRANCE RULES</text>
+<rect x="900" y="50" width="335" height="513.0" rx="10" fill="var(--oz)" stroke="var(--os)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="912" y="69" class="cl" fill="var(--os)">RE-DECIDE ONLY WHERE F6 IS UNSURE</text>
+<rect x="428" y="50" width="250" height="442.0" rx="10" fill="var(--f6z)" stroke="var(--f6s)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="440" y="69" class="cl" fill="var(--f6s)">F6 · LISTWISE CROSS-ENCODERS</text><text x="440" y="84" class="d">Each scores vendor + candidate together,</text><text x="440" y="97" class="d">over the whole list plus a &quot;no match&quot;</text><text x="440" y="110" class="d">option.</text>
+<text x="50" y="30" class="ch">INPUT</text><line x1="50" y1="38" x2="200" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<text x="225" y="30" class="ch">RETRIEVE</text><line x1="225" y1="38" x2="405" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<text x="428" y="30" class="ch">RERANK</text><line x1="428" y1="38" x2="678" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<text x="700" y="30" class="ch">MATCH + DECIDE</text><line x1="700" y1="38" x2="880" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<text x="900" y="30" class="ch">ADDED TONIGHT</text><line x1="900" y1="38" x2="1235" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<text x="1262" y="30" class="ch">OUTPUT</text><line x1="1262" y1="38" x2="1527" y2="38" stroke="var(--rule-line)" stroke-width="1"/>
+<rect x="50" y="205" width="150" height="121.0" rx="6" fill="var(--iof)" stroke="var(--ios)" stroke-width="1.3"/>
+<text x="60" y="230.5" class="t">US + India test</text>
+<text x="60" y="246.0" class="t">set</text>
+<text x="60" y="260.0" class="m" fill="var(--ios)">1,473,092 S1</text>
+<text x="60" y="275.5" class="d">companies, plus their</text>
+<text x="60" y="289.0" class="d">S2/S3 vendor records.</text>
+<text x="60" y="302.5" class="d">Each vendor belongs to</text>
+<text x="60" y="316.0" class="d">at most one S1.</text>
+<rect x="225" y="190" width="180" height="133.0" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="235" y="215.5" class="t">e5-small retriever</text>
+<text x="235" y="229.5" class="m" fill="var(--f6s)">top-20 per vendor</text>
+<text x="235" y="243.5" class="m" fill="var(--f6s)">99.5% recall</text>
+<text x="235" y="259.0" class="d">Fine-tuned</text>
+<text x="235" y="272.5" class="d">multilingual-e5-small embeds</text>
+<text x="235" y="286.0" class="d">&quot;name | address&quot;; exact GPU</text>
+<text x="235" y="299.5" class="d">nearest-neighbour search over</text>
+<text x="235" y="313.0" class="d">same-country S1s.</text>
+<rect x="438" y="118" width="230" height="64.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="143.5" class="t">bge-reranker-v2-m3 · 568M</text>
+<text x="448" y="159.0" class="d">Full name + address. Outputs p(this S1),</text>
+<text x="448" y="172.5" class="d">p(another S1) and p(no match).</text>
+<rect x="438" y="189.5" width="230" height="64.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="215.0" class="t">e5-base name specialist</text>
+<text x="448" y="230.5" class="d">Name-only evidence: renames,</text>
+<text x="448" y="244.0" class="d">abbreviations, legal forms.</text>
+<rect x="438" y="261.0" width="230" height="64.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="286.5" class="t">e5-base address specialist</text>
+<text x="448" y="302.0" class="d">Address-only evidence: street, house</text>
+<text x="448" y="315.5" class="d">number, city.</text>
+<rect x="438" y="332.5" width="230" height="64.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="358.0" class="t">e5-small cross-encoder (v1)</text>
+<text x="448" y="373.5" class="d">Earlier reranker, kept as one more</text>
+<text x="448" y="387.0" class="d">opinion.</text>
+<rect x="438" y="404.0" width="230" height="78.0" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="429.5" class="t">String + number features</text>
+<text x="448" y="445.0" class="d">Token ratios, core-name ratio, BM25,</text>
+<text x="448" y="458.5" class="d">house-number match, name popularity</text>
+<text x="448" y="472.0" class="d">(~50).</text>
+<rect x="700" y="150" width="180" height="92.0" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="710" y="175.5" class="t">LightGBM matcher</text>
+<text x="710" y="189.5" class="m" fill="var(--f6s)">255 leaves → p(match)</text>
+<text x="710" y="205.0" class="d">Fuses every reranker score and</text>
+<text x="710" y="218.5" class="d">feature into one probability</text>
+<text x="710" y="232.0" class="d">per vendor–S1 pair.</text>
+<rect x="700" y="292" width="180" height="119.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="710" y="317.5" class="t">Vendor decision rule</text>
+<text x="710" y="331.5" class="m" fill="var(--f6s)">p ≥ 0.50 and</text>
+<text x="710" y="345.5" class="m" fill="var(--f6s)">p − p₂ ≥ 0.30</text>
+<text x="710" y="361.0" class="d">Each vendor joins its best S1</text>
+<text x="710" y="374.5" class="d">only when confident and</text>
+<text x="710" y="388.0" class="d">unambiguous. Caps 5 S2 / 6 S3</text>
+<text x="710" y="401.5" class="d">per S1.</text>
+<rect x="912" y="78" width="311" height="92.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<circle cx="930" cy="99" r="9" fill="var(--os)"/><text x="930" y="103" class="n" text-anchor="middle">1</text>
+<text x="944" y="103.5" class="t">Uncertainty zone</text>
+<text x="944" y="117.5" class="m" fill="var(--os)">598,486 vendor records</text>
+<text x="944" y="133.0" class="d">bge&#x27;s no-match probability between 0.001 and 0.999,</text>
+<text x="944" y="146.5" class="d">or a small top-2 margin. All other vendors keep</text>
+<text x="944" y="160.0" class="d">F6&#x27;s decision.</text>
+<rect x="912" y="184.0" width="311" height="92.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<circle cx="930" cy="205.0" r="9" fill="var(--os)"/><text x="930" y="209.0" class="n" text-anchor="middle">2</text>
+<text x="944" y="209.5" class="t">Qwen3.5-4B + LoRA judge</text>
+<text x="944" y="223.5" class="m" fill="var(--os)">1,072,328 pairs scored</text>
+<text x="944" y="239.0" class="d">LLM fine-tuned by us. Reads both records as text</text>
+<text x="944" y="252.5" class="d">and answers &quot;same company?&quot; for the top-3</text>
+<text x="944" y="266.0" class="d">candidates of each zone vendor.</text>
+<rect x="912" y="290.0" width="311" height="92.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<circle cx="930" cy="311.0" r="9" fill="var(--os)"/><text x="930" y="315.0" class="n" text-anchor="middle">3</text>
+<text x="944" y="315.5" class="t">Combiner A · LightGBM</text>
+<text x="944" y="329.5" class="m" fill="var(--os)">18 features · 2 cross-fitted halves</text>
+<text x="944" y="345.0" class="d">F6&#x27;s p, rank, margin + Qwen logit, rank, margin +</text>
+<text x="944" y="358.5" class="d">bge/e5 scores and no-match probabilities. Trained</text>
+<text x="944" y="372.0" class="d">on F6&#x27;s labelled hold-out.</text>
+<rect x="1038" y="282.0" width="175" height="16" rx="8" fill="var(--paper)" stroke="var(--os)" stroke-width="1"/><text x="1045" y="293.5" class="bdg" fill="var(--os)">hold-out F0.5 0.99029 → 0.99176</text>
+<rect x="912" y="396.0" width="311" height="78.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<circle cx="930" cy="417.0" r="9" fill="var(--os)"/><text x="930" y="421.0" class="n" text-anchor="middle">4</text>
+<text x="944" y="421.5" class="t">U1 set-context prior × 0.5</text>
+<text x="944" y="437.0" class="d">Label-free. Nudges a pair by how its S1&#x27;s confident</text>
+<text x="944" y="450.5" class="d">matches split between S2 and S3, against the</text>
+<text x="944" y="464.0" class="d">generator&#x27;s split.</text>
+<rect x="1053" y="388.0" width="160" height="16" rx="8" fill="var(--paper)" stroke="var(--os)" stroke-width="1"/><text x="1060" y="399.5" class="bdg" fill="var(--os)">hold-out +0.00010 / +0.00016</text>
+<rect x="912" y="488.0" width="311" height="65.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<circle cx="930" cy="509.0" r="9" fill="var(--os)"/><text x="930" y="513.0" class="n" text-anchor="middle">5</text>
+<text x="944" y="513.5" class="t">Zone decision</text>
+<text x="944" y="527.5" class="m" fill="var(--os)">p ≥ 0.65 and margin ≥ 0.40</text>
+<text x="944" y="543.0" class="d">Same caps: 5 S2 / 6 S3 per S1.</text>
+<path d="M946.0 170.0 L946.0 184.0" fill="none" stroke="var(--os)" stroke-width="1.5" marker-end="url(#aho)"/>
+<path d="M946.0 276.0 L946.0 290.0" fill="none" stroke="var(--os)" stroke-width="1.5" marker-end="url(#aho)"/>
+<path d="M946.0 382.0 L946.0 396.0" fill="none" stroke="var(--os)" stroke-width="1.5" marker-end="url(#aho)"/>
+<path d="M946.0 474.0 L946.0 488.0" fill="none" stroke="var(--os)" stroke-width="1.5" marker-end="url(#aho)"/>
+<line x1="40" y1="579.0" x2="1235" y2="579.0" stroke="var(--rule-line)" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="50" y="676.0" width="150" height="105.5" rx="6" fill="var(--iof)" stroke="var(--ios)" stroke-width="1.3"/>
+<text x="60" y="701.5" class="t">France test set</text>
+<text x="60" y="715.5" class="m" fill="var(--ios)">259,452 S1</text>
+<text x="60" y="731.0" class="d">companies. Unseen</text>
+<text x="60" y="744.5" class="d">country: no French</text>
+<text x="60" y="758.0" class="d">labels anywhere in</text>
+<text x="60" y="771.5" class="d">train.</text>
+<rect x="225" y="651.0" width="180" height="134.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="235" y="676.5" class="t">Canonicalise, then</text>
+<text x="235" y="692.0" class="t">retrieve</text>
+<text x="235" y="706.0" class="m" fill="var(--f6s)">same e5-small retriever</text>
+<text x="235" y="721.5" class="d">Fixes France&#x27;s documented</text>
+<text x="235" y="735.0" class="d">noise: région ↔ département</text>
+<text x="235" y="748.5" class="d">swaps, R./BD/PL/AV</text>
+<text x="235" y="762.0" class="d">abbreviations, &quot;(FRANCE)&quot;,</text>
+<text x="235" y="775.5" class="d">&quot;Ets&quot;.</text>
+<rect x="438" y="661.0" width="230" height="91.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="448" y="686.5" class="t">Core-name bge reranker</text>
+<text x="448" y="702.0" class="d">Strips legal forms (SARL, EURL, SASU),</text>
+<text x="448" y="715.5" class="d">country and filler words that never</text>
+<text x="448" y="729.0" class="d">occur in training, then scores name +</text>
+<text x="448" y="742.5" class="d">address.</text>
+<rect x="700" y="659.0" width="180" height="92.5" rx="6" fill="var(--f6f)" stroke="var(--f6s)" stroke-width="1.3"/>
+<text x="710" y="684.5" class="t">France matcher</text>
+<text x="710" y="698.5" class="m" fill="var(--f6s)">LightGBM</text>
+<text x="710" y="712.5" class="m" fill="var(--f6s)">accept p ≥ 0.60</text>
+<text x="710" y="728.0" class="d">F6&#x27;s France picks: 855,255</text>
+<text x="710" y="741.5" class="d">pairs.</text>
+<rect x="912" y="635.0" width="311" height="92.0" rx="6" fill="var(--xf)" stroke="var(--xs)" stroke-width="1.3"/>
+<text x="922" y="660.5" class="t">R1 · drop shifted decoys</text>
+<text x="922" y="674.5" class="m" fill="var(--xs)">−21 pairs</text>
+<text x="922" y="690.0" class="d">Vendor adds a decoy-only word (holding, international,</text>
+<text x="922" y="703.5" class="d">participations, distribution, snc) at house number</text>
+<text x="922" y="717.0" class="d">+1…21 on the same street.</text>
+<rect x="1079" y="627.0" width="134" height="16" rx="8" fill="var(--paper)" stroke="var(--xs)" stroke-width="1"/><text x="1086" y="638.5" class="bdg" fill="var(--xs)">0% true in US/IN labels</text>
+<rect x="912" y="743.0" width="311" height="78.5" rx="6" fill="var(--rf)" stroke="var(--rs)" stroke-width="1.3"/>
+<text x="922" y="768.5" class="t">R4 · unique name, no address</text>
+<text x="922" y="782.5" class="m" fill="var(--rs)">+1,168 pairs</text>
+<text x="922" y="798.0" class="d">Vendor has no address and its core name matches exactly</text>
+<text x="922" y="811.5" class="d">one France S1.</text>
+<rect x="1059" y="735.0" width="154" height="16" rx="8" fill="var(--paper)" stroke="var(--rs)" stroke-width="1"/><text x="1066" y="746.5" class="bdg" fill="var(--rs)">India rehearsal: 90.8% true</text>
+<rect x="912" y="837.5" width="311" height="78.5" rx="6" fill="var(--rf)" stroke="var(--rs)" stroke-width="1.3"/>
+<text x="922" y="863.0" class="t">Key A · invented brand, unique address</text>
+<text x="922" y="877.0" class="m" fill="var(--rs)">+2,130 pairs</text>
+<text x="922" y="892.5" class="d">One-word made-up name at an exact address held by a</text>
+<text x="922" y="906.0" class="d">single S1.</text>
+<rect x="1059" y="829.5" width="154" height="16" rx="8" fill="var(--paper)" stroke="var(--rs)" stroke-width="1"/><text x="1066" y="841.0" class="bdg" fill="var(--rs)">India rehearsal: 98.6% true</text>
+<rect x="912" y="932.0" width="311" height="92.0" rx="6" fill="var(--rf)" stroke="var(--rs)" stroke-width="1.3"/>
+<text x="922" y="957.5" class="t">FILL · noise-word copies</text>
+<text x="922" y="971.5" class="m" fill="var(--rs)">+8,627 pairs</text>
+<text x="922" y="987.0" class="d">Same address; only noise words added (fils, cie,</text>
+<text x="922" y="1000.5" class="d">associés, et, &amp;, services). Our model accepts, F6</text>
+<text x="922" y="1014.0" class="d">rejected.</text>
+<rect x="1038" y="924.0" width="175" height="16" rx="8" fill="var(--paper)" stroke="var(--rs)" stroke-width="1"/><text x="1045" y="935.5" class="bdg" fill="var(--rs)">labelled pattern: 96–98.5% true</text>
+<rect x="912" y="1040.0" width="311" height="78.5" rx="6" fill="var(--rf)" stroke="var(--rs)" stroke-width="1.3"/>
+<text x="922" y="1065.5" class="t">DEV · &quot;développement&quot; copies</text>
+<text x="922" y="1079.5" class="m" fill="var(--rs)">+4,360 pairs</text>
+<text x="922" y="1095.0" class="d">Same address with &quot;développement&quot; added in the copy</text>
+<text x="922" y="1108.5" class="d">pattern.</text>
+<rect x="912" y="1134.5" width="311" height="51.0" rx="6" fill="var(--rf)" stroke="var(--rs)" stroke-width="1.3"/>
+<text x="922" y="1160.0" class="t">One parent per vendor + caps</text>
+<text x="922" y="1175.5" class="d">≤ 5 S2 / 6 S3 / 11 matches per S1.</text>
+<path d="M946.0 727.0 L946.0 743.0" fill="none" stroke="var(--rs)" stroke-width="1.5" marker-end="url(#ahr)"/>
+<path d="M946.0 821.5 L946.0 837.5" fill="none" stroke="var(--rs)" stroke-width="1.5" marker-end="url(#ahr)"/>
+<path d="M946.0 916.0 L946.0 932.0" fill="none" stroke="var(--rs)" stroke-width="1.5" marker-end="url(#ahr)"/>
+<path d="M946.0 1024.0 L946.0 1040.0" fill="none" stroke="var(--rs)" stroke-width="1.5" marker-end="url(#ahr)"/>
+<path d="M946.0 1118.5 L946.0 1134.5" fill="none" stroke="var(--rs)" stroke-width="1.5" marker-end="url(#ahr)"/>
+<rect x="438" y="922.0" width="450" height="92.0" rx="6" fill="var(--of)" stroke="var(--os)" stroke-width="1.3"/>
+<text x="448" y="947.5" class="t">Our France model v2 · source of FILL only</text>
+<text x="448" y="961.5" class="m" fill="var(--os)">e5 top-50 → features → LightGBM → isotonic → F0.5 decoder</text>
+<text x="448" y="977.0" class="d">Mechanism features (house-number shift, decoy and noise word roles), a French bge</text>
+<text x="448" y="990.5" class="d">cross-encoder and the Qwen3.5 judge. Its own France scored below F6 on the</text>
+<text x="448" y="1004.0" class="d">leaderboard, so tonight it only proposes FILL pairs.</text>
+<text transform="translate(24 314) rotate(-90)" class="lane" text-anchor="middle">US + INDIA · 85% OF THE SCORE</text>
+<text transform="translate(24 893) rotate(-90)" class="lane" text-anchor="middle">FRANCE · 15% OF THE SCORE</text>
+<rect x="1262" y="489.0" width="265" height="155.5" rx="6" fill="var(--iof)" stroke="var(--ios)" stroke-width="1.3"/>
+<text x="1272" y="514.5" class="t">Assemble + check</text>
+<text x="1272" y="528.5" class="m" fill="var(--ios)">US/IN ← combiner A + U1</text>
+<text x="1272" y="542.5" class="m" fill="var(--ios)">4,988,205 pairs</text>
+<text x="1272" y="556.5" class="m" fill="var(--ios)">France ← F6 picks + rules</text>
+<text x="1272" y="570.5" class="m" fill="var(--ios)">871,519 pairs</text>
+<text x="1272" y="598" class="d"><tspan fill="var(--rs)" font-weight="700">✓</tspan> 1,732,544 S1 rows</text>
+<text x="1272" y="612" class="d"><tspan fill="var(--rs)" font-weight="700">✓</tspan> no vendor used twice</text>
+<text x="1272" y="626" class="d"><tspan fill="var(--rs)" font-weight="700">✓</tspan> ≤ 11 per S1, per-source caps</text>
+<text x="1272" y="640" class="d"><tspan fill="var(--rs)" font-weight="700">✓</tspan> official validator: PASS</text>
+<rect x="1262" y="674.5" width="265" height="77.5" rx="6" fill="var(--outf)" stroke="var(--outf)" stroke-width="1.3"/>
+<text x="1272" y="700.0" class="t" fill="var(--outk)">Submission #1</text>
+<text x="1272" y="714.0" class="m" fill="var(--outk)">matching_results_</text>
+<text x="1272" y="728.0" class="m" fill="var(--outk)">SUB1_Au1_FRf6repro.tsv</text>
+<text x="1272" y="742.0" class="m" fill="var(--outk)">md5 6fec4715…3d210d00</text>
+<path d="M1394.5 644.5 L1394.5 674.5" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M1394.5 752.0 L1394.5 782.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1262" y="782.0" width="265" height="215" rx="6" fill="var(--iof)" stroke="var(--ios)" stroke-width="1.3"/><text x="1272" y="803.0" class="t">Estimated leaderboard</text>
+<text x="1272" y="841.0" class="d">F6 measured</text><text x="1396" y="841.0" class="m" text-anchor="end" fill="var(--f6s)">0.98725</text><rect x="1404.0" y="832.0" width="13.3" height="11" rx="2" fill="var(--f6s)"/>
+<text x="1272" y="862.0" class="d">+ combiner A</text><text x="1396" y="862.0" class="m" text-anchor="end" fill="var(--os)">+0.0012</text><rect x="1417.3" y="853.0" width="35.4" height="11" rx="2" fill="var(--os)"/>
+<text x="1272" y="883.0" class="d">+ U1 prior</text><text x="1396" y="883.0" class="m" text-anchor="end" fill="var(--os)">+0.0001</text><rect x="1452.6" y="874.0" width="2.9" height="11" rx="2" fill="var(--os)"/>
+<text x="1272" y="904.0" class="d">+ France rules</text><text x="1396" y="904.0" class="m" text-anchor="end" fill="var(--rs)">+0.0006</text><rect x="1455.6" y="895.0" width="17.7" height="11" rx="2" fill="var(--rs)"/>
+<text x="1272" y="925.0" class="d">= #1</text><text x="1396" y="925.0" class="m" text-anchor="end" fill="var(--ink)">≈0.9892</text><rect x="1404.0" y="916.0" width="69.3" height="11" rx="2" fill="var(--ink)"/>
+<text x="1272" y="948.0" class="d">likely</text><text x="1396" y="948.0" class="ax" text-anchor="end" fill="var(--ink)">0.9886–0.9894</text><line x1="1457.1" y1="944.0" x2="1480.6" y2="944.0" stroke="var(--ink)" stroke-width="1.5"/><line x1="1457.1" y1="939.0" x2="1457.1" y2="949.0" stroke="var(--ink)" stroke-width="1.5"/><line x1="1480.6" y1="939.0" x2="1480.6" y2="949.0" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="1507.2" y1="822.0" x2="1507.2" y2="955.0" stroke="var(--xs)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="1511.2" y="817.0" class="al" text-anchor="end" fill="var(--xs)">LB top 0.9903</text>
+<text x="1409.9" y="971.0" class="ax" text-anchor="middle">.987</text><line x1="1409.9" y1="957.0" x2="1409.9" y2="961.0" stroke="var(--line)"/>
+<text x="1439.4" y="971.0" class="ax" text-anchor="middle">.988</text><line x1="1439.4" y1="957.0" x2="1439.4" y2="961.0" stroke="var(--line)"/>
+<text x="1468.8" y="971.0" class="ax" text-anchor="middle">.989</text><line x1="1468.8" y1="957.0" x2="1468.8" y2="961.0" stroke="var(--line)"/>
+<text x="1498.3" y="971.0" class="ax" text-anchor="middle">.990</text><line x1="1498.3" y1="957.0" x2="1498.3" y2="961.0" stroke="var(--line)"/>
+<text x="1272" y="988.0" class="d">LB = 0.3827·US + 0.4675·IN + 0.1498·FR</text>
+<path d="M200.0 265.5 L225.0 256.5" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M405.0 256.5 L428.0 256.5" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M678.0 196.0 L689.0 196.0 L689.0 196.0 L700.0 196.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M790.0 242.0 L790.0 292.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M880.0 351.8 L896.0 351.8 L896.0 124.0 L912.0 124.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<text transform="translate(889 238) rotate(-90)" class="al" text-anchor="middle">F6 p · scores · decisions</text>
+<path d="M1223.0 520.5 L1248.0 520.5 L1248.0 513.0 L1262.0 513.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M1223.0 1160.0 L1248.0 1160.0 L1248.0 604.5 L1262.0 604.5" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M200.0 728.8 L225.0 728.8" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M405.0 718.2 L431.0 718.2 L431.0 706.8 L438.0 706.8" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M668.0 706.8 L689.0 706.8 L689.0 705.2 L700.0 705.2" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M880.0 705.2 L890.0 705.2 L890.0 681.0 L912.0 681.0" fill="none" stroke="var(--line)" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M888.0 968.0 L893.0 968.0 L893.0 978.0 L912.0 978.0" fill="none" stroke="var(--os)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aho)"/></svg></div>
+  <figcaption>Read left to right. Top lane: US + India. Bottom lane: France. Numbers on the right are measured on labelled data or estimated for the leaderboard.</figcaption>
+</figure>
+
+<p class="foot">~/amlc_ws/heur/subs/matching_results_SUB1_Au1_FRf6repro.tsv · md5 6fec4715eeb05bc4332e345d3f210d00 · validator PASS · 26 Sep 2026, 19:31 IST</p>

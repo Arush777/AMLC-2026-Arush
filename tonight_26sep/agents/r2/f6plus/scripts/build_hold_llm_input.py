@@ -1,0 +1,23 @@
+import polars as pl
+W="/home/arush/amlc_ws/agents/r2/f6plus/work"; N="/home/arush/amlc_ws/blocks/norm"
+X = pl.read_parquet(f"{W}/hold_V_ce.parquet")
+top = pl.read_parquet(f"{W}/hold_top.parquet")
+pz = top.filter(((pl.col("p") >= 0.005) & (pl.col("p") < 0.995)) | ((pl.col("p") >= 0.5) & pl.col("lowmargin"))).select("qi")
+t1 = X.filter(pl.col("ce2_rank") == 1).select("qi", pl.col("ce2_pnull").alias("pn1"))
+t2 = X.filter(pl.col("ce2_rank") == 2).select("qi", pl.col("ce2_pnull").alias("pn2"))
+T = t1.join(t2, on="qi", how="left").with_columns(pl.col("pn2").fill_null(0.0))
+xz = T.filter(((pl.col("pn1") >= 0.001) & (pl.col("pn1") < 0.999)) | ((pl.col("pn1") >= 0.3) & (pl.col("pn1") - pl.col("pn2") < 0.5))).select("qi")
+Z = pl.concat([pz, xz]).unique()
+P = X.join(Z, on="qi").filter((pl.col("ce2_rank") <= 3) | (pl.col("p_rank") <= 3)).select("qi", "di")
+print("zone records", Z.height, "pairs", P.height)
+pm = pl.read_parquet(f"{W}/pool_map.parquet").select("qi", pl.col("entity_id").alias("vid"))
+sm = pl.read_parquet(f"{W}/s1train_map.parquet").select("di", pl.col("entity_id").alias("sid"))
+def texts(tabs):
+    d = pl.concat([pl.read_parquet(f"{N}/{t}.parquet", columns=["entity_id", "raw_name", "raw_address"]) for t in tabs])
+    a = pl.col("raw_address").fill_null("").str.strip_chars(); n = pl.col("raw_name").fill_null("").str.strip_chars()
+    return d.select("entity_id", pl.when(a != "").then(n + " | " + a).otherwise(n).alias("text"))
+ta = texts(["s1"]).rename({"entity_id": "sid", "text": "text_a"}); tb = texts(["s2", "s3"]).rename({"entity_id": "vid", "text": "text_b"})
+P = P.join(pm, on="qi").join(sm, on="di").join(ta, on="sid", how="left").join(tb, on="vid", how="left")
+print("missing texts", P["text_a"].null_count(), P["text_b"].null_count())
+P = P.select("qi", "di", "text_a", "text_b").sort("qi", "di")
+P.write_parquet(f"{W}/hold_llm_in.parquet"); print(P.head(3))
