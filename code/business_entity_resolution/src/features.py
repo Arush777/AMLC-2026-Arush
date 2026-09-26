@@ -112,6 +112,16 @@ BLOCK_SIMS = ["sim_name", "sim_nameaddr", "sim_addr", "sim_word", "sim_e5_full",
               "sim_ce", "sim_ce_rank", "sim_ce_gap"]
 BLOCK_FLAGS = ["f_name", "f_nameaddr", "f_addr", "f_word"]            # optional
 BLOCK_RANKS = ["rank_name", "rank_nameaddr", "rank_addr", "rank_word", "rank_rev"]  # optional
+# Optional precomputed pair features carried from the candidate table: every numeric column whose name
+# starts with MX_PREFIX (e.g. scripts/mech_features.py) is appended after BLOCK_SIMS, in table order;
+# null / NaN -> NaN. Tables without such columns give exactly the features above.
+MX_PREFIX = "mx_"
+
+
+def mx_columns(cands) -> list:
+    """Numeric candidate-table columns carried as features (name starts with MX_PREFIX), in table order."""
+    schema = cands.schema if isinstance(cands, (pl.DataFrame, pl.LazyFrame)) else _to_polars(cands).schema
+    return [n for n, t in schema.items() if n.startswith(MX_PREFIX) and (t.is_numeric() or t == pl.Boolean)]
 COMPETITION_FEATURES = [
     "c_base",
     "c_s1_rank", "c_s1_gap", "c_s1_margin", "c_s1_n70", "c_s1_n",
@@ -561,8 +571,9 @@ def build_features(cands, s1_norm, pool_norm, idf_tables: dict, *, n_jobs: int |
     s1t, pt = _to_arrow(s1_norm), _to_arrow(pool_norm)
     c = _to_polars(cands)
     present = set(c.columns)
+    mx = mx_columns(c)
     need = ["s1_id", "cand_id"] + [x for x in ["country", "src"] + BLOCK_SIMS + ["from_reverse"]
-                                   + BLOCK_FLAGS + BLOCK_RANKS if x in present]
+                                   + BLOCK_FLAGS + BLOCK_RANKS if x in present] + mx
     c = c.select(need)
 
     # ---- entity id -> row number (vectorised join; order restored by the row index)
@@ -617,7 +628,7 @@ def build_features(cands, s1_norm, pool_norm, idf_tables: dict, *, n_jobs: int |
     _G.clear()
     _G.update(s1_data=s1_data, s1_off=s1_off, pool_data=pool_data, pool_off=pool_off, idf=idf_tables,
               r1_full=r1_all[kpos], r2_full=r2_all[kpos], r1_base=r1_all[bpos], r2_base=r2_all[bpos])
-    num_cols = (PAIR_FEATURES + POOL_FLAG_FEATURES + CONTEXT_FEATURES + BLOCK_SIMS + ["from_reverse"]
+    num_cols = (PAIR_FEATURES + POOL_FLAG_FEATURES + CONTEXT_FEATURES + BLOCK_SIMS + mx + ["from_reverse"]
                 + [x for x in BLOCK_FLAGS + BLOCK_RANKS if x in present] + ["is_s2"] + COMPETITION_FEATURES)
     M = np.empty((NK, len(num_cols)), dtype=np.float32)
     base = np.empty(N, dtype=np.float32)
@@ -659,6 +670,9 @@ def build_features(cands, s1_norm, pool_norm, idf_tables: dict, *, n_jobs: int |
             M[:, j] = ck.get_column(s).cast(pl.Float32).fill_nan(None).fill_null(-1.0).to_numpy()
         else:
             M[:, j] = -1.0
+        j += 1
+    for s in mx:  # optional carried features: null / NaN -> NaN
+        M[:, j] = ck.get_column(s).cast(pl.Float32).fill_nan(None).to_numpy()
         j += 1
     M[:, j] = (ck.get_column("from_reverse").cast(pl.Float32).fill_null(0.0).to_numpy()
                if "from_reverse" in present else 0.0)
