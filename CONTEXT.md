@@ -122,6 +122,17 @@ Fine-tuning collapsed French retrieval; weight averaging (0.5·stock + 0.5·fina
 - Code audit: decoder, metric, folds, calibration, output path verified correct. US frequency features are absolute counts (test US tables half size → −0.0005; fix: per-million rates). Audit claim "fine-tuned retrieval misses Indic test-only vocabulary, +0.003–0.007" is WRONG: those words occur in train and the 19,286 train vendors containing them have a true parent 0.0% of the time (decoys); Anupam's file assigns none of the 36,379 test ones either.
 - Probe file built (not planned for submission; user rule: no diagnostic/heuristic submissions): Desktop PROBE_26SEP_anupamUSIN_ourFR.tsv, MD5 62461a2d….
 
+### 3a-11. Domain-generalisation validation runs (25 Sep 21:25–22:27 IST; `scripts/dg_runs.sh`, log /data/amlc/dg_runs.log)
+| Run | Setting | Result |
+|---|---|---|
+| dg_ft_ce | US/IN ft+CE cands, AMLC_FREQ_RATE=1, norm_v2 | CV **0.98859** (was 0.98858): neutral on CV; fixes measured test-size count shift (audit ≈ −0.0005 US) |
+| w50old_loco_{India,US} | 50/50 e5 cands, old features | India-held-out 0.97711, US-held-out 0.97854 |
+| dg_w50_loco_{India,US} | + norm_v2 + rates + drop country,a_district3,x_s1name_paddr,x_pname_s1addr,p_translit_unknown | 0.97754 / **0.97617** → US side worse: FAILS the both-directions gate |
+| dg_w50 | same, in-country | CV 0.98535 (old 0.98551) |
+- Caveat: the w50 encoder was fine-tuned on US+India, so w50 LOCO is not a clean unseen-country test. Only stock-candidate LOCO (0.9120 / 0.9607) is clean.
+- norm_v2 (`scripts/region_fill.py`): French vendors missing a region 68% → 3%. US/IN unchanged. Cannot be validated without French labels.
+- 26 Sep 06:35 IST: a second session ("Amazon ML Challenge 2026 score improvement") started box jobs in /data/amlc/exp26 (LOCO ablations on stock cands, fr_diag). Coordinate before launching box work.
+
 ### 3b. Leave-one-country-out (measured 25 Sep 11:35 IST, dense-route model, same features/folds)
 | Trained on | Scored on (held-out country) | Macro F0.5 | Decoder expected | Gap |
 |---|---|---|---|---|
